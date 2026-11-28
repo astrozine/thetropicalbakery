@@ -1483,3 +1483,25 @@ body {
 }
 @media (prefers-reduced-motion: reduce) { .swipe-hint { animation: none; } }
 @media (min-width: 768px) { .swipe-hint { display: none; } }
+
+/* Primary buttons: a little wiggle when seen, gold sparkles on hover (components/GlamCta.tsx, Andrew 2026-11-28). */
+.tb-glam.tb-wiggle { animation: tb-wiggle 0.9s cubic-bezier(.36,.07,.19,.97) both; }
+@keyframes tb-wiggle {
+  0%, 100% { transform: none; }
+  15% { transform: rotate(-3deg) scale(1.04); }
+  30% { transform: rotate(2.5deg) scale(1.04); }
+  45% { transform: rotate(-1.8deg) scale(1.03); }
+  60% { transform: rotate(1.2deg) scale(1.02); }
+  75% { transform: rotate(-0.5deg); }
+}
+.tb-sparkle {
+  position: fixed; z-index: 100000; pointer-events: none; color: #e2c27a; font-size: var(--sz, 14px); line-height: 1;
+  text-shadow: 0 0 6px rgba(255, 228, 160, 0.9), 0 0 2px #fff;
+  transform: translate(-50%, -50%) scale(0); animation: tb-sparkle 0.9s ease-out both;
+}
+@keyframes tb-sparkle {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0) rotate(0deg); }
+  30% { opacity: 1; transform: translate(calc(-50% + var(--dx) * 0.4), calc(-50% + var(--dy) * 0.4)) scale(1.15) rotate(45deg); }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0.4) rotate(120deg); }
+}
+@media (prefers-reduced-motion: reduce) { .tb-glam.tb-wiggle { animation: none; } .tb-sparkle { display: none; } }
