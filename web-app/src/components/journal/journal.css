@@ -338,3 +338,61 @@
 .rj-book__covers span, .rj-gallery span { border-radius: 4px; }
 .rj-book__covers span:first-child { border-radius: 999px 999px 4px 4px; }
 .rj-special li, .rj-note, .rj-search { border-radius: 4px; }
+
+/* ───────── Recipe page, home-page language (Andrew, 2026-11-29: "boring, big and pixelated photo, more signposting").
+   Dark cocoa hero with the photo at its own shape and a modest size, the calçadão wave, an "at a glance" band with
+   the facts and a numbered map of the page, then numbered steps (story, recipe, series, more with Dolly). ───────── */
+.rj-rhero { background: #2a1a12; color: #fbf7ef; padding-bottom: 2.4rem; }
+.rj-crumb--dark a { color: rgba(253, 250, 243, 0.75); }
+.rj-crumb--dark a:hover { color: #c9a257; }
+.rj-rhero__grid { display: grid; gap: 2rem; align-items: center; justify-items: center; padding-top: 0.6rem; }
+@media (min-width: 860px) { .rj-rhero__grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); justify-items: stretch; gap: 3.5rem; padding-top: 1.5rem; padding-bottom: 1.5rem; } .rj-rhero__photo { order: 2; justify-self: center; } }
+/* The photo: its own aspect ratio (height auto), never wider than 330px, so a 540px phone photo stays sharp. */
+.rj-rhero__photo { position: relative; margin: 0; width: min(56vw, 210px); }
+@media (min-width: 860px) { .rj-rhero__photo { width: 300px; } }
+.rj-rhero__photo::before { content: ''; position: absolute; inset: 14% -16% -7% 22%; border-radius: 40% 60% 46% 54% / 50% 40% 60% 50%;
+  background: repeating-linear-gradient(135deg, #ee8c9c 0 6px, #2a1a12 6px 12px); border: 2px solid #ee8c9c; z-index: 0; }
+.rj-rhero__photo img { position: relative; z-index: 1; display: block; width: 100%; height: auto; border-radius: 10px;
+  box-shadow: 0 0 0 5px #2a1a12, 0 0 0 7px #c9a257; }
+.rj-rhero__photo .rj-badge { z-index: 2; top: auto; bottom: 14px; left: 14px; }
+.rj-rhero__text { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 0.8rem; }
+@media (min-width: 860px) { .rj-rhero__text { text-align: left; align-items: flex-start; } }
+.rj-rhero__kicker { margin: 0; color: #c9a257; letter-spacing: 0.22em; text-transform: uppercase; font-size: 0.72rem; font-weight: 700; }
+.rj-rhero__title { margin: 0; font-family: var(--font-heading); font-weight: 600; color: #fff; font-size: clamp(2.3rem, 10vw, 4.2rem); line-height: 1; letter-spacing: -0.02em; }
+.rj-rhero__title em { font-style: italic; font-weight: 500; color: #ee8c9c; }
+.rj-rhero__sub { margin: 0; max-width: 32rem; color: rgba(253, 250, 243, 0.85); font-size: 1.05rem; line-height: 1.55; }
+.rj-rhero__dots { margin: 0.2rem 0 0; display: flex; flex-wrap: wrap; justify-content: inherit; gap: 0.35rem 1.1rem; color: #c9a257; font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 700; }
+.rj-rhero__dots span::before { content: '✦'; color: #ee8c9c; margin-right: 0.4rem; }
+.rj-rhero__ctas { display: flex; flex-wrap: wrap; gap: 0.7rem; justify-content: center; margin-top: 0.6rem; width: 100%; }
+@media (min-width: 860px) { .rj-rhero__ctas { justify-content: flex-start; } }
+.rj-rhero__ctas .rj-btn { width: auto; max-width: none; }
+.rj-btn--gold { background: #c9a257; color: #2a1a12; }
+.rj-rhero .rj-btn--ghost { color: #fbf7ef; border-color: rgba(253, 250, 243, 0.55); }
+
+.rj-glance { background: #f4ece0; padding: clamp(2.4rem, 7vw, 4rem) 0; }
+.rj-glance__facts { list-style: none; margin: 0 auto; padding: 0; max-width: 900px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; }
+@media (min-width: 760px) { .rj-glance__facts { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.rj-glance__facts li { display: grid; grid-template-columns: auto 1fr; column-gap: 0.7rem; align-items: center; padding: 0.85rem 1rem; background: #fffdf8; border: 1px solid rgba(201, 162, 87, 0.45); border-radius: 4px; }
+.rj-glance__facts li > span { grid-row: span 2; font-size: 1.4rem; }
+.rj-glance__facts small { font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--rj-soft); font-weight: 700; }
+.rj-glance__facts strong { font-size: 1rem; }
+.rj-glance__map { margin: 1.6rem auto 0; max-width: 900px; display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; align-items: center; }
+.rj-glance__map b { width: 100%; text-align: center; font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--rj-soft); margin-bottom: 0.2rem; }
+.rj-glance__map a { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; padding: 0.5rem 1rem 0.5rem 0.5rem; border: 1px solid #c9a257; border-radius: 2px; background: #fffdf8; text-decoration: none; font-weight: 700; font-size: 0.9rem; }
+.rj-glance__map a span { display: inline-flex; width: 1.7rem; height: 1.7rem; align-items: center; justify-content: center; border-radius: 50%; background: #2a1a12; color: #c9a257; font-size: 0.8rem; }
+.rj-glance__map a:hover { background: #2a1a12; color: #fbf7ef; }
+
+#historia { padding-top: clamp(2.4rem, 7vw, 4rem); scroll-margin-top: 90px; }
+#receita-lock, #serie { scroll-margin-top: 90px; }
+.rj-prose .rj-h2 { margin: 0 0 1rem; }
+.rj-snaps { display: flex; flex-wrap: wrap; gap: 1.2rem; margin-top: 2rem; justify-content: center; }
+@media (min-width: 980px) { .rj-snaps { justify-content: flex-start; } }
+/* Gallery photos: natural shape, small (max 220px), never cropped. */
+.rj-snaps img { display: block; width: auto; height: auto; max-width: min(42vw, 220px); max-height: 300px; border-radius: 4px; box-shadow: 0 0 0 4px var(--rj-paper), 0 0 0 5px #c9a257; }
+.rj-stepband { margin-top: clamp(2.4rem, 7vw, 4rem); }
+.rj-stepband > .rj-kicker { margin-bottom: 1rem; }
+.rj-stepband .rj-recipe, .rj-stepband .rj-lock { margin-top: 0; }
+.rj-part__label { margin: 0 0 0.3rem; display: inline-block; padding: 0.25rem 0.6rem; background: #2a1a12; color: #c9a257; font-size: 0.66rem; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 700; border-radius: 2px; }
+.rj-part h3 { font-family: var(--font-heading); font-size: clamp(1.15rem, 4vw, 1.45rem); letter-spacing: -0.01em; text-transform: none; color: var(--rj-ink); margin: 0.2rem 0 1rem; }
+.rj-part__grid--steps { grid-template-columns: minmax(0, 1fr) !important; }
+.rj-band--cocoa { background: #2a1a12; color: #fbf7ef; }
