@@ -237,7 +237,7 @@ function fromCampaign(c: Campaign): CatalogEntry {
     // groupOnly campaigns are sent by an automation or the brunch page, never by hand from Admin › E-mails.
     automatic: !!c.groupOnly,
     rule: rule?.name,
-    langs: bilingual(c) ? ['en', 'pt'] : ['pt'],
+    langs: bilingual(c) ? (c.reasonIntl ? ['en', 'pt', ...(Object.keys(c.reasonIntl) as EmailLang[])] : ['en', 'pt']) : ['pt'],
     render: lang => {
       const v = exampleValues(c, lang);
       const l = c.lang?.(v) ?? 'pt';
@@ -252,7 +252,7 @@ function fromCampaign(c: Campaign): CatalogEntry {
           body: greeting('Maria', l) + content.body,
           prefsUrl: `${SITE_URL}/preferencias?token=exemplo`,
           unsubscribeUrl: `${SITE_URL}/preferencias?token=exemplo&sair=1`,
-          reason: l === 'en' && c.reasonEn ? c.reasonEn : c.reason,
+          reason: c.reasonIntl?.[l] ?? (l !== 'pt' && c.reasonEn ? c.reasonEn : c.reason),
         },
       };
     },
