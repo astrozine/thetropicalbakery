@@ -66,12 +66,17 @@ export default function MetaPixel() {
         border: '1px solid var(--color-secondary)',
         borderRadius: '16px',
         boxShadow: '0 10px 40px rgba(42,26,18,0.25)',
-        padding: '0.7rem 0.9rem',
+        padding: '0.6rem 0.7rem 0.6rem 0.9rem',
         color: '#594a42',
-        fontSize: '0.85rem',
-        lineHeight: 1.45,
+        fontSize: '0.8rem',
+        lineHeight: 1.4,
+        display: 'flex',
+        alignItems: 'center',
+        gap: '0.7rem',
       }}
     >
+      {/* Text left, buttons stacked right (Nov 29): about 40% shorter on a phone, so the ad landing's button stays visible. */}
+      <div style={{ flex: '1 1 auto', minWidth: 0 }}>
       {/* Short on purpose (Nov 2026): the full notice covered most of a phone screen and few people answered it,
           so the pixel saw almost no one. Andrew's full text is one tap away. */}
       <p style={{ margin: 0 }}>
@@ -95,13 +100,14 @@ export default function MetaPixel() {
           {t.long}
         </p>
       ) : null}
-      <div style={{ display: 'flex', gap: '0.5rem', marginTop: '0.6rem' }}>
+      </div>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem', flex: '0 0 auto' }}>
         <button
           type="button"
           onClick={() => choose('accepted')}
           style={{
-            flex: '1 1 0',
-            minHeight: '40px',
+            minHeight: '34px',
+            padding: '0 1rem',
             border: 'none',
             borderRadius: '999px',
             background: 'var(--color-primary)',
@@ -116,8 +122,8 @@ export default function MetaPixel() {
           type="button"
           onClick={() => choose('declined')}
           style={{
-            flex: '1 1 0',
-            minHeight: '40px',
+            minHeight: '34px',
+            padding: '0 1rem',
             border: '1px solid var(--color-primary)',
             borderRadius: '999px',
             background: 'transparent',
