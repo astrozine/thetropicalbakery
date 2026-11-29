@@ -164,3 +164,8 @@
   .fr .se-sec { padding-top: 2.5rem; padding-bottom: 2.5rem; }
   .fr .se-story__photo { width: min(200px, 60%); margin-left: auto; margin-right: auto; }
 }
+.fr-gate { margin: 0.6rem auto 0; max-width: 30rem; }
+.fr-gate__text { font-weight: 600; margin: 0 0 0.8rem; }
+.fr-gate__btn { text-decoration: none; display: inline-block; }
+.fr-gate__skip { display: block; margin: 0.7rem auto 0; background: none; border: 0; color: inherit; opacity: 0.7; text-decoration: underline; font-size: 0.85rem; cursor: pointer; }
+.fr-gate__handle { font-weight: 800; letter-spacing: 0.02em; margin: 0 0 0.7rem; opacity: 0.8; }

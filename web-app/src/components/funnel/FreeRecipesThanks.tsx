@@ -16,6 +16,9 @@ import { PayPicker, PixBox, bookPrice, payMethodFor, shownPrice, toPath, usePayM
 import '@/components/ebook/sweetEscape.css';
 import './funnel.css';
 
+const IG_URL = 'https://www.instagram.com/_thetropicalbakery_/';
+const FOLLOW_KEY = 'ttb-ig-follow';
+
 interface Lead { found: boolean; firstName?: string; email?: string; interest?: Interest | null; book?: { ref: string; k: string } | null }
 
 /**
@@ -48,6 +51,15 @@ export default function FreeRecipesThanks() {
   const [error, setError] = useState('');
   const [pix, setPix] = useState<{ payload: string; base64: string; next: string } | null>(null);
   const [interest, setInterest] = useState<Interest | null>(null);
+  const [followed, setFollowed] = useState(false);
+  // eslint-disable-next-line react-hooks/set-state-in-effect -- read once after mount (localStorage isn't there on the server)
+  useEffect(() => { try { if (localStorage.getItem(FOLLOW_KEY)) setFollowed(true); } catch {} }, []);
+  const unlock = () => {
+    // Let the Instagram tab open first, then show the download behind it.
+    setTimeout(() => setFollowed(true), 400);
+    try { localStorage.setItem(FOLLOW_KEY, '1'); } catch {}
+    trackMeta('Contact', { content_name: 'instagram-follow' });
+  };
 
   useEffect(() => {
     if (!id) return;
@@ -130,13 +142,19 @@ export default function FreeRecipesThanks() {
           <img className="se-thanks__cover" src={freeCover(lang)} alt="" />
           <h1>{fill(t.title, { name })}</h1>
           {email && <p>{rich(fill(t.text, { email }))}</p>}
-          <a className="se-btn se-btn--primary se-btn--big" href={freePdf(lang)} target="_blank" rel="noopener" download>{t.download}</a>
+          {/* Follow first, then the download (Andrew, 2026-11-29): grows Dolly's Instagram. Meta can't tell us whether
+              they really followed, so the tap itself unlocks it; the e-mail is already ours and the PDF is in their inbox. */}
+          {followed ? (
+            <a className="se-btn se-btn--primary se-btn--big" href={freePdf(lang)} target="_blank" rel="noopener" download>{t.download}</a>
+          ) : (
+            <div className="fr-gate">
+              <p className="fr-gate__text">{t.follow}</p>
+              <p className="fr-gate__handle">@_thetropicalbakery_</p>
+              <a className="se-btn se-btn--primary se-btn--big fr-gate__btn" href={IG_URL} target="_blank" rel="noopener" onClick={unlock}>📸 {t.followCta}</a>
+              <button type="button" className="fr-gate__skip" onClick={unlock}>{t.followAlready}</button>
+            </div>
+          )}
           <p className="fr-thanks__spam">{t.spam}</p>
-          {/* Dolly's Instagram: where she follows up and grows her following (Andrew, 2026-11-29). */}
-          <p className="fr-thanks__follow">
-            {t.follow}{' '}
-            <a href="https://www.instagram.com/_thetropicalbakery_/" target="_blank" rel="noopener" style={{ fontWeight: 800, color: 'inherit', whiteSpace: 'nowrap' }}>📸 {t.followCta}</a>
-          </p>
         </div>
 
         {/* 2 · the book: bought (status) or the one-time offer */}
