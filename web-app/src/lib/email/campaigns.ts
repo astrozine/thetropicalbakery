@@ -30,6 +30,8 @@ export interface CampaignContent {
   heading: string;
   body: string;
   cta?: { label: string; href: string };
+  /** More HTML under the button (e.g. the "Follow Dolly on Instagram" line). */
+  afterCta?: string;
   note?: string;
   /** Up to three big-number tiles, e.g. "100 m · da casa até a areia". */
   facts?: EmailFact[];
