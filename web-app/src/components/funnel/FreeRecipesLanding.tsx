@@ -40,6 +40,8 @@ export default function FreeRecipesLanding({ lang = 'en' }: { lang?: EbookLang }
 
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
+  // Optional: Dolly follows up on Instagram too, and it grows her following (Andrew, 2026-11-29).
+  const [instagram, setInstagram] = useState('');
   // Only the Portuguese page asks "where are you?": the other languages are read abroad, so one less question.
   const askWhere = lang === 'pt';
   const [segment, setSegment] = useState<Segment | null>(askWhere ? null : 'away');
@@ -92,7 +94,7 @@ export default function FreeRecipesLanding({ lang = 'en' }: { lang?: EbookLang }
       const r = await fetch('/api/free-recipes/lead', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: `Bearer ${token}` } : {}) },
-        body: JSON.stringify({ name, email, lang, segment, ...utm.current, event_id: eventId, consent: readConsent(), page: window.location.pathname, bump: bump ? { payMethod: payMethodFor(method, wallet) } : null }),
+        body: JSON.stringify({ name, email, instagram, lang, segment, ...utm.current, event_id: eventId, consent: readConsent(), page: window.location.pathname, bump: bump ? { payMethod: payMethodFor(method, wallet) } : null }),
       });
       const j = await r.json();
       if (!r.ok) throw new Error(j.error || f.errGeneric);
@@ -177,6 +179,10 @@ export default function FreeRecipesLanding({ lang = 'en' }: { lang?: EbookLang }
                 <label className="se-field">
                   <span>{f.email}</span>
                   <input type="email" inputMode="email" value={email} onChange={e => setEmail(e.target.value)} autoComplete="email" required />
+                </label>
+                <label className="se-field">
+                  <span>{f.instagram}</span>
+                  <input value={instagram} onChange={e => setInstagram(e.target.value)} placeholder="@" autoCapitalize="none" autoCorrect="off" spellCheck={false} maxLength={40} />
                 </label>
 
                 {askWhere && <fieldset className="fr-where">

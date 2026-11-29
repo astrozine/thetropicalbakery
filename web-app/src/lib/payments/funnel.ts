@@ -27,6 +27,8 @@ export interface LeadInput {
   referrer?: string;
   /** Ticked the order bump: how they want to pay for the book. */
   bump?: { payMethod?: string } | null;
+  /** Their Instagram handle, optional. */
+  instagram?: string;
   /** Two-letter country from the hosting's location header (set by the route, never by the visitor). */
   country?: string | null;
 }
@@ -64,12 +66,17 @@ export async function createLead(input: LeadInput, userToken: string | null): Pr
     utm_content: text(input.utm_content, 120) || null,
     referrer: text(input.referrer, 300) || null,
   };
+  // "@Ana.Cooks", "instagram.com/ana.cooks/" -> "ana.cooks" (Instagram's own rules: letters, digits, . and _).
+  const handle = String(input.instagram || '').trim().replace(/^https?:\/\/(www\.)?instagram\.com\//i, '').replace(/[/?#].*$/, '').replace(/^@+/, '').toLowerCase();
+  if (/^[a-z0-9._]{1,30}$/.test(handle)) row.instagram = handle;
   const country = String(input.country || '').toUpperCase();
   if (/^[A-Z]{2}$/.test(country) && country !== 'XX') row.country = country;
   let { data, error } = await db.from('funnel_leads').insert([row]).select('id').single();
-  // Before migration 57 there is no country column: save the sign-up without it rather than lose it.
-  if (error && 'country' in row && /country/i.test(error.message)) {
-    delete row.country;
+  // Before migration 57 (country) or 59 (instagram) the column is missing: save the sign-up without it rather than lose it.
+  for (let tries = 0; error && tries < 2; tries++) {
+    const missing = ['country', 'instagram'].find(c => c in row && new RegExp(c, 'i').test(error!.message));
+    if (!missing) break;
+    delete row[missing];
     ({ data, error } = await db.from('funnel_leads').insert([row]).select('id').single());
   }
   if (error) console.error('createLead: funnel_leads insert failed (run migration 43?):', error.message);
