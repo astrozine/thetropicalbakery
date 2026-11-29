@@ -81,6 +81,12 @@ interface RecipesInfo {
   boughtBook: boolean;
   /** Two-letter country of the sign-up (migration 57), null for older ones. */
   country: string | null;
+  /** Our e-mails to them (recipes PDF + the follow-ups) and when they opened them (migration 58 + Resend webhook). */
+  sent: number;
+  opened: number;
+  firstOpen: string | null;
+  lastOpen: string | null;
+  clicked: boolean;
 }
 
 interface FunnelLeadRow {
@@ -103,6 +109,8 @@ const flagOf = (code: string) => code.toUpperCase().replace(/./g, ch => String.f
 const countryName = (code: string) => {
   try { return new Intl.DisplayNames(['pt-BR'], { type: 'region' }).of(code) || code; } catch { return code; }
 };
+/** '28/11 14:05' in Brasília time. */
+const openStamp = (iso: string) => new Date(iso).toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
 const countryLabel = (code: string) => `${flagOf(code)} ${countryName(code)}`;
 /** The language people get the recipes and e-mails in; 'pt' also covers Brazilian accounts and orders. */
 const langOf = (c: { recipes: RecipesInfo | null }) => c.recipes?.lang || '';
@@ -162,6 +170,8 @@ export default function CRMAdmin() {
   const [onlyRecipes, setOnlyRecipes] = useState(false);
   const [langFilter, setLangFilter] = useState('');
   const [countryFilter, setCountryFilter] = useState('');
+  /** 'new' newest first · 'opened' latest e-mail open first · 'country' by country · 'country-opened' country, then latest open. */
+  const [sortBy, setSortBy] = useState<'new' | 'opened' | 'country' | 'country-opened'>('new');
   const [adding, setAdding] = useState(false);
   const [added, setAdded] = useState('');
 
@@ -183,8 +193,8 @@ export default function CRMAdmin() {
       supabase.from('orders').select('*'),
       // Free-recipes sign-ups (migration 43). Missing table = just no recipes info.
       supabase.from('funnel_leads').select('*').order('created_at', { ascending: false }).limit(5000),
-      // The recipes PDF e-mail (funnelMail.ts, message key 'receitas-gratis:pdf').
-      supabase.from('email_sends').select('email, status').eq('message_key', 'receitas-gratis:pdf').limit(5000),
+      // The recipes PDF e-mail (funnelMail.ts, 'receitas-gratis:pdf') and the follow-ups ('receitas-d1'...), with opens.
+      supabase.from('email_sends').select('*').like('message_key', 'receitas-%').limit(5000),
     ]);
 
     if (crmRes.error) {
@@ -264,9 +274,24 @@ export default function CRMAdmin() {
     const leads = (leadsRes.error ? [] : (leadsRes.data || [])) as FunnelLeadRow[];
     if (leads.length) {
       const pdf = new Map<string, boolean>();
-      for (const r of (pdfRes.error ? [] : (pdfRes.data || [])) as { email: string; status: string }[]) {
+      const opens = new Map<string, { sent: number; opened: number; first: string | null; last: string | null; clicked: boolean }>();
+      type SendRow = { email: string; status: string; message_key: string; opened_at?: string | null; last_opened_at?: string | null; clicked_at?: string | null };
+      for (const r of (pdfRes.error ? [] : (pdfRes.data || [])) as SendRow[]) {
         const k = emailKey(r.email);
-        pdf.set(k, pdf.get(k) || r.status !== 'failed');
+        if (r.message_key === 'receitas-gratis:pdf') pdf.set(k, pdf.get(k) || r.status !== 'failed');
+        if (r.status === 'failed') continue;
+        const o = opens.get(k) || { sent: 0, opened: 0, first: null, last: null, clicked: false };
+        o.sent += 1;
+        // A click counts as an open (some mail apps block the open pixel).
+        const seen = r.opened_at || r.clicked_at || null;
+        if (seen) {
+          o.opened += 1;
+          if (!o.first || seen < o.first) o.first = seen;
+          const latest = r.last_opened_at || seen;
+          if (!o.last || latest > o.last) o.last = latest;
+        }
+        if (r.clicked_at) o.clicked = true;
+        opens.set(k, o);
       }
       // E-book paid = status PAID, or a Pix confirmed by hand in the inbox (moved past 'new').
       const books = orders.filter(o => o.order_kind === 'ebook');
@@ -285,7 +310,9 @@ export default function CRMAdmin() {
       for (const l of [...leads].reverse()) {
         const k = emailKey(l.email);
         const ad = [l.utm_source, l.utm_campaign, l.utm_content].filter(Boolean).join(' · ') || null;
-        const info: RecipesInfo = { at: l.created_at, lang: l.lang, ad, delivered: pdf.has(k) ? pdf.get(k)! : null, boughtBook: bookBuyers.has(k), country: l.country || null };
+        const info: RecipesInfo = { at: l.created_at, lang: l.lang, ad, delivered: pdf.has(k) ? pdf.get(k)! : null, boughtBook: bookBuyers.has(k), country: l.country || null,
+          sent: opens.get(k)?.sent || 0, opened: opens.get(k)?.opened || 0, firstOpen: opens.get(k)?.first || null,
+          lastOpen: opens.get(k)?.last || null, clicked: opens.get(k)?.clicked || false };
         const known = byEmail.get(k);
         if (known) { if (!known.recipes) known.recipes = info; continue; }
         const c: Customer = {
@@ -328,13 +355,19 @@ export default function CRMAdmin() {
     if (langFilter) list = list.filter(c => langOf(c) === langFilter);
     if (countryFilter) list = list.filter(c => (countryFilter === '?' ? c.recipes && !c.recipes.country : c.recipes?.country === countryFilter));
     if (allergenFilter) list = list.filter(c => c.allergenIds.includes(allergenFilter));
+    const byOpen = (a: Customer, b: Customer) => (b.recipes?.lastOpen || '').localeCompare(a.recipes?.lastOpen || '');
+    const byCountry = (a: Customer, b: Customer) =>
+      (a.recipes?.country ? countryName(a.recipes.country) : '\uffff').localeCompare(b.recipes?.country ? countryName(b.recipes.country) : '\uffff', 'pt-BR');
+    if (sortBy === 'opened') list = [...list].sort(byOpen);
+    if (sortBy === 'country') list = [...list].sort((a, b) => byCountry(a, b) || (b.createdAt || '').localeCompare(a.createdAt || ''));
+    if (sortBy === 'country-opened') list = [...list].sort((a, b) => byCountry(a, b) || byOpen(a, b));
     if (!q) return list;
     return list.filter(c =>
       [c.name, c.email, c.address, c.whatsapp, c.dietNotes, c.adminNotes, c.recipes?.ad, ...c.dietary, ...c.allergies]
         .filter(Boolean)
         .some(v => String(v).toLowerCase().includes(q)),
     );
-  }, [customers, search, onlyItamambuca, onlyRecipes, dietFilter, allergenFilter, langFilter, countryFilter]);
+  }, [customers, search, onlyItamambuca, onlyRecipes, dietFilter, allergenFilter, langFilter, countryFilter, sortBy]);
 
   // Only the languages and countries that are really there, with how many people each.
   const langOptions = useMemo(() => {
@@ -503,6 +536,17 @@ export default function CRMAdmin() {
           <option value="">🌎 Todos os países</option>
           {countryOptions.map(([k, n]) => <option key={k} value={k}>{k === '?' ? '❔ País não registrado' : countryLabel(k)} ({n})</option>)}
         </select>
+        <select
+          value={sortBy}
+          onChange={e => setSortBy(e.target.value as typeof sortBy)}
+          aria-label="Ordenar"
+          style={{ padding: '0.9rem 1rem', borderRadius: '8px', border: sortBy !== 'new' ? '1px solid #6c3483' : '1px solid #dfe4ea', background: sortBy !== 'new' ? '#f4ecf7' : 'white', fontSize: '0.9rem', fontWeight: 700, color: sortBy !== 'new' ? '#5b2c6f' : '#7f8c8d', cursor: 'pointer' }}
+        >
+          <option value="new">↕️ Mais novos primeiro</option>
+          <option value="opened">👀 Abriu e-mail por último</option>
+          <option value="country">🌎 Por país</option>
+          <option value="country-opened">🌎 + 👀 País, depois quem abriu</option>
+        </select>
       </div>
 
       {filtered.length === 0 ? (
@@ -553,12 +597,22 @@ export default function CRMAdmin() {
 
                   <div style={{ color: '#7f8c8d', fontSize: '0.92rem', lineHeight: 1.9, wordBreak: 'break-word' }}>
                     <div>📱 {formatPhone(c.whatsapp)}</div>
-                    <div>✉️ {c.email || '—'}</div>
+                    {c.recipes && c.email ? (
+                      // The free-recipes people are the list we own: their e-mail stands out.
+                      <div><a href={`mailto:${c.email}`} style={{ display: 'inline-block', background: '#fff3c4', color: '#7a4f00', border: '1px solid #f0c94a', borderRadius: '999px', padding: '0.1rem 0.7rem', fontWeight: 800, textDecoration: 'none', overflowWrap: 'anywhere' }}>✉️ {c.email}</a></div>
+                    ) : (
+                      <div>✉️ {c.email || '—'}</div>
+                    )}
                     <div>📍 {c.address || 'Endereço não informado'}</div>
                     {c.recipes && (
                       <div style={{ background: '#f4fbf7', border: '1px solid #cfe9da', borderRadius: '8px', padding: '0.5rem 0.75rem', margin: '0.35rem 0', lineHeight: 1.7, color: '#2c3e50' }}>
                         <div>📗 Pediu as receitas grátis em {new Date(c.recipes.at).toLocaleDateString('pt-BR')} · {LANG_LABEL[c.recipes.lang] || c.recipes.lang}{c.recipes.country ? ` · ${countryLabel(c.recipes.country)}` : ''}</div>
                         <div>📣 {c.recipes.ad ? `Veio de: ${c.recipes.ad}` : 'Veio direto (sem anúncio)'}</div>
+                        <div>
+                          {c.recipes.opened
+                            ? `👀 Abriu ${c.recipes.opened} de ${c.recipes.sent} e-mails · última vez ${openStamp(c.recipes.lastOpen!)}${c.recipes.clicked ? ' · 🖱️ clicou num link' : ''}`
+                            : c.recipes.sent ? `🙈 Ainda não abriu nenhum dos ${c.recipes.sent} e-mails` : null}
+                        </div>
                         <div>
                           {c.recipes.delivered === true ? '✅ E-mail com as receitas enviado'
                             : c.recipes.delivered === false ? '⚠️ O e-mail com as receitas falhou'
