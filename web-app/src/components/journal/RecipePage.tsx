@@ -96,13 +96,6 @@ export default async function RecipePage({ slug, lang }: { slug: string; lang: J
   const other: JournalLang = lang === 'pt' ? 'en' : 'pt';
   const cats = chipNames(recipe, data.categories, lang, 12);
   const dietCats = data.categories.filter(x => x.kind === 'dieta' && recipe.categories.includes(x.slug)).map(x => x.name[lang]);
-  const facts = [
-    recipe.prep_minutes ? [c.prep, fmtMinutes(recipe.prep_minutes, lang)] : null,
-    recipe.cook_minutes ? [c.cook, fmtMinutes(recipe.cook_minutes, lang)] : null,
-    recipe.chill_minutes ? [c.chill, fmtMinutes(recipe.chill_minutes, lang)] : null,
-    [c.difficulty, DIFFICULTY[recipe.difficulty][lang]],
-    t.yield ? [c.yield, t.yield.replace(/^(Serves|Makes|Rende)\s+/i, '')] : null,
-  ].filter(Boolean) as [string, string][];
   const related = data.recipes
     .filter(r => r.id !== recipe.id)
     .map(r => ({ r, score: r.categories.filter(x => recipe.categories.includes(x)).length }))
@@ -111,40 +104,90 @@ export default async function RecipePage({ slug, lang }: { slug: string; lang: J
   const inCollections = data.collections.filter(k => k.published && k.recipe_ids.includes(recipe.id));
   const ingredientCount = t.count ?? (t.preview || []).length;
   const story = (t.story || '').split(/\n{2,}/).filter(Boolean);
+  const en = lang === 'en';
+  const words = t.title.split(' ');
+  const titleLast = words.pop() || '';
+  const titleHead = words.join(' ');
+  // The series (collection) this recipe is part of, and its place in it: drives the kicker, the button and the series band.
+  const seriesK = inCollections[0];
+  const series = seriesK ? { k: seriesK, n: Math.max(1, seriesK.recipe_ids.indexOf(recipe.id) + 1) } : null;
+  const glance: [string, string, string][] = [
+    recipe.prep_minutes ? ['⏱', c.prep, fmtMinutes(recipe.prep_minutes, lang)] : null,
+    recipe.cook_minutes ? ['🔥', c.cook, fmtMinutes(recipe.cook_minutes, lang)] : null,
+    recipe.chill_minutes ? ['❄️', c.chill, fmtMinutes(recipe.chill_minutes, lang)] : null,
+    t.yield ? ['🍽', c.yield, t.yield.replace(/^(Serves|Makes|Rende)\s+/i, '')] : null,
+    ['📊', c.difficulty, DIFFICULTY[recipe.difficulty][lang]],
+    ingredientCount ? ['🧺', en ? 'Ingredients' : 'Ingredientes', String(ingredientCount)] : null,
+  ].filter(Boolean) as [string, string, string][];
+  const showLadder = recipe.is_free || recipe.is_featured;
+  const pageMap: [string, string][] = [
+    ['#historia', en ? 'The story' : 'A história'],
+    ['#receita-lock', recipe.is_free ? (en ? 'The recipe' : 'A receita') : (en ? `The recipe · ${fmtBRL(priceOf(recipe))}` : `A receita · ${fmtBRL(priceOf(recipe))}`)],
+    ...(series ? [['#serie', en ? 'The series' : 'A série'] as [string, string]] : []),
+    ...(showLadder ? [['#mais-dolly', en ? 'More with Dolly' : 'Mais com a Dolly'] as [string, string]] : []),
+  ];
 
   return (
     <main className="rj">
       <HandWrittenLang lang={lang} paths={{ pt: recipeHref('pt', recipe), en: recipeHref('en', recipe) }} />
       <ViewCount slug={recipe.slug} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd(recipe, lang, b, cats)).replace(/</g, '\\u003c') }} />
-      <div className="rj-wrap">
-        <nav className="rj-crumb rj-noprint">
-          <Link href={JOURNAL_PATH[lang]}>← {c.name}</Link>
-          <Link href={recipeHref(other, recipe)} hrefLang={other} className="rj-pill">{c.other}</Link>
-        </nav>
-
-        <div className="rj-hero">
-          {recipe.hero_url && <Image src={recipe.hero_url} alt={t.title} fill priority sizes="(min-width: 1160px) 1100px, 100vw" />}
-          <span className={`rj-badge${recipe.is_free ? '' : ' rj-badge--premium'}`}>{recipe.is_free ? c.free_badge : c.premium_badge}</span>
+      {/* ── HERO: the home page's language. Dark cocoa band, kicker, Bodoni title, gold buttons; the photo keeps its own shape
+           and is shown small (never wider than 330px), inside an arch with a gold ring and a striped garden bed behind it. ── */}
+      <header className="rj-rhero">
+        <div className="rj-wrap">
+          <nav className="rj-crumb rj-crumb--dark rj-noprint">
+            <Link href={JOURNAL_PATH[lang]}>← {c.name}</Link>
+            <Link href={recipeHref(other, recipe)} hrefLang={other} className="rj-pill rj-pill--dark">{c.other}</Link>
+          </nav>
+          <div className="rj-rhero__grid">
+            {recipe.hero_url && (
+              <figure className="rj-rhero__photo">
+                {/* eslint-disable-next-line @next/next/no-img-element -- natural size and shape on purpose (no crop, no upscale) */}
+                <img src={recipe.hero_url} alt={t.title} decoding="async" fetchPriority="high" />
+                <span className={`rj-badge${recipe.is_free ? '' : ' rj-badge--premium'}`}>{recipe.is_free ? c.free_badge : c.premium_badge}</span>
+              </figure>
+            )}
+            <div className="rj-rhero__text">
+              <p className="rj-rhero__kicker">{series ? `${collectionTextOf(series.k, lang).title} · ${en ? 'No.' : 'nº'} ${series.n}` : (cats[0] || c.name)}</p>
+              <h1 className="rj-rhero__title">{titleHead}{titleHead && ' '}<em>{titleLast}</em></h1>
+              {t.subtitle && <p className="rj-rhero__sub">{t.subtitle}</p>}
+              {dietCats.length > 0 && <p className="rj-rhero__dots">{[en ? '100% plant-based' : '100% vegetal', ...dietCats].map(x => <span key={x}>{x}</span>)}</p>}
+              <div className="rj-rhero__ctas rj-noprint">
+                <a href="#receita-lock" className="rj-btn rj-btn--gold">↓ {c.jumpRecipe}{recipe.is_free ? '' : ` · ${fmtBRL(priceOf(recipe))}`}</a>
+                {series
+                  ? <Link href={collectionHref(lang, series.k.slug)} className="rj-btn rj-btn--ghost">{en ? 'See the whole series' : 'Ver a série completa'}</Link>
+                  : <Link href={JOURNAL_PATH[lang]} className="rj-btn rj-btn--ghost">{en ? 'More recipes' : 'Mais receitas'}</Link>}
+              </div>
+            </div>
+          </div>
         </div>
+      </header>
+      <div className="bm-calcadao rj-noprint" aria-hidden="true" />
 
-        <header className="rj-head">
-          <ul className="rj-tags">{cats.slice(0, 6).map(n => <li key={n}><span>{n}</span></li>)}</ul>
-          <h1 className="rj-title">{t.title}</h1>
-          {t.subtitle && <p className="rj-sub">{t.subtitle}</p>}
-          {t.summary && <p className="rj-summary">{t.summary}</p>}
-          <a href="#receita-lock" className="rj-jumpdown rj-noprint">↓ {c.jumpRecipe}{recipe.is_free ? '' : ` · ${fmtBRL(priceOf(recipe))}`}</a>
-        </header>
+      {/* ── At a glance: what you need to know before starting, then where everything is on this page. ── */}
+      <section className="rj-glance" aria-label={en ? 'This recipe at a glance' : 'Esta receita num relance'}>
+        <div className="rj-wrap">
+          <p className="rj-kicker" data-sign="🧭">{en ? 'At a glance' : 'Num relance'}</p>
+          <h2 className="rj-h2c">{en ? 'What’s in this recipe' : 'O que tem nesta receita'}</h2>
+          {t.summary && <p className="rj-intro">{t.summary}</p>}
+          <ul className="rj-glance__facts">
+            {glance.map(([icon, k, v]) => <li key={k}><span aria-hidden>{icon}</span><small>{k.replace('/', '/\u200b')}</small><strong>{v}</strong></li>)}
+          </ul>
+          <nav className="rj-glance__map rj-noprint" aria-label={en ? 'On this page' : 'Nesta página'}>
+            <b>{en ? 'On this page' : 'Nesta página'}</b>
+            {pageMap.map(([href, label], i) => <a key={href} href={href}><span>{i + 1}</span>{label}</a>)}
+          </nav>
+        </div>
+      </section>
 
-        <ul className="rj-facts" style={{ ['--n' as string]: facts.length }}>
-          {facts.map(([k, v]) => <li key={k}><small>{k}</small><strong>{v}</strong></li>)}
-        </ul>
-
-        <div className="rj-cols">
+      <div className="rj-wrap">
+        <div className="rj-cols" id="historia">
           <div className="rj-prose">
             {story.length > 0 && (
               <section>
-                <h2 className="rj-kicker rj-kicker--start" data-sign="📖">{c.storyKicker}</h2>
+                <p className="rj-kicker rj-kicker--start" data-sign="📖">{en ? 'Step 1 · The story' : 'Passo 1 · A história'}</p>
+                <h2 className="rj-h2">{en ? 'Why Dolly made it' : 'Por que a Dolly criou'}</h2>
                 {story.map((para, i) => <p key={i} className={i === 0 ? 'rj-dropcap' : undefined}>{para}</p>)}
               </section>
             )}
@@ -158,6 +201,14 @@ export default async function RecipePage({ slug, lang }: { slug: string; lang: J
                   })}
                 </ul>
               </section>
+            )}
+            {recipe.gallery.length > 0 && (
+              <div className="rj-snaps">
+                {recipe.gallery.map(src => (
+                  // eslint-disable-next-line @next/next/no-img-element -- natural size and shape on purpose
+                  <img key={src} src={src} alt={t.title} loading="lazy" decoding="async" />
+                ))}
+              </div>
             )}
           </div>
           <aside className="rj-aside">
@@ -186,7 +237,8 @@ export default async function RecipePage({ slug, lang }: { slug: string; lang: J
           </aside>
         </div>
 
-        <div id="receita-lock">
+        <div id="receita-lock" className="rj-stepband">
+          <p className="rj-kicker" data-sign="👩‍🍳">{en ? 'Step 2 · Let’s bake' : 'Passo 2 · Mãos na massa'}</p>
           {b ? (
             <RecipeBodyView body={b} lang={lang} yieldText={t.yield} />
           ) : (
@@ -200,11 +252,6 @@ export default async function RecipePage({ slug, lang }: { slug: string; lang: J
           )}
         </div>
 
-        {recipe.gallery.length > 0 && (
-          <div className="rj-gallery">
-            {recipe.gallery.map(src => <span key={src}><Image src={src} alt={t.title} fill sizes="(min-width: 760px) 50vw, 50vw" /></span>)}
-          </div>
-        )}
         {recipe.video_url && (
           <div className="rj-video">
             {/\.(mp4|webm|mov)(\?|$)/i.test(recipe.video_url)
@@ -212,21 +259,29 @@ export default async function RecipePage({ slug, lang }: { slug: string; lang: J
               : <iframe src={embedUrl(recipe.video_url)} title={c.video} allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen loading="lazy" />}
           </div>
         )}
-
-        {inCollections.length > 0 && (
-          <section className="rj-section">
-            <div className="rj-section__head"><h2 className="rj-h2">{c.collections}</h2></div>
-            <ul className="rj-orders">
-              {inCollections.map(k => (
-                <li key={k.id}><Link href={collectionHref(lang, k.slug)}>{collectionTextOf(k, lang).title}</Link><span>{fmtBRL(priceOf(k))}</span></li>
-              ))}
-            </ul>
-          </section>
-        )}
-
       </div>
 
-      {(recipe.is_free || recipe.is_featured) && (
+      {/* ── The series this recipe belongs to: the other recipes, and the bundle price. ── */}
+      {series && (
+        <section id="serie" className="rj-band rj-band--cocoa rj-noprint">
+          <div className="rj-wrap">
+            <p className="rj-kicker rj-kicker--light" data-sign="📚">{en ? 'Step 3 · The series' : 'Passo 3 · A série'}</p>
+            <h2 className="rj-h2c rj-h2c--light">{collectionTextOf(series.k, lang).title}</h2>
+            <p className="rj-intro rj-intro--light">
+              {en ? `${series.k.recipe_ids.length} recipes, all together for ${fmtBRL(priceOf(series.k))}.` : `${series.k.recipe_ids.length} receitas, todas juntas por ${fmtBRL(priceOf(series.k))}.`}
+            </p>
+            <div className="rj-grid rj-grid--dark">
+              {series.k.recipe_ids.map(id => data.recipes.find(r => r.id === id)).filter((r): r is JournalRecipe => !!r)
+                .map(r => <RecipeCard key={r.id} r={r} lang={lang} cats={data.categories} />)}
+            </div>
+            <p className="rj-intro" style={{ marginTop: '1.6rem', marginBottom: 0 }}>
+              <Link href={collectionHref(lang, series.k.slug)} className="rj-btn rj-btn--gold">{en ? 'Get the whole series' : 'Levar a série completa'} · {fmtBRL(priceOf(series.k))}</Link>
+            </p>
+          </div>
+        </section>
+      )}
+
+      {showLadder && (
         <MoreWithDolly lang={lang} premiumFrom={Math.min(...data.recipes.filter(r => !r.is_free).map(priceOf), 12.9)} />
       )}
 

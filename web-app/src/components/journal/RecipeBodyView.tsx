@@ -13,12 +13,15 @@ export default function RecipeBodyView({ body, lang, yieldText, printable = true
       </div>
       {body.sections.map((s, i) => (
         <div className="rj-part" key={i}>
+          {many && <p className="rj-part__label">{lang === 'en' ? `Part ${i + 1} of ${body.sections.length}` : `Parte ${i + 1} de ${body.sections.length}`}</p>}
           {many && <h3>{s.name}</h3>}
-          <div className="rj-part__grid">
-            <div>
-              <h4>{c.ingredients}</h4>
-              <ul className="rj-ing">{s.ingredients.map((x, j) => <li key={j}>{x}</li>)}</ul>
-            </div>
+          <div className={`rj-part__grid${s.ingredients.length ? '' : ' rj-part__grid--steps'}`}>
+            {s.ingredients.length > 0 && (
+              <div>
+                <h4>{c.ingredients}</h4>
+                <ul className="rj-ing">{s.ingredients.map((x, j) => <li key={j}>{x}</li>)}</ul>
+              </div>
+            )}
             <div>
               <h4>{c.method}</h4>
               <ol className="rj-steps">{s.steps.map((x, j) => <li key={j}>{x}</li>)}</ol>
