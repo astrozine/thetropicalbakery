@@ -97,10 +97,10 @@ export default function SubscriberPicks({ subscriptionId, boxSize }: Props) {
       }}>
         <span style={{ fontSize: '1.5rem' }} aria-hidden>{chosen ? '✅' : '🍫'}</span>
         <div style={{ lineHeight: 1.4 }}>
-          <p style={{ fontWeight: 800, fontSize: '0.98rem' }}>
+          <p style={{ fontWeight: 800, fontSize: '1rem' }}>
             {plan.picks === 0 ? 'Sua caixa desta semana' : chosen ? 'Escolha salva' : 'Escolha os doces da sua próxima caixa'}
           </p>
-          <p style={{ fontSize: '0.85rem', opacity: 0.9 }}>
+          <p style={{ fontSize: '0.975rem', opacity: 0.9 }}>
             {plan.picks === 0 ? box.title
               : chosen ? (surprise ? surpriseText(plan) : `${plan.fixed > 0 ? 'completa + ' : ''}${namesText(names)}`) + '. Pode mudar enquanto esta caixa estiver aberta.'
               : `${box.title}. Sem escolha, a Dolly escolhe por você 🎲`}
@@ -114,8 +114,8 @@ export default function SubscriberPicks({ subscriptionId, boxSize }: Props) {
         kicker={`Caixa de ${size} doces · ${box.title}`}
       />
 
-      {saved === 'saving' && <p style={{ fontSize: '0.85rem', color: '#7a6a61', marginTop: '0.5rem', textAlign: 'center' }}>Salvando…</p>}
-      {saved === 'error' && <p style={{ fontSize: '0.88rem', color: '#c0392b', marginTop: '0.5rem', textAlign: 'center' }}>{message}</p>}
+      {saved === 'saving' && <p style={{ fontSize: '0.975rem', color: '#7a6a61', marginTop: '0.5rem', textAlign: 'center' }}>Salvando…</p>}
+      {saved === 'error' && <p style={{ fontSize: '0.99rem', color: '#c0392b', marginTop: '0.5rem', textAlign: 'center' }}>{message}</p>}
     </div>
   );
 }

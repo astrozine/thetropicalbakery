@@ -18,7 +18,7 @@ export default function PrivacyPolicyPage() {
         <h1 style={{ fontSize: 'clamp(2rem, 5vw, 3rem)', fontFamily: 'var(--font-heading)', color: 'var(--color-primary)', marginBottom: '0.5rem' }}>
           Política de Privacidade
         </h1>
-        <p style={{ color: '#7a6a61', marginBottom: '3rem', fontSize: '0.9rem' }}>
+        <p style={{ color: '#7a6a61', marginBottom: '3rem', fontSize: '1rem' }}>
           Última atualização: {new Date().toLocaleDateString('pt-BR', { year: 'numeric', month: 'long', day: 'numeric' })}
         </p>
 

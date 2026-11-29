@@ -12,7 +12,7 @@ export default function AdminFooter() {
       background: '#f5f6fa', borderTop: '1px solid #dfe4ea', color: '#7f8c8d',
       padding: '0 1.25rem', minHeight: '44px',
       display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '0.25rem 1rem',
-      fontSize: '0.8rem',
+      fontSize: '0.95rem',
     }}>
       <span>&copy; {new Date().getFullYear()} The Tropical Bakery · Painel administrativo</span>
       <span style={{ display: 'inline-flex', gap: '0.25rem' }}>

@@ -50,7 +50,7 @@ const hello = (template: string, name: string) => {
  */
 const bookLook = (o: EbookReceipt): Pick<LayoutOptions, 'look' | 'lang'> => ({
   lang: o.lang ?? 'en',
-  look: { hero: `hero-ebook-${o.lang ?? 'en'}.jpg`, heroAlt: 'Sweet Escape', heroHeight: 431, kicker: 'Sweet Escape', accent: '#ff4f0a' },
+  look: { hero: `hero-ebook-${o.lang ?? 'en'}.jpg`, heroAlt: 'Sweet Escape', heroHeight: 431, kicker: 'Sweet Escape', accent: '#d93d00' },
 });
 
 const link = (o: EbookReceipt) => `${SITE_URL}${EBOOK.thanksPath}?ref=${o.reference}&k=${o.key}&lang=${o.lang ?? 'en'}`;
@@ -98,7 +98,7 @@ const callBlock = (o: EbookReceipt) => {
     kicker(c.paidTitle) +
     `<img src="${SITE_URL}/dolly/dolly-portrait.jpg" alt="Dolly" width="520" style="display:block;width:100%;max-width:520px;height:auto;border-radius:14px;margin:0 0 16px;">` +
     paragraphs(c.paidText) +
-    button(c.paidCta, `${SITE_URL}${claimPath(lang, o.reference, o.key)}`, '#ff4f0a', '#ffffff')
+    button(c.paidCta, `${SITE_URL}${claimPath(lang, o.reference, o.key)}`, '#d93d00', '#ffffff')
   );
 };
 

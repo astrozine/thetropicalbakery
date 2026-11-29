@@ -116,7 +116,7 @@ export default function WaitlistCapture({ theme = 'dark', heading, subheading, p
       <h3 style={{ color: '#c9a257', fontSize: '1.3rem', marginBottom: '1rem', fontFamily: 'var(--font-heading)', textAlign: 'center' }}>
         {heading ?? 'Quero ser avisado do próximo lote!'}
       </h3>
-      <p style={{ fontSize: '0.9rem', color: subtextColor, marginBottom: '1.5rem', textAlign: 'center' }}>
+      <p style={{ fontSize: '1rem', color: subtextColor, marginBottom: '1.5rem', textAlign: 'center' }}>
         {subheading ?? 'Deixe seu contato para ter acesso prioritário ao menu surpresa antes que esgote novamente.'}
       </p>
 
@@ -139,13 +139,13 @@ export default function WaitlistCapture({ theme = 'dark', heading, subheading, p
           
           <div style={{ display: 'flex', alignItems: 'center', margin: '1rem 0' }}>
             <div style={{ flex: 1, height: '1px', background: isLight ? '#ddd' : 'rgba(255,255,255,0.2)' }}></div>
-            <span style={{ padding: '0 1rem', color: subtextColor, fontSize: '0.8rem', textTransform: 'uppercase' }}>Ou</span>
+            <span style={{ padding: '0 1rem', color: subtextColor, fontSize: '0.95rem', textTransform: 'uppercase' }}>Ou</span>
             <div style={{ flex: 1, height: '1px', background: isLight ? '#ddd' : 'rgba(255,255,255,0.2)' }}></div>
           </div>
         </div>
       )}
       
-      {errorMsg && <div style={{ color: '#ff7675', marginBottom: '1rem', fontSize: '0.9rem', textAlign: 'center' }}>{errorMsg}</div>}
+      {errorMsg && <div style={{ color: '#ff7675', marginBottom: '1rem', fontSize: '1rem', textAlign: 'center' }}>{errorMsg}</div>}
       
       <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
         <div>

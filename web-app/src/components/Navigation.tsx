@@ -89,7 +89,7 @@ const BAG_BADGE: React.CSSProperties = {
   position: 'absolute', top: '2px', right: '-6px', minWidth: '17px', height: '17px', padding: '0 4px',
   display: 'inline-flex', alignItems: 'center', justifyContent: 'center', boxSizing: 'border-box',
   background: '#c9a257', color: '#2a1a12', border: '1.5px solid #faf5ec', borderRadius: '999px',
-  fontSize: '0.62rem', fontWeight: 700, lineHeight: 1, fontVariantNumeric: 'tabular-nums', pointerEvents: 'none',
+  fontSize: '0.86rem', fontWeight: 700, lineHeight: 1, fontVariantNumeric: 'tabular-nums', pointerEvents: 'none',
 };
 
 function BagIcon({ size = 22 }: { size?: number }) {
@@ -444,14 +444,14 @@ export default function Navigation() {
                     minWidth: '230px', padding: '1rem 0', borderRadius: '8px', boxShadow: '0 10px 30px rgba(42,26,18,0.1)',
                     display: 'flex', flexDirection: 'column', gap: '0.5rem',
                   }}>
-                    {groupIntro(group.intro, { padding: '0 1.5rem 0.4rem', maxWidth: '260px', fontSize: '0.8rem', lineHeight: 1.4, color: '#8a7a6d', whiteSpace: 'normal' })}
+                    {groupIntro(group.intro, { padding: '0 1.5rem 0.4rem', maxWidth: '260px', fontSize: '0.95rem', lineHeight: 1.4, color: '#8a7a6d', whiteSpace: 'normal' })}
                     {group.links.map((link) => (
                       <NavItem key={link.path} link={link} onClick={() => setOpenGroup(null)} style={{
                         padding: '0.5rem 1.5rem',
                         color: link.highlight ? '#2a1a12' : pathname === link.path ? '#c9a257' : '#594a42',
                         textDecoration: 'none',
                         fontWeight: link.highlight || pathname === link.path ? 'bold' : 'normal',
-                        fontSize: '0.9rem',
+                        fontSize: '1rem',
                         textTransform: 'uppercase',
                         whiteSpace: 'nowrap',
                         ...(link.highlight ? {
@@ -497,7 +497,7 @@ export default function Navigation() {
                   <button 
                     key={lang.code} 
                     onClick={() => { changeLanguage(lang.code); setIsRetreatsDropdownOpen(false); }}
-                    style={{ padding: '0.5rem 1.5rem', color: '#594a42', background: 'none', border: 'none', textAlign: 'left', cursor: 'pointer', fontSize: '0.9rem', textTransform: 'uppercase' }}>
+                    style={{ padding: '0.5rem 1.5rem', color: '#594a42', background: 'none', border: 'none', textAlign: 'left', cursor: 'pointer', fontSize: '1rem', textTransform: 'uppercase' }}>
                     <span aria-hidden style={{ marginRight: '0.5rem' }}>{lang.flag}</span>{lang.name}
                   </button>
                 ))}
@@ -541,7 +541,7 @@ export default function Navigation() {
               display: 'inline-flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '1px',
             }}>
               <PersonIcon size={22} />
-              <span className="nav-login-label" {...ownProps} style={{ fontSize: '0.62rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.5px', whiteSpace: 'nowrap' }}>{shellText('Entrar', ownL)}</span>
+              <span className="nav-login-label" {...ownProps} style={{ fontSize: '0.86rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.5px', whiteSpace: 'nowrap' }}>{shellText('Entrar', ownL)}</span>
             </button>
           )}
           <ClubeModal open={loginOpen} onClose={closeLogin} />
@@ -550,7 +550,7 @@ export default function Navigation() {
             <button type="button" onClick={() => setPhoneLangOpen(o => !o)} aria-label={langLabel} aria-expanded={phoneLangOpen}
               style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#2a1a12', minWidth: '44px', minHeight: '44px', padding: 0, display: 'inline-flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '1px' }}>
               <GlobeIcon size={20} />
-              <span style={{ fontSize: '0.62rem', fontWeight: 700, letterSpacing: '0.5px', whiteSpace: 'nowrap' }}>{LANG_FLAG[pageL !== 'pt' ? pageL : trL] ?? ''} {(pageL !== 'pt' ? pageL : trL).toUpperCase()}</span>
+              <span style={{ fontSize: '0.86rem', fontWeight: 700, letterSpacing: '0.5px', whiteSpace: 'nowrap' }}>{LANG_FLAG[pageL !== 'pt' ? pageL : trL] ?? ''} {(pageL !== 'pt' ? pageL : trL).toUpperCase()}</span>
             </button>
             {phoneLangOpen && (
               <>

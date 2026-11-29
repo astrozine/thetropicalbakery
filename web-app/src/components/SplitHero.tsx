@@ -73,7 +73,7 @@ export default function SplitHero({
           {intro}
         </p>
         {regionNote && (
-          <p style={{ alignSelf: 'flex-start', background: 'rgba(212,175,55,0.14)', border: '1px solid rgba(212,175,55,0.5)', color: '#faf5ec', padding: '0.5rem 1.15rem', borderRadius: '30px', fontSize: '0.83rem', lineHeight: 1.5, marginBottom: '1.75rem' }}>
+          <p style={{ alignSelf: 'flex-start', background: 'rgba(212,175,55,0.14)', border: '1px solid rgba(212,175,55,0.5)', color: '#faf5ec', padding: '0.5rem 1.15rem', borderRadius: '30px', fontSize: '0.965rem', lineHeight: 1.5, marginBottom: '1.75rem' }}>
             📍 {regionNote}
           </p>
         )}

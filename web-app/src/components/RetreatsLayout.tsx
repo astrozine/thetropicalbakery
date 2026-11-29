@@ -196,12 +196,12 @@ export default function RetreatsLayout({ texts, locale = 'pt' }: RetreatsLayoutP
           .rh__card { position: absolute; left: 1.25rem; bottom: -1.3rem; z-index: 3; display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 0.85rem; max-width: min(88%, 340px); padding: 0.7rem 1.05rem 0.7rem 0.95rem; background: rgba(253,250,243,0.97); color: #2a1a12; border: 1px solid rgba(212,175,55,0.6); border-radius: 14px; box-shadow: 0 16px 34px rgba(0,0,0,0.4); }
           .rh__card--right { left: auto; right: 1.25rem; }
           .rh__num { font-family: var(--font-heading); font-size: clamp(1.3rem, 2.1vw, 1.85rem); line-height: 1; color: #b8921f; white-space: nowrap; }
-          .rh__lbl { font-size: 0.82rem; line-height: 1.3; color: #594a42; }
-          .rh__extra { grid-column: 1 / -1; margin-top: 0.5rem; padding-top: 0.5rem; border-top: 1px dashed rgba(212,175,55,0.7); font-size: 0.68rem; font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase; color: #2a1a12; }
+          .rh__lbl { font-size: 0.96rem; line-height: 1.3; color: #594a42; }
+          .rh__extra { grid-column: 1 / -1; margin-top: 0.5rem; padding-top: 0.5rem; border-top: 1px dashed rgba(212,175,55,0.7); font-size: 0.89rem; font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase; color: #2a1a12; }
           .rh__extra span { color: #c9a257; }
           .rh__content { position: relative; z-index: 10; text-align: center; padding: 0 2rem; max-width: 800px; }
           .rh__ribbon { width: clamp(140px, 20vw, 220px); margin: 0 auto 1rem; filter: drop-shadow(0 6px 16px rgba(0,0,0,0.4)); }
-          .rh__location { display: inline-block; color: #c9a257; letter-spacing: 4px; text-transform: uppercase; font-size: 0.85rem; font-weight: 600; margin-bottom: 1.5rem; border-bottom: 1px solid rgba(212,175,55,0.4); padding-bottom: 0.5rem; }
+          .rh__location { display: inline-block; color: #c9a257; letter-spacing: 4px; text-transform: uppercase; font-size: 0.975rem; font-weight: 600; margin-bottom: 1.5rem; border-bottom: 1px solid rgba(212,175,55,0.4); padding-bottom: 0.5rem; }
           .rh__title { font-size: clamp(1.95rem, 7vw, 5.5rem); color: #fff; font-family: var(--font-heading); line-height: 1.1; margin-bottom: 1.5rem; text-shadow: 0 4px 30px rgba(0,0,0,0.5); }
           .rh__text { font-size: clamp(1rem, 2.5vw, 1.3rem); color: rgba(255,255,255,0.85); line-height: 1.9; max-width: 600px; margin: 0 auto 2.5rem; font-weight: 300; }
           .rh__cta { padding: 1rem 3rem; font-size: 1.1rem; letter-spacing: 2px; }
@@ -221,12 +221,12 @@ export default function RetreatsLayout({ texts, locale = 'pt' }: RetreatsLayoutP
             .rh__ph--cake   { bottom: 0; left: 1%; top: auto; right: auto; width: 29%; transform: rotate(-9deg); z-index: 4; }
             .rh__card, .rh__card--right { position: static; left: auto; right: auto; bottom: auto; max-width: none; padding: 0.5rem 0.45rem 0.6rem; column-gap: 0.55rem; background: transparent; border: 0; border-radius: 0; box-shadow: none; grid-template-columns: auto 1fr; }
             .rh__num { font-size: 1.15rem; }
-            .rh__lbl { font-size: 0.72rem; line-height: 1.25; }
-            .rh__extra { margin-top: 0.35rem; padding-top: 0.35rem; font-size: 0.62rem; letter-spacing: 0.9px; }
+            .rh__lbl { font-size: 0.91rem; line-height: 1.25; }
+            .rh__extra { margin-top: 0.35rem; padding-top: 0.35rem; font-size: 0.86rem; letter-spacing: 0.9px; }
             .rh__ph--bundt, .rh__ph--cake { border-radius: 10px; box-shadow: 0 12px 26px rgba(0,0,0,0.5); }
             .rh__content { padding: 0 1.25rem; }
             .rh__ribbon { width: 130px; margin-bottom: 0.75rem; }
-            .rh__location { letter-spacing: 3px; font-size: 0.8rem; margin-bottom: 1.1rem; }
+            .rh__location { letter-spacing: 3px; font-size: 0.95rem; margin-bottom: 1.1rem; }
             .rh__title { margin-bottom: 1.1rem; }
             .rh__text { line-height: 1.75; margin-bottom: 1.75rem; }
             .rh__cta { padding: 0.95rem 2.25rem; font-size: 1.05rem; letter-spacing: 1.5px; }
@@ -252,7 +252,7 @@ export default function RetreatsLayout({ texts, locale = 'pt' }: RetreatsLayoutP
         <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
           <ScrollReveal>
             <div style={{ textAlign: 'center', marginBottom: '3rem' }}>
-              <span style={{ color: '#c9a257', letterSpacing: '3px', textTransform: 'uppercase', fontSize: '0.8rem', fontWeight: 600, marginBottom: '1rem', display: 'block' }}>
+              <span style={{ color: '#c9a257', letterSpacing: '3px', textTransform: 'uppercase', fontSize: '0.95rem', fontWeight: 600, marginBottom: '1rem', display: 'block' }}>
                 {texts.suites.subtitle}
               </span>
               <h2 data-sign-top="🏡" style={{ fontSize: 'clamp(2rem, 4vw, 3.5rem)', fontFamily: 'var(--font-heading)', color: 'var(--color-primary)', lineHeight: '1.15', marginBottom: '1.5rem' }}>

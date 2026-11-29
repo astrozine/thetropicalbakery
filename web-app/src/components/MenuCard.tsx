@@ -132,14 +132,14 @@ export default function MenuCard({ item, picked = false, onTogglePick, flatTop =
               {/* Clicks in here scroll the text rather than open the overlay. */}
               <div ref={textRef} onScroll={measure} onClick={e => e.stopPropagation()} className="ev-card-text" tabIndex={0} aria-label={`Descrição de ${item.name}`}
                 style={{ height: '100%', overflowY: 'auto', paddingRight: '0.35rem', cursor: 'default' }}>
-                <p style={{ color: '#594a42', fontSize: '0.92rem', lineHeight: 1.55, margin: 0 }}>
+                <p style={{ color: '#594a42', fontSize: '1rem', lineHeight: 1.55, margin: 0 }}>
                   {item.description}
                 </p>
                 {contains.length > 0 && (
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.3rem', marginTop: '0.6rem' }} aria-label="Alérgenos">
                     {contains.map(id => {
                       const a = allergenById(id);
-                      return a ? <span key={id} title={`Contém ${a.label}`} style={{ background: '#fdecea', color: '#b03a2e', border: '1px solid #f5b7b1', borderRadius: '20px', padding: '0.1rem 0.5rem', fontSize: '0.75rem', fontWeight: 600 }}>{a.emoji} {a.label}</span> : null;
+                      return a ? <span key={id} title={`Contém ${a.label}`} style={{ background: '#fdecea', color: '#b03a2e', border: '1px solid #f5b7b1', borderRadius: '20px', padding: '0.1rem 0.5rem', fontSize: '0.925rem', fontWeight: 600 }}>{a.emoji} {a.label}</span> : null;
                     })}
                   </div>
                 )}
@@ -153,13 +153,13 @@ export default function MenuCard({ item, picked = false, onTogglePick, flatTop =
 
           {!isMobile && (
             <button type="button" onClick={e => { e.stopPropagation(); setIsOpen(true); }}
-              style={{ alignSelf: 'flex-start', background: 'none', border: 'none', padding: 0, marginTop: '0.55rem', cursor: 'pointer', color: '#8a6d1f', fontWeight: 700, fontSize: '0.82rem', whiteSpace: 'nowrap' }}>
+              style={{ alignSelf: 'flex-start', background: 'none', border: 'none', padding: 0, marginTop: '0.55rem', cursor: 'pointer', color: '#8a6d1f', fontWeight: 700, fontSize: '0.96rem', whiteSpace: 'nowrap' }}>
               Ver detalhes e ingredientes →
             </button>
           )}
 
           {!isMobile && (
-            <div style={{ fontSize: '0.78rem', color: '#7f8c8d', marginTop: '0.4rem', minHeight: '1.2em', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+            <div style={{ fontSize: '0.94rem', color: '#7f8c8d', marginTop: '0.4rem', minHeight: '1.2em', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
               {(item.min_batch_size && item.min_batch_size > 1)
                 ? <><strong>Mín.</strong> {item.min_batch_size} un. · <strong>lotes de</strong> {item.batch_multiplier}</>
                 : null}
@@ -168,7 +168,7 @@ export default function MenuCard({ item, picked = false, onTogglePick, flatTop =
 
           <div style={{ marginTop: isMobile ? 'auto' : '0.6rem', borderTop: isMobile ? 'none' : '1px solid rgba(0,0,0,0.05)', paddingTop: isMobile ? '0' : '0.8rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem' }}>
             <span style={{ fontWeight: 600, color: '#2a1a12', fontSize: isMobile ? '1.05rem' : '1rem', whiteSpace: 'nowrap' }}>
-              R$ {item.price} <span style={{ fontSize: '0.85rem', color: '#7a6a61', fontWeight: 400 }}>/ un.</span>
+              R$ {item.price} <span style={{ fontSize: '0.975rem', color: '#7a6a61', fontWeight: 400 }}>/ un.</span>
             </span>
 
             {!isMobile && (
@@ -183,7 +183,7 @@ export default function MenuCard({ item, picked = false, onTogglePick, flatTop =
                   padding: '0.5rem 0.9rem',
                   borderRadius: '8px',
                   fontWeight: 600,
-                  fontSize: '0.85rem',
+                  fontSize: '0.975rem',
                   textTransform: 'uppercase',
                   letterSpacing: '1px',
                   cursor: 'pointer',

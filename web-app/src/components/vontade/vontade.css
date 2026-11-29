@@ -39,7 +39,7 @@ body:has(.va-shell) .announce-bar { display: none !important; }
 .va-stats { display: flex; gap: 0.3rem; flex-shrink: 0; }
 .va-stat {
   display: inline-flex; align-items: center; gap: 0.2rem; min-height: 36px; padding: 0 0.55rem; border-radius: 12px;
-  font-weight: 900; font-size: 0.92rem; color: #b8aa98; border: 0; background: none;
+  font-weight: 900; font-size: 1rem; color: #b8aa98; border: 0; background: none;
 }
 .va-stat span { font-size: 1.1rem; filter: grayscale(1); opacity: 0.55; }
 .va-stat[data-on] { color: #ff8a00; }
@@ -54,14 +54,14 @@ body:has(.va-shell) .announce-bar { display: none !important; }
 .va-screen { max-width: 32rem; margin: 0 auto; padding: 1.1rem 16px 2.5rem; animation: va-in 0.38s var(--va-bounce); }
 @keyframes va-in { from { opacity: 0; transform: translateY(14px) scale(0.985); } to { opacity: 1; transform: none; } }
 
-.va-kicker { font-size: 0.78rem; font-weight: 900; letter-spacing: 0.1em; text-transform: uppercase; color: var(--va-gold); margin: 0 0 0.3rem; }
+.va-kicker { font-size: 0.94rem; font-weight: 900; letter-spacing: 0.1em; text-transform: uppercase; color: var(--va-gold); margin: 0 0 0.3rem; }
 .va-title { font-weight: 900; font-size: clamp(1.9rem, 8.5vw, 2.5rem); line-height: 1.05; letter-spacing: -0.025em; margin: 0 0 0.55rem; }
 .va-title--q { font-size: clamp(1.55rem, 7vw, 2rem); }
 .va-h2 { display: flex; align-items: center; gap: 0.6rem; font-weight: 900; font-size: 1.15rem; letter-spacing: -0.01em; margin: 1.8rem 0 0.7rem; }
 .va-lead { font-size: 1.02rem; line-height: 1.5; color: var(--va-muted); font-weight: 600; margin: 0 0 1.2rem; }
 .va-lead--tight { margin-bottom: 0.8rem; }
-.va-note { font-size: 0.92rem; color: var(--va-muted); background: var(--va-surface); border: 2px solid var(--va-line); border-radius: 16px; padding: 0.85rem 1rem; font-weight: 600; }
-.va-fine { font-size: 0.8rem; line-height: 1.45; color: var(--va-muted); }
+.va-note { font-size: 1rem; color: var(--va-muted); background: var(--va-surface); border: 2px solid var(--va-line); border-radius: 16px; padding: 0.85rem 1rem; font-weight: 600; }
+.va-fine { font-size: 0.95rem; line-height: 1.45; color: var(--va-muted); }
 .va-muted { color: var(--va-muted); display: inline-flex; align-items: center; gap: 0.25rem; }
 
 /* ---------------------------------------------------------------- the chunky button */
@@ -76,7 +76,7 @@ body:has(.va-shell) .announce-bar { display: none !important; }
 .va-btn:hover { filter: brightness(1.05); }
 .va-btn:active { transform: translateY(5px); box-shadow: 0 0 0 var(--edge); }
 .va-btn--ghost { --edge: var(--va-line-d); background: var(--va-surface); color: var(--va-ink); border: 2px solid var(--va-line-d); box-shadow: 0 4px 0 var(--edge); }
-.va-btn--sm { width: auto; min-height: 44px; font-size: 0.82rem; padding: 0 0.9rem; flex-shrink: 0; }
+.va-btn--sm { width: auto; min-height: 44px; font-size: 0.96rem; padding: 0 0.9rem; flex-shrink: 0; }
 .va-actions { display: flex; flex-direction: column; gap: 0.7rem; margin-top: 1.1rem; }
 /* The main action of a long screen stays under the thumb. */
 .va-dock { position: sticky; bottom: 0; margin: 1.5rem -16px -2.5rem; padding: 0.9rem 16px calc(0.9rem + 5px); background: linear-gradient(to top, var(--va-bg) 70%, transparent); }
@@ -150,7 +150,7 @@ button.va-card:active, a.va-card:active { transform: translateY(4px); box-shadow
 .va-bag__band--top { top: 26px; }
 .va-bag__band--bot { bottom: 34px; }
 .va-bag strong { font-size: 2.2rem; font-weight: 900; letter-spacing: 0.05em; line-height: 1; text-shadow: 0 2px 6px rgba(120,10,30,0.45); }
-.va-bag small { font-size: 0.74rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.06em; opacity: 0.95; }
+.va-bag small { font-size: 0.92rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.06em; opacity: 0.95; }
 
 /* The fighters: food behind, glove in front, the whole pair jabs. */
 .va-fighter { position: absolute; top: 112px; width: 140px; height: 140px; pointer-events: none; animation: 3.4s ease-in-out infinite; }
@@ -201,7 +201,7 @@ button.va-card:active, a.va-card:active { transform: translateY(4px); box-shadow
 .va-pow b { position: relative; font-size: 2.1rem; font-weight: 900; font-style: italic; color: #fff; letter-spacing: 0.02em; text-shadow: 0 3px 0 #b01a37, 0 0 12px rgba(120,10,30,0.5); transform: rotate(-8deg); }
 .is-ko .va-pow { animation: va-powpop 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) 0.2s forwards; }
 @keyframes va-powpop { 0% { opacity: 0; transform: scale(0.2) rotate(-30deg); } 55% { opacity: 1; transform: scale(1.15) rotate(-6deg); } 100% { opacity: 1; transform: scale(1) rotate(-6deg); } }
-.va-ring__cap { margin: 0 auto 0.4rem; max-width: 22rem; font-size: 0.95rem; font-weight: 700; color: var(--va-muted); }
+.va-ring__cap { margin: 0 auto 0.4rem; max-width: 22rem; font-size: 1rem; font-weight: 700; color: var(--va-muted); }
 .va-ring__cap strong { color: var(--va-red); font-weight: 900; }
 
 /* Dolly's real photo with a caption. Her chat bubbles are DollyChat (components/dollyChat.css). */
@@ -210,8 +210,8 @@ button.va-card:active, a.va-card:active { transform: translateY(4px); box-shadow
   background: var(--va-surface); border: 2px solid var(--va-line); box-shadow: 0 5px 0 var(--va-line); animation: va-boing 0.7s var(--va-bounce);
 }
 .va-dolly-photo img { display: block; width: 100%; aspect-ratio: 8 / 9; object-fit: cover; }
-.va-dolly-photo figcaption { padding: 0.75rem 0.95rem 0.85rem; font-size: 0.95rem; line-height: 1.45; font-weight: 700; color: var(--va-ink); }
-.va-dolly-photo figcaption strong { display: block; font-size: 0.74rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.09em; color: var(--va-gold); }
+.va-dolly-photo figcaption { padding: 0.75rem 0.95rem 0.85rem; font-size: 1rem; line-height: 1.45; font-weight: 700; color: var(--va-ink); }
+.va-dolly-photo figcaption strong { display: block; font-size: 0.92rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.09em; color: var(--va-gold); }
 .va-dolly-photo--sm { max-width: 12rem; }
 .va-dolly-photo--sm img { aspect-ratio: 1; }
 
@@ -239,33 +239,33 @@ button.va-card:active, a.va-card:active { transform: translateY(4px); box-shadow
 .va-gb__item[aria-pressed='true'] .va-gb__emoji { animation: va-boing 0.45s var(--va-bounce); }
 .va-gb__emoji { font-size: 1.8rem; line-height: 1; filter: grayscale(0.6); opacity: 0.75; }
 .va-gb__item[aria-pressed='true'] .va-gb__emoji { filter: none; opacity: 1; }
-.va-gb__item small { font-size: 0.74rem; font-weight: 800; line-height: 1.2; text-align: center; }
+.va-gb__item small { font-size: 0.92rem; font-weight: 800; line-height: 1.2; text-align: center; }
 .va-gb__letter {
   position: absolute; top: -8px; left: -6px; width: 22px; height: 22px; border-radius: 8px; display: grid; place-items: center;
-  font-size: 0.72rem; font-weight: 900; background: var(--va-line-d); color: #fff;
+  font-size: 0.91rem; font-weight: 900; background: var(--va-line-d); color: #fff;
 }
 .va-gb__item[aria-pressed='true'] .va-gb__letter { background: var(--va-green); }
-.va-gb__msg { font-weight: 800; font-size: 0.92rem; margin: 0.9rem 0 0; }
+.va-gb__msg { font-weight: 800; font-size: 1rem; margin: 0.9rem 0 0; }
 @keyframes va-boing { 0% { transform: scale(1); } 40% { transform: scale(1.35) rotate(-8deg); } 100% { transform: scale(1); } }
 
-.va-more { margin-top: 0.6rem; font-size: 0.92rem; line-height: 1.5; }
+.va-more { margin-top: 0.6rem; font-size: 1rem; line-height: 1.5; }
 .va-more summary { display: inline-flex; align-items: center; gap: 0.35rem; min-height: 44px; cursor: pointer; list-style: none; font-weight: 900; color: var(--va-green-d); }
 .va-more summary::-webkit-details-marker { display: none; }
 .va-more p { margin: 0 0 0.6rem; color: var(--va-muted); font-weight: 600; }
 
 /* Insight. */
 .va-insight { text-align: left; }
-.va-insight__row { display: grid; grid-template-columns: 7.5rem 1fr 2.2rem; align-items: center; gap: 0.6rem; margin: 0.5rem 0; font-size: 0.88rem; font-weight: 800; }
+.va-insight__row { display: grid; grid-template-columns: 7.5rem 1fr 2.2rem; align-items: center; gap: 0.6rem; margin: 0.5rem 0; font-size: 0.99rem; font-weight: 800; }
 .va-insight__row b { text-align: right; font-size: 1.05rem; }
 .va-insight__bar { height: 14px; border-radius: 999px; background: var(--va-soft); overflow: hidden; }
 .va-insight__bar i { display: block; height: 100%; border-radius: inherit; background: var(--va-red); }
 .va-insight__bar i[data-tone='good'] { background: var(--va-green); }
-.va-insight small { color: var(--va-muted); font-weight: 600; font-size: 0.8rem; }
+.va-insight small { color: var(--va-muted); font-weight: 600; font-size: 0.95rem; }
 
 /* Week. */
-.va-week__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem; font-size: 0.95rem; }
+.va-week__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem; font-size: 1rem; }
 .va-week__head span { display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 900; }
-.va-week__head strong { font-size: 0.82rem; color: var(--va-muted); font-weight: 800; }
+.va-week__head strong { font-size: 0.96rem; color: var(--va-muted); font-weight: 800; }
 .va-dots { list-style: none; display: grid; grid-template-columns: repeat(7, 1fr); gap: 0.35rem; margin: 0.9rem 0 0; padding: 0; }
 .va-dots li { display: flex; flex-direction: column; align-items: center; gap: 0.3rem; }
 .va-dots li span {
@@ -274,27 +274,27 @@ button.va-card:active, a.va-card:active { transform: translateY(4px); box-shadow
 }
 .va-dots li[data-on] span { background: #ff9600; box-shadow: 0 3px 0 #d97c00; }
 .va-dots li[data-today] span { outline: 3px solid var(--va-gold); outline-offset: 2px; }
-.va-dots small { font-size: 0.75rem; color: var(--va-muted); text-transform: uppercase; font-weight: 800; }
+.va-dots small { font-size: 0.925rem; color: var(--va-muted); text-transform: uppercase; font-weight: 800; }
 
 .va-next, .va-install { display: flex; align-items: center; gap: 0.85rem; }
 .va-next > span:nth-child(2), .va-install > span:nth-child(2) { flex: 1; display: flex; flex-direction: column; gap: 0.15rem; }
-.va-next strong, .va-install strong { font-size: 0.98rem; font-weight: 900; }
-.va-next small, .va-install small { font-size: 0.85rem; color: var(--va-muted); line-height: 1.35; font-weight: 600; }
+.va-next strong, .va-install strong { font-size: 1rem; font-weight: 900; }
+.va-next small, .va-install small { font-size: 0.975rem; color: var(--va-muted); line-height: 1.35; font-weight: 600; }
 .va-row__go { font-size: 1.8rem; font-weight: 900; color: var(--va-line-d); }
 
 /* ---------------------------------------------------------------- one question per screen */
 .va-q__top { display: flex; align-items: center; gap: 0.8rem; margin-bottom: 1rem; }
-.va-back { background: none; border: 0; color: var(--va-muted); font-size: 0.98rem; font-weight: 800; min-height: 44px; padding: 0 0.25rem 0 0; cursor: pointer; }
+.va-back { background: none; border: 0; color: var(--va-muted); font-size: 1rem; font-weight: 800; min-height: 44px; padding: 0 0.25rem 0 0; cursor: pointer; }
 .va-back--x { font-size: 2rem; line-height: 1; min-width: 44px; padding: 0; color: var(--va-line-d); }
 .va-progress { flex: 1; height: 16px; border-radius: 999px; background: var(--va-soft); overflow: hidden; display: block; }
 .va-pill {
   display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.3rem 0.75rem; margin-bottom: 0.6rem; border-radius: 999px;
-  background: var(--va-surface); border: 2px solid var(--va-line); font-weight: 800; font-size: 0.85rem;
+  background: var(--va-surface); border: 2px solid var(--va-line); font-weight: 800; font-size: 0.975rem;
 }
 
 .va-group { margin-top: 0.4rem; }
 .va-group + .va-group { margin-top: 1.4rem; }
-.va-group__label { font-size: 0.8rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.09em; color: var(--va-muted); margin: 0 0 0.6rem; text-align: left; }
+.va-group__label { font-size: 0.95rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.09em; color: var(--va-muted); margin: 0 0 0.6rem; text-align: left; }
 .va-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
 
 /* Colored tiles: background from --c, darker edge below. */
@@ -310,7 +310,7 @@ button.va-card:active, a.va-card:active { transform: translateY(4px); box-shadow
 }
 .va-choice__emoji { font-size: 2.7rem; line-height: 1; margin-bottom: auto; filter: drop-shadow(0 3px 0 rgba(0,0,0,0.15)); }
 .va-choice strong { font-weight: 900; font-size: 1.02rem; line-height: 1.15; }
-.va-choice small { font-size: 0.8rem; font-weight: 700; opacity: 0.85; }
+.va-choice small { font-size: 0.95rem; font-weight: 700; opacity: 0.85; }
 
 .va-list { display: flex; flex-direction: column; gap: 0.8rem; }
 .va-row {
@@ -321,12 +321,12 @@ button.va-card:active, a.va-card:active { transform: translateY(4px); box-shadow
 .va-row:active { transform: translateY(4px); box-shadow: 0 0 0 var(--va-line-d); }
 .va-row > span:nth-child(2) { flex: 1; display: flex; flex-direction: column; }
 .va-row strong { font-size: 1.08rem; font-weight: 900; }
-.va-row small { font-size: 0.88rem; color: var(--va-muted); font-weight: 600; }
+.va-row small { font-size: 0.99rem; color: var(--va-muted); font-weight: 600; }
 
 .va-chips { display: flex; flex-wrap: wrap; gap: 0.55rem; margin-bottom: 0.5rem; }
 .va-chip {
   display: inline-flex; align-items: center; gap: 0.35rem; min-height: 44px; padding: 0 0.95rem; border-radius: 14px;
-  border: 2px solid var(--va-line-d); background: var(--va-surface); color: inherit; font-size: 0.93rem; font-weight: 800; cursor: pointer;
+  border: 2px solid var(--va-line-d); background: var(--va-surface); color: inherit; font-size: 1rem; font-weight: 800; cursor: pointer;
   box-shadow: 0 3px 0 var(--va-line-d); transition: transform 0.08s, box-shadow 0.08s; white-space: nowrap;
 }
 .va-chip:active { transform: translateY(3px); box-shadow: 0 0 0 var(--va-line-d); }
@@ -337,7 +337,7 @@ button.va-card:active, a.va-card:active { transform: translateY(4px); box-shadow
   text-align: left; border-radius: 20px; padding: 0.95rem 1.1rem; margin: 0.3rem 0 1.1rem;
   background: color-mix(in srgb, var(--c) 14%, var(--va-surface)); border: 2px solid color-mix(in srgb, var(--c) 45%, var(--va-surface));
 }
-.va-same small { display: block; font-size: 0.75rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.08em; color: var(--va-muted); margin-bottom: 0.2rem; }
+.va-same small { display: block; font-size: 0.925rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.08em; color: var(--va-muted); margin-bottom: 0.2rem; }
 .va-same strong { font-size: 1.02rem; line-height: 1.4; font-weight: 800; }
 
 .va-recipe {
@@ -345,8 +345,8 @@ button.va-card:active, a.va-card:active { transform: translateY(4px); box-shadow
 }
 .va-recipe__emoji { font-size: 3.6rem; line-height: 1; margin-bottom: 0.3rem; filter: drop-shadow(0 4px 0 rgba(0,0,0,0.15)); animation: va-boing 0.6s var(--va-bounce); }
 .va-recipe strong { font-weight: 900; font-size: 1.4rem; line-height: 1.15; letter-spacing: -0.01em; }
-.va-recipe small { font-size: 0.88rem; font-weight: 700; opacity: 0.9; }
-.va-meta { display: flex; flex-wrap: wrap; gap: 0.4rem; font-size: 0.82rem; font-weight: 800; }
+.va-recipe small { font-size: 0.99rem; font-weight: 700; opacity: 0.9; }
+.va-meta { display: flex; flex-wrap: wrap; gap: 0.4rem; font-size: 0.96rem; font-weight: 800; }
 .va-meta span { background: rgba(255,255,255,0.25); padding: 0.25rem 0.65rem; border-radius: 999px; }
 
 .va-locked {
@@ -356,30 +356,30 @@ button.va-card:active, a.va-card:active { transform: translateY(4px); box-shadow
 }
 .va-locked__emoji { font-size: 2.2rem; filter: blur(2px) grayscale(0.4); }
 .va-locked > span:nth-child(2) { display: flex; flex-direction: column; gap: 0.1rem; }
-.va-locked small { display: inline-flex; align-items: center; gap: 0.25rem; font-size: 0.82rem; font-weight: 800; color: var(--va-gold); }
+.va-locked small { display: inline-flex; align-items: center; gap: 0.25rem; font-size: 0.96rem; font-weight: 800; color: var(--va-gold); }
 .va-locked strong { font-size: 1.02rem; font-weight: 900; }
 
 .va-hero { position: relative; border-radius: 28px; padding: 1.5rem 1.25rem 1.3rem; margin-top: 0.4rem; overflow: hidden; background: var(--c); box-shadow: 0 6px 0 color-mix(in srgb, var(--c) 70%, #000); }
 .va-hero::after { content: ''; position: absolute; right: -40px; top: -40px; width: 160px; height: 160px; border-radius: 50%; background: rgba(255,255,255,0.12); pointer-events: none; }
 .va-hero__emoji { display: block; font-size: 3.8rem; line-height: 1; margin-bottom: 0.5rem; filter: drop-shadow(0 4px 0 rgba(0,0,0,0.15)); animation: va-boing 0.6s var(--va-bounce); }
-.va-hero small { font-size: 0.78rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.1em; opacity: 0.8; }
+.va-hero small { font-size: 0.94rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.1em; opacity: 0.8; }
 .va-hero h1 { font-weight: 900; font-size: 1.75rem; line-height: 1.1; letter-spacing: -0.02em; margin: 0.1rem 0 0.6rem; }
-.va-hero p { margin: 0; font-size: 0.98rem; line-height: 1.5; font-weight: 700; opacity: 0.92; }
-.va-why { margin: 1rem 0 0; padding: 0.8rem 1rem; border-radius: 16px; background: var(--va-green-l); font-size: 0.94rem; line-height: 1.45; font-weight: 600; }
+.va-hero p { margin: 0; font-size: 1rem; line-height: 1.5; font-weight: 700; opacity: 0.92; }
+.va-why { margin: 1rem 0 0; padding: 0.8rem 1rem; border-radius: 16px; background: var(--va-green-l); font-size: 1rem; line-height: 1.45; font-weight: 600; }
 .va-why strong { font-weight: 900; color: var(--va-green-d); }
-.va-contains { font-size: 0.9rem; color: var(--va-muted); margin: 0.8rem 0 0; font-weight: 700; }
+.va-contains { font-size: 1rem; color: var(--va-muted); margin: 0.8rem 0 0; font-weight: 700; }
 .va-ing { margin: 0; padding-left: 1.2rem; line-height: 1.75; font-size: 1rem; font-weight: 600; }
 .va-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.6rem; }
 .va-steps button {
   display: flex; gap: 0.85rem; align-items: flex-start; width: 100%; padding: 0.85rem 0.95rem; border-radius: 18px; cursor: pointer;
   background: var(--va-surface); border: 2px solid var(--va-line-d); box-shadow: 0 4px 0 var(--va-line-d);
-  text-align: left; font-size: 0.99rem; line-height: 1.45; font-weight: 600; color: inherit; transition: transform 0.08s, box-shadow 0.08s;
+  text-align: left; font-size: 1rem; line-height: 1.45; font-weight: 600; color: inherit; transition: transform 0.08s, box-shadow 0.08s;
 }
 .va-steps button:active { transform: translateY(4px); box-shadow: 0 0 0 var(--va-line-d); }
 .va-steps button[aria-pressed='true'] { background: var(--va-green-l); border-color: var(--va-green); box-shadow: 0 4px 0 var(--va-green); color: var(--va-muted); }
-.va-steps__n { flex-shrink: 0; width: 2rem; height: 2rem; border-radius: 50%; background: var(--va-soft); display: grid; place-items: center; font-weight: 900; font-size: 0.9rem; }
+.va-steps__n { flex-shrink: 0; width: 2rem; height: 2rem; border-radius: 50%; background: var(--va-soft); display: grid; place-items: center; font-weight: 900; font-size: 1rem; }
 .va-steps button[aria-pressed='true'] .va-steps__n { background: var(--va-green); color: #fff; animation: va-boing 0.4s var(--va-bounce); }
-.va-tip { margin: 1rem 0 0; padding: 0.9rem 1rem; border-radius: 16px; background: #fff4d0; color: #4a3800; font-size: 0.96rem; line-height: 1.5; font-weight: 600; }
+.va-tip { margin: 1rem 0 0; padding: 0.9rem 1rem; border-radius: 16px; background: #fff4d0; color: #4a3800; font-size: 1rem; line-height: 1.5; font-weight: 600; }
 
 /* ---------------------------------------------------------------- the win */
 .va-won { position: relative; text-align: center; padding-top: 1.5rem; }
@@ -393,7 +393,7 @@ button.va-card:active, a.va-card:active { transform: translateY(4px); box-shadow
 .va-gcard { display: flex; flex-direction: column; align-items: flex-start; gap: 0.3rem; min-height: 9.5rem; padding: 1rem; border-radius: 22px; }
 .va-gcard__emoji { font-size: 2.4rem; line-height: 1; margin-bottom: auto; filter: drop-shadow(0 3px 0 rgba(0,0,0,0.15)); }
 .va-gcard strong { font-weight: 900; font-size: 1rem; line-height: 1.15; }
-.va-gcard small { font-size: 0.76rem; font-weight: 800; opacity: 0.85; }
+.va-gcard small { font-size: 0.93rem; font-weight: 800; opacity: 0.85; }
 
 .va-effort { display: inline-flex; gap: 4px; }
 .va-effort i { width: 18px; height: 10px; border-radius: 4px; background: var(--va-soft); }
@@ -408,18 +408,18 @@ button.va-card:active, a.va-card:active { transform: translateY(4px); box-shadow
   display: grid; grid-template-columns: 1fr; gap: 0.1rem; padding: 0.85rem 1rem; border-radius: 18px;
   background: var(--va-surface); border: 2px solid var(--va-line); text-align: left;
 }
-.va-swaps__from { font-size: 0.88rem; font-weight: 700; color: var(--va-muted); text-decoration: line-through; text-decoration-thickness: 2px; text-decoration-color: var(--va-red); }
+.va-swaps__from { font-size: 0.99rem; font-weight: 700; color: var(--va-muted); text-decoration: line-through; text-decoration-thickness: 2px; text-decoration-color: var(--va-red); }
 .va-swaps__arrow { font-weight: 900; color: var(--va-green); line-height: 1; }
 .va-swaps strong { font-size: 1.05rem; font-weight: 900; }
-.va-swaps small { font-size: 0.86rem; color: var(--va-muted); font-weight: 600; }
+.va-swaps small { font-size: 0.98rem; color: var(--va-muted); font-weight: 600; }
 
 .va-honest { margin-top: 0; }
 .va-honest__row { display: flex; align-items: center; justify-content: space-between; gap: 0.8rem; padding-bottom: 0.7rem; margin-bottom: 0.7rem; border-bottom: 2px solid var(--va-line); }
 .va-honest__row span { display: flex; flex-direction: column; }
-.va-honest__row small { font-size: 0.78rem; font-weight: 800; color: var(--va-muted); text-transform: uppercase; letter-spacing: 0.06em; }
+.va-honest__row small { font-size: 0.94rem; font-weight: 800; color: var(--va-muted); text-transform: uppercase; letter-spacing: 0.06em; }
 .va-honest__row strong { font-size: 1.15rem; font-weight: 900; }
-.va-honest p { margin: 0; font-size: 0.97rem; line-height: 1.55; font-weight: 600; }
-.va-ally { margin: 0.8rem 0 0 !important; padding: 0.65rem 0.85rem; border-radius: 14px; background: var(--va-green-l); font-size: 0.9rem !important; font-weight: 700; }
+.va-honest p { margin: 0; font-size: 1rem; line-height: 1.55; font-weight: 600; }
+.va-ally { margin: 0.8rem 0 0 !important; padding: 0.65rem 0.85rem; border-radius: 14px; background: var(--va-green-l); font-size: 1rem !important; font-weight: 700; }
 
 .va-rail { display: grid; grid-auto-flow: column; grid-auto-columns: 9.5rem; gap: 0.75rem; overflow-x: auto; margin: 0 -16px; padding: 0 16px 0.5rem; scroll-snap-type: x mandatory; scrollbar-width: none; }
 .va-rail::-webkit-scrollbar { display: none; }
@@ -435,13 +435,13 @@ button.va-card:active, a.va-card:active { transform: translateY(4px); box-shadow
 }
 .va-path li[data-locked] .va-path__node { background: var(--va-soft); color: var(--va-muted); box-shadow: 0 5px 0 var(--va-line-d); }
 .va-path__body { flex: 1; background: var(--va-surface); border: 2px solid var(--va-line); border-radius: 18px; padding: 0.75rem 0.95rem; }
-.va-path__body small { font-size: 0.75rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.08em; color: var(--va-gold); }
+.va-path__body small { font-size: 0.925rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.08em; color: var(--va-gold); }
 .va-path__body strong { display: block; font-size: 1.05rem; font-weight: 900; margin: 0.1rem 0 0.3rem; }
-.va-path__body p { margin: 0; font-size: 0.94rem; line-height: 1.5; font-weight: 600; }
+.va-path__body p { margin: 0; font-size: 1rem; line-height: 1.5; font-weight: 600; }
 .va-blur { color: transparent; text-shadow: 0 0 8px rgba(42,26,18,0.45); user-select: none; }
 .va-traps { margin-top: 0.2rem; }
 .va-traps ul { list-style: none; padding: 0; margin: 0.3rem 0 0; display: grid; gap: 0.7rem; }
-.va-traps li { display: flex; flex-direction: column; gap: 0.15rem; font-size: 0.95rem; line-height: 1.45; font-weight: 600; }
+.va-traps li { display: flex; flex-direction: column; gap: 0.15rem; font-size: 1rem; line-height: 1.45; font-weight: 600; }
 .va-traps li strong { font-weight: 900; }
 .va-careful { margin: 0.9rem 0 0; padding: 0.7rem 0.9rem; border-radius: 14px; background: var(--va-soft); }
 .va-unlock {
@@ -453,7 +453,7 @@ button.va-card:active, a.va-card:active { transform: translateY(4px); box-shadow
 .va-unlock__icon { font-size: 2.2rem; animation: va-wiggle 3.5s ease-in-out infinite; }
 .va-unlock > span:nth-child(2) { flex: 1; display: flex; flex-direction: column; gap: 0.15rem; }
 .va-unlock strong { font-weight: 900; font-size: 1.05rem; }
-.va-unlock small { font-size: 0.86rem; font-weight: 700; opacity: 0.85; }
+.va-unlock small { font-size: 0.98rem; font-weight: 700; opacity: 0.85; }
 .va-skeleton { height: 12rem; background: linear-gradient(90deg, var(--va-soft) 25%, var(--va-surface) 50%, var(--va-soft) 75%) 0 0 / 200% 100%; animation: va-shimmer 1.2s linear infinite; }
 @keyframes va-shimmer { to { background-position: -200% 0; } }
 
@@ -464,7 +464,7 @@ button.va-card:active, a.va-card:active { transform: translateY(4px); box-shadow
 }
 .va-gift__icon { display: block; font-size: 2.8rem; line-height: 1; margin-bottom: 0.4rem; animation: va-wiggle 3.5s ease-in-out infinite; }
 .va-gift strong { display: block; font-size: 1.15rem; font-weight: 900; margin-bottom: 0.35rem; }
-.va-gift p { margin: 0 0 0.9rem; font-size: 0.95rem; line-height: 1.5; font-weight: 600; }
+.va-gift p { margin: 0 0 0.9rem; font-size: 1rem; line-height: 1.5; font-weight: 600; }
 .va-gift__login { border-radius: 18px; padding: 0.4rem; background: #fffaf0; color: #2a1a12; text-align: left; }
 
 .va-offer {
@@ -472,21 +472,21 @@ button.va-card:active, a.va-card:active { transform: translateY(4px); box-shadow
   background: var(--va-surface); border: 2px solid var(--va-gold); box-shadow: 0 5px 0 #d4a017;
 }
 .va-offer strong { display: block; font-size: 1.08rem; font-weight: 900; margin: 0 2rem 0.35rem 0; }
-.va-offer p:not(.va-kicker) { margin: 0 0 0.9rem; font-size: 0.94rem; line-height: 1.5; font-weight: 600; color: var(--va-muted); }
+.va-offer p:not(.va-kicker) { margin: 0 0 0.9rem; font-size: 1rem; line-height: 1.5; font-weight: 600; color: var(--va-muted); }
 .va-offer__x { position: absolute; top: 6px; right: 6px; width: 44px; height: 44px; border: 0; background: none; font-size: 1.6rem; color: var(--va-muted); cursor: pointer; }
 
 .va-checks { list-style: none; margin: 0.3rem 0 0; padding: 0; display: grid; gap: 0.5rem; }
-.va-checks li { position: relative; padding-left: 1.9rem; font-size: 0.96rem; line-height: 1.4; font-weight: 700; }
+.va-checks li { position: relative; padding-left: 1.9rem; font-size: 1rem; line-height: 1.4; font-weight: 700; }
 .va-checks li::before {
   content: '✓'; position: absolute; left: 0; top: 0; width: 1.35rem; height: 1.35rem; border-radius: 50%;
-  background: var(--va-green); color: #fff; font-size: 0.78rem; font-weight: 900; display: grid; place-items: center;
+  background: var(--va-green); color: #fff; font-size: 0.94rem; font-weight: 900; display: grid; place-items: center;
 }
 .va-compare--plus { border-color: var(--va-gold); box-shadow: 0 4px 0 #d4a017; }
 .va-price { display: flex; flex-direction: column; align-items: center; gap: 0.15rem; margin: 0.4rem 0 0.9rem; text-align: center; }
 .va-price strong { font-size: 2.3rem; font-weight: 900; letter-spacing: -0.02em; line-height: 1; }
-.va-price span { font-size: 0.86rem; font-weight: 800; color: var(--va-muted); }
+.va-price span { font-size: 0.98rem; font-weight: 800; color: var(--va-muted); }
 .va-pix { display: flex; flex-direction: column; align-items: center; gap: 0.7rem; text-align: center; }
-.va-pix p { margin: 0; font-size: 0.94rem; line-height: 1.5; font-weight: 600; }
+.va-pix p { margin: 0; font-size: 1rem; line-height: 1.5; font-weight: 600; }
 .va-pix img { border-radius: 16px; background: #fff; padding: 8px; border: 2px solid var(--va-line); }
 .va-center { text-align: center; margin-top: 1.2rem; }
 .va-btn:disabled { opacity: 0.6; cursor: default; }
@@ -499,8 +499,8 @@ button.va-card:active, a.va-card:active { transform: translateY(4px); box-shadow
   display: flex; flex-direction: column; align-items: flex-start; gap: 0.2rem; min-height: 9rem; padding: 0.95rem; border-radius: 20px; overflow: hidden;
 }
 .va-tile__emoji { font-size: 2.2rem; margin-bottom: auto; filter: drop-shadow(0 3px 0 rgba(0,0,0,0.15)); }
-.va-tile strong { font-size: 0.95rem; line-height: 1.22; font-weight: 900; }
-.va-tile small { display: inline-flex; align-items: center; gap: 0.25rem; font-size: 0.78rem; font-weight: 800; opacity: 0.9; }
+.va-tile strong { font-size: 1rem; line-height: 1.22; font-weight: 900; }
+.va-tile small { display: inline-flex; align-items: center; gap: 0.25rem; font-size: 0.94rem; font-weight: 800; opacity: 0.9; }
 .va-tile--locked { --c: var(--va-soft); --edge: var(--va-line-d); color: var(--va-muted); border: 2px dashed var(--va-line-d); }
 .va-tile--locked .va-tile__emoji { filter: grayscale(1) blur(1.5px); opacity: 0.6; }
 
@@ -515,12 +515,12 @@ button.va-card:active, a.va-card:active { transform: translateY(4px); box-shadow
 .va-tile .va-photo { width: calc(100% + 1.9rem); margin: -0.95rem -0.95rem auto; aspect-ratio: 4 / 3; }
 
 /* The rules behind every recipe. */
-.va-rules { text-align: left; margin: 1.2rem 0 0; font-size: 0.92rem; line-height: 1.5; }
+.va-rules { text-align: left; margin: 1.2rem 0 0; font-size: 1rem; line-height: 1.5; }
 .va-rules summary { display: inline-flex; align-items: center; gap: 0.35rem; min-height: 44px; cursor: pointer; list-style: none; font-weight: 900; color: var(--va-green-d); }
 .va-rules summary::-webkit-details-marker { display: none; }
 .va-rules ul { list-style: none; padding: 0; margin: 0.2rem 0 0.6rem; display: grid; gap: 0.5rem; }
 .va-rules li { display: flex; gap: 0.55rem; background: var(--va-surface); border: 2px solid var(--va-line); border-radius: 14px; padding: 0.65rem 0.8rem; font-weight: 600; }
-.va-rules p { color: var(--va-muted); font-size: 0.8rem; margin: 0; }
+.va-rules p { color: var(--va-muted); font-size: 0.95rem; margin: 0; }
 
 /* ---------------------------------------------------------------- tab bar */
 .va-tabs {
@@ -530,7 +530,7 @@ button.va-card:active, a.va-card:active { transform: translateY(4px); box-shadow
 }
 .va-tabs button {
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.1rem; min-height: 56px;
-  background: none; border: 2px solid transparent; border-radius: 16px; font-size: 0.72rem; font-weight: 900; color: var(--va-muted);
+  background: none; border: 2px solid transparent; border-radius: 16px; font-size: 0.91rem; font-weight: 900; color: var(--va-muted);
   cursor: pointer; letter-spacing: 0.02em; transition: background 0.15s;
 }
 .va-tabs__icon { font-size: 1.5rem; line-height: 1; filter: grayscale(0.7); opacity: 0.7; transition: transform 0.3s var(--va-bounce); }
@@ -583,10 +583,10 @@ button.va-card:active, a.va-card:active { transform: translateY(4px); box-shadow
   .va-tabs__brand img { width: 42px; height: 42px; object-fit: contain; }
   .va-tabs__brand span { display: flex; flex-direction: column; line-height: 1.15; }
   .va-tabs__brand strong { font-family: var(--va-arcade, inherit); font-weight: 400; font-size: 1.05rem; letter-spacing: 0.02em; color: #ffd84d; }
-  .va-tabs__brand small { font-size: 0.74rem; font-weight: 700; color: #b6a9cf; }
+  .va-tabs__brand small { font-size: 0.92rem; font-weight: 700; color: #b6a9cf; }
   .va-tabs button {
     flex-direction: row; justify-content: flex-start; gap: 0.9rem; min-height: 62px; padding: 0 1rem; border-radius: 16px; border: 2px solid transparent;
-    font-size: 0.98rem; letter-spacing: 0.08em; text-transform: uppercase; color: #b6a9cf; transition: background 0.15s, transform 0.15s;
+    font-size: 1rem; letter-spacing: 0.08em; text-transform: uppercase; color: #b6a9cf; transition: background 0.15s, transform 0.15s;
   }
   .va-tabs button:hover:not([aria-current]) { background: rgba(255, 255, 255, 0.06); color: #fff; transform: translateX(3px); }
   .va-tabs button[aria-current] {
@@ -639,7 +639,7 @@ button.va-card:active, a.va-card:active { transform: translateY(4px); box-shadow
   .va-hud__info { flex: 1; display: flex; flex-direction: column; gap: 0.3rem; max-width: 320px; min-width: 0; }
   .va-hud__side--foe .va-hud__info { align-items: flex-end; text-align: right; }
   .va-hud__info b { font-family: var(--va-arcade, inherit); font-weight: 400; font-size: 1.1rem; color: #fff; letter-spacing: 0.03em; text-shadow: 0 3px 0 rgba(0, 0, 0, 0.45); }
-  .va-hud__info small { font-size: 0.72rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.09em; color: #c9bde6; }
+  .va-hud__info small { font-size: 0.91rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.09em; color: #c9bde6; }
   .va-hud__bar {
     display: flex; width: 100%; height: 22px; overflow: hidden; background: #0a0613; border: 3px solid #fff; border-radius: 5px;
     transform: skewX(-18deg); box-shadow: 0 4px 0 rgba(0, 0, 0, 0.4);
@@ -652,9 +652,9 @@ button.va-card:active, a.va-card:active { transform: translateY(4px); box-shadow
   .va-hud__foe img { width: 48px; height: 48px; filter: drop-shadow(0 4px 0 rgba(0, 0, 0, 0.35)); }
   .va-hud__foe img + img { margin-left: -14px; }
   .va-hud__mid { display: flex; flex-direction: column; align-items: center; color: #fff; line-height: 1; }
-  .va-hud__mid small { font-family: var(--va-arcade, inherit); font-size: 0.72rem; letter-spacing: 0.25em; color: #ffc93c; text-transform: uppercase; }
+  .va-hud__mid small { font-family: var(--va-arcade, inherit); font-size: 0.91rem; letter-spacing: 0.25em; color: #ffc93c; text-transform: uppercase; }
   .va-hud__mid b { font-family: var(--va-arcade, inherit); font-weight: 400; font-size: 2.6rem; text-shadow: 0 4px 0 #b01a37, 0 0 24px rgba(255, 120, 120, 0.4); margin: 0.15rem 0; }
-  .va-hud__mid span { font-size: 0.95rem; font-weight: 900; }
+  .va-hud__mid span { font-size: 1rem; font-weight: 900; }
   .va-hud__sound {
     display: grid; place-items: center; position: absolute; right: 1.4rem; top: 9.2rem; z-index: 5; width: 46px; height: 46px; border-radius: 14px; cursor: pointer;
     font-size: 1.25rem; background: rgba(255, 255, 255, 0.1); border: 2px solid rgba(255, 255, 255, 0.25); color: #fff;
@@ -697,7 +697,7 @@ button.va-card:active, a.va-card:active { transform: translateY(4px); box-shadow
     backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
   }
   .va-arena__dialog .dc { margin: 0 0 0.5rem; }
-  .va-arena__dialog .dc__name { font-family: var(--va-arcade, inherit); font-weight: 400; color: #ffc93c; letter-spacing: 0.06em; font-size: 0.9rem; }
+  .va-arena__dialog .dc__name { font-family: var(--va-arcade, inherit); font-weight: 400; color: #ffc93c; letter-spacing: 0.06em; font-size: 1rem; }
   .va-arena__dialog .dc__avatar img { width: 64px; height: 64px; border-radius: 16px; }
   .va-arena__dialog .dc__col { flex-direction: row; flex-wrap: wrap; align-items: flex-start; }
   .va-arena__dialog .dc__name { flex-basis: 100%; }
@@ -878,7 +878,7 @@ body:has(.va-shell) .nav-actions > a { padding: 0.4rem 0.9rem !important; }
   .va-arena__ropes i:nth-child(2) { background: linear-gradient(#ffc0cb, #d9677f); }
   .va-arena__ropes i:nth-child(3) { background: linear-gradient(#fff6e6, #cdbd9f); }
   .va-arena__ropes::before, .va-arena__ropes::after { width: 12px; border-radius: 999px 999px 3px 3px; background: linear-gradient(90deg, #8a6a2e, #f1d79a 45%, #8a6a2e); }
-  .va-arena__press { font-family: inherit; font-weight: 800; font-size: 0.85rem; letter-spacing: 0.22em; color: #f0d48f; }
+  .va-arena__press { font-family: inherit; font-weight: 800; font-size: 0.975rem; letter-spacing: 0.22em; color: #f0d48f; }
   .va-arena__dialog {
     background: rgba(7, 22, 18, 0.9); border: 1.5px solid #c9a257; border-radius: 22px 22px 22px 6px;
     box-shadow: 0 0 0 5px rgba(7, 22, 18, 0.9), 0 0 0 6px rgba(201, 162, 87, 0.35);
@@ -978,7 +978,7 @@ img.va-tabs__icon { width: 30px; height: 30px; object-fit: contain; filter: satu
   img.va-choice__emoji { width: 5rem; height: 5rem; }
 }
 .va-ring--faded .va-bag, .va-ring--faded .va-fighter { opacity: 1; filter: none; }
-.va-bag small { font-size: 0.62rem; white-space: nowrap; }
+.va-bag small { font-size: 0.86rem; white-space: nowrap; }
 /* v2 (Turma da Mônica clean line, vinyl-toy gloss): the whole burger stays on screen. */
 .va-fighter--l { left: -4px; }
 .va-fighter--r { right: -4px; }

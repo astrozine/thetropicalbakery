@@ -30,7 +30,7 @@ const h2: React.CSSProperties = {
 const HIDE_WIDE = `@media ${HERO_EXTRA_MEDIA} { .boat-hide-wide { display: none; } }`;
 
 const kicker: React.CSSProperties = {
-  display: 'block', color: '#c9a257', letterSpacing: '0.2em', textTransform: 'uppercase', fontSize: '0.8rem', fontWeight: 700, marginBottom: '0.9rem',
+  display: 'block', color: '#c9a257', letterSpacing: '0.2em', textTransform: 'uppercase', fontSize: '0.95rem', fontWeight: 700, marginBottom: '0.9rem',
 };
 
 export function BoatHeroExtra({ c }: { c: BoatCopy }) {
@@ -122,7 +122,7 @@ export function BoatDetails({ c }: { c: BoatCopy }) {
             </li>
           ))}
         </ol>
-        <p style={{ marginTop: '2rem', fontSize: '0.9rem', color: '#7a6a61', lineHeight: 1.7, textAlign: 'center', maxWidth: '640px', marginInline: 'auto' }}>
+        <p style={{ marginTop: '2rem', fontSize: '1rem', color: '#7a6a61', lineHeight: 1.7, textAlign: 'center', maxWidth: '640px', marginInline: 'auto' }}>
           {c.note}
         </p>
       </section>

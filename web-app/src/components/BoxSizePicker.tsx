@@ -45,14 +45,14 @@ export default function BoxSizePicker({ value, onChange, priceOf, priceNote, ton
         .bsp-dots { display: grid; grid-template-columns: repeat(var(--cols), 10px); gap: 4px; justify-content: center; min-height: 24px; align-content: center; }
         .bsp-dot { width: 10px; height: 10px; border-radius: 50%; background: #c9a257; box-shadow: inset 0 -2px 0 rgba(0,0,0,0.15); }
         .bsp-dot-pick { background: transparent; border: 2px dashed #c9a43a; box-shadow: none; box-sizing: border-box; }
-        .bsp-cap { font-size: 0.75rem; font-weight: 700; color: #a8862a; line-height: 1.2; }
+        .bsp-cap { font-size: 0.925rem; font-weight: 700; color: #a8862a; line-height: 1.2; }
         .bsp-dark .bsp-cap { color: #e8c766; }
         .bsp-n { font-family: var(--font-heading); font-size: 1.35rem; line-height: 1; }
-        .bsp-word { font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 700; opacity: 0.8; }
+        .bsp-word { font-size: 0.94rem; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 700; opacity: 0.8; }
         .bsp-price { font-weight: 800; font-size: 1rem; }
-        .bsp-note { font-size: 0.75rem; opacity: 0.75; margin-top: -0.25rem; }
+        .bsp-note { font-size: 0.925rem; opacity: 0.75; margin-top: -0.25rem; }
         .bsp-tick { position: absolute; top: -8px; right: -6px; width: 22px; height: 22px; border-radius: 50%; background: #c9a257; color: #fff;
-          font-size: 0.75rem; font-weight: 900; display: flex; align-items: center; justify-content: center; }
+          font-size: 0.925rem; font-weight: 900; display: flex; align-items: center; justify-content: center; }
         @media (prefers-reduced-motion: reduce) { .bsp-opt { transition: none; } .bsp-opt:hover { transform: none; } }
       `}</style>
       {title && <p className="bsp-title">{title}</p>}

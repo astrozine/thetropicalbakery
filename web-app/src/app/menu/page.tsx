@@ -108,7 +108,7 @@ export default function MenuPage() {
 
           {/* Content Column */}
           <div style={{ flex: '1 1 400px' }}>
-            <span style={{ color: '#c9a257', letterSpacing: '4px', textTransform: 'uppercase', fontSize: '0.85rem', fontWeight: 600, display: 'block', marginBottom: '1.5rem' }}>
+            <span style={{ color: '#c9a257', letterSpacing: '4px', textTransform: 'uppercase', fontSize: '0.975rem', fontWeight: 600, display: 'block', marginBottom: '1.5rem' }}>
               Atacado &amp; Casamentos
             </span>
             <h1 style={{ fontSize: 'clamp(1.95rem, 6vw, 4.5rem)', fontFamily: 'var(--font-heading)', lineHeight: '1.1', marginBottom: '1.5rem', color: '#2a1a12' }}>
@@ -133,7 +133,7 @@ export default function MenuPage() {
               />
             </div>
 
-            <p style={{ margin: '0 0 1rem', fontSize: '0.95rem', color: '#594a42', lineHeight: 1.5 }}>
+            <p style={{ margin: '0 0 1rem', fontSize: '1rem', color: '#594a42', lineHeight: 1.5 }}>
               Entregamos em Itamambuca, Ubatuba e região. Paraty: pedidos a partir de R$ 600.
             </p>
             <details style={{ marginBottom: '2.5rem', cursor: 'pointer' }}>
@@ -278,7 +278,7 @@ export default function MenuPage() {
             /* The group's colour, drawn across the full width of every card it owns, with the
                name tab sitting on that line — the card below is squared off so the two meet. */
             .menu-type-head { height: 1.7rem; display: flex; align-items: flex-end; border-bottom: 4px solid var(--cell-accent, #c9a257); }
-            .menu-type-head span { display: inline-block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.76rem; font-weight: 800; line-height: 1; letter-spacing: 0.01em; padding: 0.38rem 0.7rem; border-radius: 8px 8px 0 0; visibility: hidden; }
+            .menu-type-head span { display: inline-block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.93rem; font-weight: 800; line-height: 1; letter-spacing: 0.01em; padding: 0.38rem 0.7rem; border-radius: 8px 8px 0 0; visibility: hidden; }
 
             /* The name shows on the group's first card, and again on whichever card starts a row,
                so a long group keeps telling you what you're looking at however far it runs.
@@ -315,12 +315,12 @@ export default function MenuPage() {
           </>
         )}
 
-        <p style={{ maxWidth: '760px', margin: '3rem auto 0', textAlign: 'center', color: '#7a6a61', fontSize: '0.85rem', lineHeight: 1.75 }}>
+        <p style={{ maxWidth: '760px', margin: '3rem auto 0', textAlign: 'center', color: '#7a6a61', fontSize: '0.975rem', lineHeight: 1.75 }}>
           Todos os doces são 100% vegetais e feitos sem trigo. O que muda de um doce para outro ({ALLERGEN_LIST_NEM.replace(' nem ', ' e ')},
           que açúcar leva e se tem cafeína) está em cada um. Tudo é feito na mesma cozinha, então pode haver traços, inclusive de glúten. Se algum convidado tem alergia grave ou é celíaco,
           fale com a gente no WhatsApp antes de fechar o pedido.
         </p>
-        <p style={{ maxWidth: '760px', margin: '1rem auto 0', textAlign: 'center', color: '#7a6a61', fontSize: '0.85rem', lineHeight: 1.75 }}>
+        <p style={{ maxWidth: '760px', margin: '1rem auto 0', textAlign: 'center', color: '#7a6a61', fontSize: '0.975rem', lineHeight: 1.75 }}>
           Os doces chegam gelados e ficam no freezer até a festa. Os crus e cremosos saem uns 10 minutos antes de servir, e o que já foi servido é para comer
           em poucas horas. Bandejas que nem saíram do freezer continuam ótimas por até 4 semanas. <a href="/cuidados" style={{ color: '#a8843f', fontWeight: 600 }}>Como guardar e servir</a>
         </p>
@@ -335,7 +335,7 @@ export default function MenuPage() {
             <h2 data-sign-top="💬" style={{ fontFamily: 'var(--font-heading)', fontSize: 'clamp(1.4rem, 4.5vw, 1.9rem)', lineHeight: 1.15, marginBottom: '0.5rem', textAlign: 'center' }}>
               Quer ajuda para montar o seu evento?
             </h2>
-            <p style={{ color: '#594a42', lineHeight: 1.65, textAlign: 'center', fontSize: '0.98rem', marginBottom: '1.25rem' }}>
+            <p style={{ color: '#594a42', lineHeight: 1.65, textAlign: 'center', fontSize: '1rem', marginBottom: '1.25rem' }}>
               {cartNames.length > 0
                 ? `Você já separou ${cartNames.length} ${cartNames.length === 1 ? 'doce' : 'doces'} no carrinho. Pode finalizar por lá, ou deixar o seu contato que a Dolly monta o orçamento com você.`
                 : 'Deixe seu contato e a Dolly monta o orçamento com você. Se preferir pedir direto, é só adicionar os doces ao carrinho.'}

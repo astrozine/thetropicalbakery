@@ -135,7 +135,7 @@ export default function TreatPicker({
           font-size: clamp(1.45rem, 5.2vw, 2.4rem);
           line-height: 1.12; color: #2a1a12; margin: 0 0 0.4rem;
         }
-        .tp__sub { color: #7a6a61; font-size: 0.95rem; line-height: 1.55; margin: 0 0 1.1rem; }
+        .tp__sub { color: #7a6a61; font-size: 1rem; line-height: 1.55; margin: 0 0 1.1rem; }
         .tp__grid {
           display: grid; gap: var(--gap);
           grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
@@ -152,7 +152,7 @@ export default function TreatPicker({
         .tp__photo { display: block; aspect-ratio: 1; background: #f5efe2; }
         .tp__photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
         .tp__name {
-          display: block; padding: 0.45rem 0.45rem 0.55rem; font-size: 0.85rem; line-height: 1.25;
+          display: block; padding: 0.45rem 0.45rem 0.55rem; font-size: 0.975rem; line-height: 1.25;
           color: #2a1a12; font-weight: 500; overflow-wrap: break-word;
         }
         .tp__card.is-on .tp__name { font-weight: 800; }
@@ -167,7 +167,7 @@ export default function TreatPicker({
         .tp__more {
           display: block; width: 100%; margin-top: 0.9rem; padding: 0.9rem 1rem; min-height: 48px;
           border: 1px dashed #c9a257; border-radius: 14px; background: rgba(212,175,55,0.08);
-          color: #8a6d1f; font-family: inherit; font-weight: 700; font-size: 0.95rem; cursor: pointer;
+          color: #8a6d1f; font-family: inherit; font-weight: 700; font-size: 1rem; cursor: pointer;
         }
 
         /* The action: inline on a desktop, a bar under the thumb on a phone. */
@@ -178,7 +178,7 @@ export default function TreatPicker({
           transition: opacity .25s, transform .25s;
         }
         .tp__bar[data-on="false"] { opacity: 0; transform: translateY(8px); pointer-events: none; height: 0; margin: 0; padding: 0; overflow: hidden; }
-        .tp__count { font-size: 0.95rem; flex-shrink: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .tp__count { font-size: 1rem; flex-shrink: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
         .tp__count strong { font-family: var(--font-heading); font-size: 1.35rem; color: #ffd166; margin-right: 0.15rem; }
         .tp__go {
           flex-shrink: 0; margin-left: auto; min-height: 48px; padding: 0 1.5rem; border: none; border-radius: 999px;
@@ -190,7 +190,7 @@ export default function TreatPicker({
         @media (max-width: 767px) {
           .tp__grid { grid-template-columns: 1fr 1fr; gap: 0.55rem; }
           .tp--hero .tp__title { font-size: 1.6rem; }
-          .tp__name { font-size: 0.82rem; }
+          .tp__name { font-size: 0.96rem; }
           /* Under the thumb, above the tab bar, from the first tap onward. */
           .tp__bar {
             position: fixed; left: 0.6rem; right: 0.6rem;
@@ -200,8 +200,8 @@ export default function TreatPicker({
             flex-wrap: nowrap;
           }
           .tp__bar[data-on="false"] { transform: translateY(200%); opacity: 0; height: auto; padding: 0.5rem 0.5rem 0.5rem 1.1rem; }
-          .tp__count { font-size: 0.85rem; }
-          .tp__go { padding: 0 1.2rem; font-size: 0.9rem; min-height: 44px; }
+          .tp__count { font-size: 0.975rem; }
+          .tp__go { padding: 0 1.2rem; font-size: 1rem; min-height: 44px; }
         }
         @media (prefers-reduced-motion: reduce) {
           .tp__card, .tp__tick, .tp__bar { transition: none; }

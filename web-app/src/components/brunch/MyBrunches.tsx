@@ -51,7 +51,7 @@ function Popup({ t, onDone }: { t: MyTicket; onDone: () => void }) {
   if (!open) {
     return t.popup_request
       ? <p className="bn-help">🛍️ Pedido de pop-up enviado: “{t.popup_request}”. A Dolly te responde no grupo. <button type="button" className="bn-bubble__del" style={{ color: '#a8843f' }} onClick={() => setOpen(true)}>mudar</button></p>
-      : <button type="button" className="bn-bubble__del" style={{ color: '#a8843f', padding: 0, textAlign: 'left', fontSize: '0.85rem' }} onClick={() => setOpen(true)}>🛍️ Tenho uma marca: quero levar meu pop-up</button>;
+      : <button type="button" className="bn-bubble__del" style={{ color: '#a8843f', padding: 0, textAlign: 'left', fontSize: '0.975rem' }} onClick={() => setOpen(true)}>🛍️ Tenho uma marca: quero levar meu pop-up</button>;
   }
   const save = async () => {
     setBusy(true);

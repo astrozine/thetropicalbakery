@@ -50,22 +50,22 @@ export default function OpenClassPage() {
       <section className="cx-hero">
         <div className="cx-hero-bg" style={{ backgroundImage: `url("${optimizedSrc(course?.heroImage ?? '/assets/surfers_retreat_treats_1789884582282.jpg', 1080)}")` }} aria-hidden />
         <div className="cx-hero-in">
-          <span className="cx-eyebrow">Turma aberta · {OPEN_CLASS.long}</span>
+          <span className="cx-eyebrow">{past ? `Aula de doces · todo dia às ${WORKSHOP_START}` : `Turma aberta · ${OPEN_CLASS.long}`}</span>
           <h1>Uma tarde fazendo doces com a Chef Dolly</h1>
           <p className="cx-hero-tag">
             Na cozinha da Dolly em Itamambuca, a poucos passos do mar. Você põe a mão na massa, prova tudo e leva as receitas.
             100% vegano e sem trigo.
           </p>
           <ul className="cx-facts">
-            <li className="cx-fact-main">📅 {OPEN_CLASS.short} · {WORKSHOP_START} às {endHour}</li>
+            <li className="cx-fact-main">📅 {past ? 'Todo dia' : OPEN_CLASS.short} · {WORKSHOP_START} às {endHour}</li>
             <li>📍 Itamambuca</li>
             <li>🗣️ Em {OPEN_CLASS.languages}</li>
             <li>💛 {WORKSHOP_PRICE_SHORT}</li>
-            <li>👥 {OPEN_CLASS.spotsLeft > 0 ? `Restam ${OPEN_CLASS.spotsLeft} vagas` : 'Turma lotada'}</li>
+            {!past && <li>👥 {OPEN_CLASS.spotsLeft > 0 ? `Restam ${OPEN_CLASS.spotsLeft} vagas` : 'Turma lotada'}</li>}
           </ul>
           {past ? (
             <div className="cx-hero-actions">
-              <Link href="/cursos" className="cx-btn cx-btn-gold">Ver as próximas aulas</Link>
+              <Link href="/cursos" className="cx-btn cx-btn-gold">Escolher o meu dia</Link>
             </div>
           ) : (
             <div className="cx-hero-actions"><Book /></div>

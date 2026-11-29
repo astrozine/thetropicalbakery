@@ -313,17 +313,17 @@ const MM_CSS = `
 .mm-body > *{animation:mm-rise .5s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(90ms + var(--i,0) * 45ms)}
 .mm-tiles > *{animation:mm-rise .5s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(90ms + var(--i,0) * 45ms)}
 .mm-tiles{animation:none !important}
-.mm-kicker{margin:0 0 0.6rem;font-size:0.72rem;font-weight:700;letter-spacing:0.22em;text-transform:uppercase;color:#a8842f}
-.mm-label{margin:1.6rem 0 0.5rem;font-size:0.72rem;font-weight:700;letter-spacing:0.22em;text-transform:uppercase;color:#8a7a6d}
+.mm-kicker{margin:0 0 0.6rem;font-size:0.91rem;font-weight:700;letter-spacing:0.22em;text-transform:uppercase;color:#a8842f}
+.mm-label{margin:1.6rem 0 0.5rem;font-size:0.91rem;font-weight:700;letter-spacing:0.22em;text-transform:uppercase;color:#8a7a6d}
 .mm-hero{position:relative;display:block;border-radius:22px;overflow:hidden;aspect-ratio:5/4;text-decoration:none;color:#fff;box-shadow:0 14px 34px rgba(42,26,18,0.22);transition:transform .2s}
 .mm-hero:active,.mm-tile:active{transform:scale(0.98)}
 .mm-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
 .mm-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,12,8,0) 35%,rgba(20,12,8,0.82) 100%)}
-.mm-hero__badge{position:absolute;top:12px;left:12px;z-index:1;background:#e2c27a;color:#2a1a12;font-size:0.72rem;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;padding:0.32rem 0.7rem;border-radius:999px}
+.mm-hero__badge{position:absolute;top:12px;left:12px;z-index:1;background:#e2c27a;color:#2a1a12;font-size:0.91rem;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;padding:0.32rem 0.7rem;border-radius:999px}
 .mm-hero__text{position:absolute;left:16px;right:96px;bottom:16px;z-index:1;display:block}
 .mm-hero__title{display:block;font-family:var(--font-heading,serif);font-size:1.45rem;line-height:1.12;font-weight:700}
-.mm-hero__sub{display:block;margin-top:0.3rem;font-size:0.88rem;opacity:0.92}
-.mm-hero__cta{position:absolute;right:14px;bottom:16px;z-index:1;background:#faf5ec;color:#2a1a12;font-weight:700;font-size:0.9rem;padding:0.6rem 0.95rem;border-radius:999px;white-space:nowrap}
+.mm-hero__sub{display:block;margin-top:0.3rem;font-size:0.99rem;opacity:0.92}
+.mm-hero__cta{position:absolute;right:14px;bottom:16px;z-index:1;background:#faf5ec;color:#2a1a12;font-weight:700;font-size:1rem;padding:0.6rem 0.95rem;border-radius:999px;white-space:nowrap}
 .mm-tiles{display:grid;grid-template-columns:1fr 1fr;gap:0.7rem;margin-top:0.7rem}
 .mm-tile{position:relative;display:block;aspect-ratio:1/1.08;border-radius:18px;overflow:hidden;text-decoration:none;color:#fff;box-shadow:0 8px 20px rgba(42,26,18,0.14);transition:transform .2s}
 .mm-tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -331,7 +331,7 @@ const MM_CSS = `
 .mm-tile.is-here{outline:2px solid #c9a257;outline-offset:2px}
 .mm-tile__text{position:absolute;left:12px;right:10px;bottom:11px;z-index:1;display:block}
 .mm-tile__title{display:block;font-family:var(--font-heading,serif);font-size:1.08rem;font-weight:700;line-height:1.15}
-.mm-tile__sub{display:block;font-size:0.76rem;opacity:0.9;margin-top:0.15rem;line-height:1.3}
+.mm-tile__sub{display:block;font-size:0.93rem;opacity:0.9;margin-top:0.15rem;line-height:1.3}
 .mm-list{list-style:none;margin:0;padding:0;background:#fff;border-radius:18px;border:1px solid rgba(42,26,18,0.07);overflow:hidden}
 .mm-list li + li{border-top:1px solid rgba(42,26,18,0.06)}
 .mm-list a{display:flex;align-items:center;gap:0.8rem;min-height:52px;padding:0.4rem 1rem;color:#2a1a12;text-decoration:none;font-size:1rem}
@@ -340,7 +340,7 @@ const MM_CSS = `
 .mm-list__icon{width:26px;text-align:center;font-size:1.15rem}
 .mm-list__go{margin-left:auto;color:#b5a596;font-size:1.25rem}
 .mm-langs{display:flex;flex-wrap:wrap;gap:0.45rem}
-.mm-langs button{border:1px solid rgba(42,26,18,0.14);background:#fff;color:#2a1a12;border-radius:999px;padding:0.55rem 0.9rem;font-size:0.9rem;cursor:pointer;min-height:40px}
+.mm-langs button{border:1px solid rgba(42,26,18,0.14);background:#fff;color:#2a1a12;border-radius:999px;padding:0.55rem 0.9rem;font-size:1rem;cursor:pointer;min-height:40px}
 .mm-flag{margin-right:0.4rem;font-size:1.05em}
 .mm-langs button.is-on{background:#2a1a12;color:#e2c27a;border-color:#2a1a12;font-weight:700}
 .mm-account{margin-top:1.6rem;padding-top:1.1rem;border-top:1px solid rgba(201,162,87,0.3)}
@@ -348,9 +348,9 @@ const MM_CSS = `
 .mm-account__me img,.mm-account__initial{width:42px;height:42px;border-radius:50%;object-fit:cover;flex-shrink:0}
 .mm-account__initial{background:#c9a257;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
 .mm-account__name{display:block;font-weight:700;font-size:1rem}
-.mm-account__link{display:block;font-size:0.85rem;color:#8a7a6d}
+.mm-account__link{display:block;font-size:0.975rem;color:#8a7a6d}
 .mm-account__chips{display:flex;flex-wrap:wrap;gap:0.45rem;margin-top:0.8rem}
-.mm-account__chips a,.mm-account__chips button{border:1px solid rgba(42,26,18,0.14);background:none;color:#594a42;border-radius:999px;padding:0.45rem 0.9rem;font-size:0.85rem;text-decoration:none;cursor:pointer;min-height:36px;display:inline-flex;align-items:center}
+.mm-account__chips a,.mm-account__chips button{border:1px solid rgba(42,26,18,0.14);background:none;color:#594a42;border-radius:999px;padding:0.45rem 0.9rem;font-size:0.975rem;text-decoration:none;cursor:pointer;min-height:36px;display:inline-flex;align-items:center}
 .mm-account__signin{width:100%;text-align:left;background:#fff;border:1px solid rgba(42,26,18,0.1);border-radius:16px;padding:0.9rem 1rem;cursor:pointer;color:#2a1a12}
 @media (prefers-reduced-motion: reduce){
   .mm-scrim,.mm-sheet,.mm-body > *,.mm-tiles > *,.mm-root.is-leaving .mm-scrim,.mm-root.is-leaving .mm-sheet{animation:none !important}

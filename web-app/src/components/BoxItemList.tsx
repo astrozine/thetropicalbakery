@@ -106,7 +106,7 @@ export default function BoxItemList({ description, items, tone = 'dark' }: { des
         .bil li:nth-child(even) .bil-name { transform: rotate(1deg); }
         .bil-dark .bil-name { background: linear-gradient(135deg, #e8c77e, #c9a257); color: #2a1a12; box-shadow: 0 4px 14px rgba(212, 175, 55, 0.35); }
         .bil-light .bil-name { background: #2a1a12; color: #e8c77e; box-shadow: 0 4px 12px rgba(42, 26, 18, 0.18); }
-        .bil-desc { font-size: 0.95rem; }
+        .bil-desc { font-size: 1rem; }
         .bil-dark .bil-desc { color: rgba(253, 250, 243, 0.82); }
         .bil-flavors { display: flex; gap: 0.4rem; margin-top: 0.3rem; font-size: 1.2rem; line-height: 1.2; }
         .bil-dark .bil-intro { color: rgba(253, 250, 243, 0.9); }

@@ -6,8 +6,8 @@ import { RAW, TREAT_TYPES, normalizeTreatType } from '@/lib/treatTypes';
 import { CAFFEINE_LEVELS, SUGARS, WHOLE_FOOD, caffeineById, sugarById, sugarsOf, suggestCaffeine, suggestSugars } from '@/lib/sugarCaffeine';
 
 /** Shared admin styles for the treat-detail editors (box treats and Menu de Eventos treats). */
-export const fieldStyle: React.CSSProperties = { width: '100%', padding: '0.7rem', border: '1px solid #ccc', borderRadius: '6px', fontSize: '0.95rem' };
-export const labelStyle: React.CSSProperties = { display: 'block', marginBottom: '0.4rem', fontWeight: 'bold', fontSize: '0.9rem', color: '#2c3e50' };
+export const fieldStyle: React.CSSProperties = { width: '100%', padding: '0.7rem', border: '1px solid #ccc', borderRadius: '6px', fontSize: '1rem' };
+export const labelStyle: React.CSSProperties = { display: 'block', marginBottom: '0.4rem', fontWeight: 'bold', fontSize: '1rem', color: '#2c3e50' };
 
 /** One accordion row: a title, a short note on the right, optional chips underneath (both visible while closed), and a body that opens on tap. */
 export function Fold({ title, summary, chips, defaultOpen = false, children }: {
@@ -25,7 +25,7 @@ export function Fold({ title, summary, chips, defaultOpen = false, children }: {
         <span aria-hidden style={{ display: 'inline-block', transition: 'transform .15s', transform: open ? 'rotate(90deg)' : 'none', color: '#a8843f', flexShrink: 0, lineHeight: 1.5 }}>▸</span>
         <span style={{ flex: 1, minWidth: 0 }}>
           <span style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
-            <span style={{ fontSize: '0.75rem', fontWeight: 700, letterSpacing: '0.07em', textTransform: 'uppercase', color: '#2c3e50', lineHeight: 1.5 }}>{title}</span>
+            <span style={{ fontSize: '0.925rem', fontWeight: 700, letterSpacing: '0.07em', textTransform: 'uppercase', color: '#2c3e50', lineHeight: 1.5 }}>{title}</span>
             {summary && <span style={{ marginLeft: 'auto', flexShrink: 0 }}>{summary}</span>}
           </span>
           {chips && <span style={{ display: 'flex', flexWrap: 'wrap', gap: '0.3rem', marginTop: '0.35rem' }}>{chips}</span>}
@@ -46,7 +46,7 @@ export function AllergenPicker({ title, hint, tone, selected, onToggle }: {
   return (
     <div>
       <p style={{ ...labelStyle, marginBottom: '0.15rem' }}>{title}</p>
-      <p style={{ fontSize: '0.78rem', color: '#7f8c8d', marginBottom: '0.6rem', lineHeight: 1.5 }}>{hint}</p>
+      <p style={{ fontSize: '0.94rem', color: '#7f8c8d', marginBottom: '0.6rem', lineHeight: 1.5 }}>{hint}</p>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem' }}>
         {ALLERGENS.map(a => {
           const active = selected.includes(a.id);
@@ -57,7 +57,7 @@ export function AllergenPicker({ title, hint, tone, selected, onToggle }: {
               title={a.hint}
               onClick={() => onToggle(a.id)}
               style={{
-                padding: '0.35rem 0.75rem', borderRadius: '20px', fontSize: '0.82rem', cursor: 'pointer',
+                padding: '0.35rem 0.75rem', borderRadius: '20px', fontSize: '0.96rem', cursor: 'pointer',
                 border: `1px solid ${active ? on.border : '#dfe4ea'}`, background: active ? on.bg : '#fff',
                 color: active ? on.color : '#7f8c8d', fontWeight: active ? 700 : 500,
               }}
@@ -91,7 +91,7 @@ export function AllergenFields({ contains: storedContains, mayContain: storedMay
         onToggle={id => onChange({ contains, may_contain: toggle(mayContain, id) })}
         hint="Não vai na receita, mas é manipulado na mesma cozinha ou nos mesmos utensílios (ex.: traços de castanhas ou gergelim)."
       />
-      <p style={{ gridColumn: '1 / -1', fontSize: '0.78rem', color: '#7f8c8d', lineHeight: 1.6, margin: 0 }}>
+      <p style={{ gridColumn: '1 / -1', fontSize: '0.94rem', color: '#7f8c8d', lineHeight: 1.6, margin: 0 }}>
         Vegano e sem glúten na receita (com possíveis traços) já vale para todos os doces e aparece para o cliente
         automaticamente. Aqui só o que muda de um doce para outro. Qual castanha é, fica nos ingredientes. Açúcar e cafeína ficam logo abaixo.
       </p>
@@ -132,11 +132,11 @@ export function SugarCaffeineFields({ sugars, caffeine, ingredients, onChange }:
   const pill = (on: boolean, refined = false): React.CSSProperties => ({
     textAlign: 'left', padding: '0.55rem 0.7rem', borderRadius: '10px', cursor: 'pointer', fontFamily: 'inherit', minHeight: '44px',
     border: `1px solid ${on ? (refined ? '#d9894a' : '#c9a257') : '#dfe4ea'}`, background: on ? (refined ? '#fbeee2' : '#fdf6dd') : '#fff',
-    color: on ? (refined ? '#8a4a17' : '#6b5214') : '#566573', fontWeight: on ? 700 : 500, fontSize: '0.85rem', lineHeight: 1.3,
+    color: on ? (refined ? '#8a4a17' : '#6b5214') : '#566573', fontWeight: on ? 700 : 500, fontSize: '0.975rem', lineHeight: 1.3,
   });
   const linkBtn: React.CSSProperties = { border: 'none', background: 'none', padding: 0, color: '#8a6d1f', fontWeight: 700, textDecoration: 'underline', cursor: 'pointer', fontFamily: 'inherit', fontSize: 'inherit' };
-  const smallBtn: React.CSSProperties = { padding: '0.4rem 0.7rem', minHeight: '36px', borderRadius: '8px', border: '1px solid #e0c9a4', background: '#fff', color: '#6e3a10', fontWeight: 700, fontSize: '0.8rem', cursor: 'pointer', fontFamily: 'inherit' };
-  const note: React.CSSProperties = { fontSize: '0.8rem', margin: 0, lineHeight: 1.5 };
+  const smallBtn: React.CSSProperties = { padding: '0.4rem 0.7rem', minHeight: '36px', borderRadius: '8px', border: '1px solid #e0c9a4', background: '#fff', color: '#6e3a10', fontWeight: 700, fontSize: '0.95rem', cursor: 'pointer', fontFamily: 'inherit' };
+  const note: React.CSSProperties = { fontSize: '0.95rem', margin: 0, lineHeight: 1.5 };
 
   return (
     <div style={{ background: '#fafbfc', border: '1px solid #eef1f4', borderRadius: '10px', padding: '1rem', display: 'grid', gap: '0.75rem' }}>
@@ -234,7 +234,7 @@ export function IngredientsField({ ingredients, onChange }: { ingredients: strin
       {ingredients.length > 0 && (
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem', marginTop: '0.6rem' }}>
           {ingredients.map(ing => (
-            <span key={ing} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', background: '#f0faf4', border: '1px solid #b7e1c6', color: '#1e6b3c', padding: '0.25rem 0.4rem 0.25rem 0.75rem', borderRadius: '20px', fontSize: '0.85rem' }}>
+            <span key={ing} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', background: '#f0faf4', border: '1px solid #b7e1c6', color: '#1e6b3c', padding: '0.25rem 0.4rem 0.25rem 0.75rem', borderRadius: '20px', fontSize: '0.975rem' }}>
               {ing}
               <button type="button" aria-label={`Remover ${ing}`} onClick={() => onChange(ingredients.filter(x => x !== ing))}
                 style={{ width: '20px', height: '20px', borderRadius: '50%', border: 'none', background: 'rgba(0,0,0,0.08)', cursor: 'pointer', lineHeight: 1, color: '#1e6b3c' }}>×</button>
@@ -261,7 +261,7 @@ export function TreatTypeField({ value, onChange }: { value: string | null | und
               title={t.hint}
               onClick={() => onChange(active ? null : t.id)}
               style={{
-                padding: '0.35rem 0.75rem', borderRadius: '20px', fontSize: '0.82rem', cursor: 'pointer',
+                padding: '0.35rem 0.75rem', borderRadius: '20px', fontSize: '0.96rem', cursor: 'pointer',
                 border: `1px solid ${active ? '#c9a257' : '#dfe4ea'}`, background: active ? '#fdf6dd' : '#fff',
                 color: active ? '#8a6d1f' : '#7f8c8d', fontWeight: active ? 700 : 500,
               }}
@@ -271,7 +271,7 @@ export function TreatTypeField({ value, onChange }: { value: string | null | und
           );
         })}
       </div>
-      <p style={{ fontSize: '0.78rem', color: '#7f8c8d', marginTop: '0.5rem', lineHeight: 1.5 }}>
+      <p style={{ fontSize: '0.94rem', color: '#7f8c8d', marginTop: '0.5rem', lineHeight: 1.5 }}>
         Agrupa os doces em seções no Menu de Eventos e mostra uma etiqueta pequena no card. Opcional — deixe em branco se não tiver certeza.
       </p>
     </div>
@@ -292,7 +292,7 @@ export function RawField({ checked, onChange }: { checked: boolean; onChange: (r
         style={{ width: '22px', height: '22px', marginTop: '2px', accentColor: RAW.accent, flex: 'none', cursor: 'pointer' }} />
       <span>
         <strong style={{ color: checked ? '#3f5e2c' : '#2c3e50' }}>{RAW.emoji} Este doce é Raw</strong>
-        <span style={{ display: 'block', fontSize: '0.8rem', color: '#7f8c8d', lineHeight: 1.5, marginTop: '0.2rem' }}>
+        <span style={{ display: 'block', fontSize: '0.95rem', color: '#7f8c8d', lineHeight: 1.5, marginTop: '0.2rem' }}>
           Não vai ao forno: nada passa de 42 °C. Vale para qualquer tipo de doce (um cheesecake raw continua em Bolos):
           ganha a etiqueta verde e aparece no botão <strong>Raw</strong> do Menu de Eventos.
         </span>

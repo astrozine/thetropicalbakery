@@ -263,12 +263,12 @@ export default function TreatRefineMenu({ treats, value, onChange, shown, varian
               ? { bg: '#fff4e0', border: '#e6a23c', color: '#8a5a00' }
               : { bg: '#fdecea', border: '#e74c3c', color: '#c0392b' };
     return {
-      display: 'inline-flex', alignItems: 'center', gap: '0.3rem', padding: '0.4rem 0.8rem', borderRadius: '999px', fontSize: '0.82rem', cursor: 'pointer',
+      display: 'inline-flex', alignItems: 'center', gap: '0.3rem', padding: '0.4rem 0.8rem', borderRadius: '999px', fontSize: '0.96rem', cursor: 'pointer',
       fontFamily: 'inherit', lineHeight: 1.2,
       border: `1px solid ${on ? palette.border : '#e6ddcd'}`, background: on ? palette.bg : '#fff', color: on ? palette.color : '#6d5c50', fontWeight: on ? 700 : 500,
     };
   };
-  const countBadge: React.CSSProperties = { fontSize: '0.72rem', opacity: 0.65, fontWeight: 700 };
+  const countBadge: React.CSSProperties = { fontSize: '0.91rem', opacity: 0.65, fontWeight: 700 };
   const chipRow: React.CSSProperties = { display: 'flex', flexWrap: 'wrap', gap: '0.4rem' };
 
   const folder = (id: string, icon: string, title: string, selected: number, children: React.ReactNode) => {
@@ -368,10 +368,10 @@ export default function TreatRefineMenu({ treats, value, onChange, shown, varian
             </div>
             {/* The hint of the last filter switched on: it's the one the person is thinking about right now. */}
             {avoid.length > 0 && (
-              <p style={{ fontSize: '0.78rem', color: '#6d5c7f', lineHeight: 1.55, margin: 0 }}>{avoidFilterById(avoid[avoid.length - 1])?.hint}</p>
+              <p style={{ fontSize: '0.94rem', color: '#6d5c7f', lineHeight: 1.55, margin: 0 }}>{avoidFilterById(avoid[avoid.length - 1])?.hint}</p>
             )}
             {avoidUnknown > 0 && (
-              <p style={{ fontSize: '0.78rem', color: '#8a5a00', lineHeight: 1.55, margin: 0 }}>
+              <p style={{ fontSize: '0.94rem', color: '#8a5a00', lineHeight: 1.55, margin: 0 }}>
                 {avoidUnknown} {avoidUnknown === 1 ? 'doce ainda não tem' : 'doces ainda não têm'} essa informação e {avoidUnknown === 1 ? 'ficou' : 'ficaram'} de fora.
                 {isPublic ? ' Pergunte pra gente no WhatsApp.' : ''}
               </p>
@@ -381,7 +381,7 @@ export default function TreatRefineMenu({ treats, value, onChange, shown, varian
 
         {folder('ingredients', '🌿', 'Ingredientes', value.ingredients.length,
           ingredientList.length === 0 ? (
-            <p style={{ fontSize: '0.85rem', color: '#7f8c8d', margin: 0 }}>Nenhum ingrediente cadastrado ainda.</p>
+            <p style={{ fontSize: '0.975rem', color: '#7f8c8d', margin: 0 }}>Nenhum ingrediente cadastrado ainda.</p>
           ) : (
             <div style={chipRow}>
               {ingredientList.map(i => (
@@ -410,63 +410,63 @@ export default function TreatRefineMenu({ treats, value, onChange, shown, varian
         .trm-head:focus-visible { outline: 2px solid #e8c77e; outline-offset: -3px; }
         .trm-head__icon { flex: none; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 10px; background: rgba(255,255,255,0.16); font-size: 1rem; }
         .trm-head__text { flex: 1; min-width: 0; display: block; }
-        .trm-head__text b { display: block; font-size: 0.98rem; font-weight: 800; color: #fff; line-height: 1.25; }
-        .trm-head__text i { display: block; font-style: normal; font-size: 0.76rem; color: rgba(255,255,255,0.75); margin-top: 0.15rem; }
-        .trm-head__badge { flex: none; background: #e8c77e; color: #2a1a12; border-radius: 999px; padding: 0.15rem 0.6rem; font-size: 0.76rem; font-weight: 800; }
-        .trm-head__caret { flex: none; color: #e8c77e; font-size: 0.9rem; transition: transform .18s; }
+        .trm-head__text b { display: block; font-size: 1rem; font-weight: 800; color: #fff; line-height: 1.25; }
+        .trm-head__text i { display: block; font-style: normal; font-size: 0.93rem; color: rgba(255,255,255,0.75); margin-top: 0.15rem; }
+        .trm-head__badge { flex: none; background: #e8c77e; color: #2a1a12; border-radius: 999px; padding: 0.15rem 0.6rem; font-size: 0.93rem; font-weight: 800; }
+        .trm-head__caret { flex: none; color: #e8c77e; font-size: 1rem; transition: transform .18s; }
         .trm-head[data-open="true"] .trm-head__caret { transform: rotate(180deg); }
 
         .trm-body { padding: 1rem; display: grid; gap: 0.9rem; border-top: 1px solid #f2ece1; }
 
         /* ── Search ── */
         .trm-search { position: relative; display: flex; align-items: center; }
-        .trm-search__icon { position: absolute; left: 0.75rem; font-size: 0.85rem; opacity: 0.55; pointer-events: none; }
-        .trm-search input { width: 100%; min-height: 42px; padding: 0.6rem 2.2rem 0.6rem 2.25rem; border: 1px solid #e6ddcd; border-radius: 10px; font-size: 0.92rem; font-family: inherit; color: #2a1a12; background: #fffdf8; }
+        .trm-search__icon { position: absolute; left: 0.75rem; font-size: 0.975rem; opacity: 0.55; pointer-events: none; }
+        .trm-search input { width: 100%; min-height: 42px; padding: 0.6rem 2.2rem 0.6rem 2.25rem; border: 1px solid #e6ddcd; border-radius: 10px; font-size: 1rem; font-family: inherit; color: #2a1a12; background: #fffdf8; }
         .trm-search input:focus { outline: none; border-color: #c9a257; box-shadow: 0 0 0 3px rgba(212,175,55,0.18); }
         .trm-search input::-webkit-search-cancel-button { display: none; }
-        .trm-search__clear { position: absolute; right: 0.45rem; width: 28px; height: 28px; border: none; border-radius: 50%; background: #f1ece2; color: #6d5c50; cursor: pointer; font-size: 0.75rem; line-height: 1; }
+        .trm-search__clear { position: absolute; right: 0.45rem; width: 28px; height: 28px; border: none; border-radius: 50%; background: #f1ece2; color: #6d5c50; cursor: pointer; font-size: 0.925rem; line-height: 1; }
 
         /* ── Mode switch ── */
         .trm-modes { display: flex; padding: 3px; gap: 3px; background: #f5efe4; border-radius: 12px; }
         .trm-modes button { flex: 1; min-width: 0; min-height: 38px; padding: 0.45rem 0.35rem; border: none; border-radius: 9px; cursor: pointer;
-          font-family: inherit; font-size: 0.82rem; font-weight: 700; line-height: 1.15; color: #7a6a5d; background: transparent; transition: background .15s, color .15s; }
+          font-family: inherit; font-size: 0.96rem; font-weight: 700; line-height: 1.15; color: #7a6a5d; background: transparent; transition: background .15s, color .15s; }
         .trm-modes button[data-on="true"] { background: #2a1a12; color: #fff; box-shadow: 0 2px 6px rgba(42,26,18,0.25); }
         .trm-modes button:focus-visible { outline: 2px solid #c9a257; outline-offset: 1px; }
-        .trm-help { font-size: 0.78rem; color: #8a7a6b; line-height: 1.5; margin: 0.55rem 0 0; }
+        .trm-help { font-size: 0.94rem; color: #8a7a6b; line-height: 1.5; margin: 0.55rem 0 0; }
 
         /* ── What's on right now ── */
         .trm-active { background: #fdf8ef; border: 1px solid rgba(212,175,55,0.35); border-radius: 12px; padding: 0.7rem 0.8rem; }
-        .trm-active__label { display: block; font-size: 0.68rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: #9a7a1f; margin-bottom: 0.5rem; }
+        .trm-active__label { display: block; font-size: 0.89rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: #9a7a1f; margin-bottom: 0.5rem; }
         .trm-active__chips { display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; }
         .trm-active__chip { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.3rem 0.6rem; border-radius: 999px; cursor: pointer;
-          background: #fff; border: 1px solid #e0d3b4; color: #5d4c42; font-family: inherit; font-size: 0.78rem; font-weight: 600; }
+          background: #fff; border: 1px solid #e0d3b4; color: #5d4c42; font-family: inherit; font-size: 0.94rem; font-weight: 600; }
         .trm-active__chip:hover { border-color: #c0392b; color: #c0392b; }
-        .trm-active__chip span { opacity: 0.5; font-size: 0.7rem; }
+        .trm-active__chip span { opacity: 0.5; font-size: 0.9rem; }
         .trm-active__chip:hover span { opacity: 1; }
         .trm-active__clear { margin-left: auto; padding: 0.3rem 0.2rem; background: none; border: none; cursor: pointer; font-family: inherit;
-          font-size: 0.76rem; font-weight: 700; color: #8a6d1f; text-decoration: underline; }
+          font-size: 0.93rem; font-weight: 700; color: #8a6d1f; text-decoration: underline; }
 
-        .trm-warn { font-size: 0.8rem; color: #8a5a00; background: #fff4e0; border: 1px solid #f0d09a; border-radius: 10px; padding: 0.65rem 0.8rem; margin: 0; line-height: 1.6; }
+        .trm-warn { font-size: 0.95rem; color: #8a5a00; background: #fff4e0; border: 1px solid #f0d09a; border-radius: 10px; padding: 0.65rem 0.8rem; margin: 0; line-height: 1.6; }
 
         /* ── Folders ── */
         .trm-folder { border: 1px solid #f0e9dd; border-radius: 12px; background: #fff; overflow: hidden; }
         .trm-folder[data-open="true"] { border-color: rgba(212,175,55,0.45); }
         .trm-folder__btn { width: 100%; display: flex; align-items: center; gap: 0.6rem; min-height: 46px; padding: 0.6rem 0.8rem; border: none; cursor: pointer;
-          text-align: left; background: #fff; font-family: inherit; font-size: 0.9rem; font-weight: 700; color: #2a1a12; }
+          text-align: left; background: #fff; font-family: inherit; font-size: 1rem; font-weight: 700; color: #2a1a12; }
         .trm-folder[data-open="true"] .trm-folder__btn { background: #fdf8ef; }
         .trm-folder__btn:focus-visible { outline: 2px solid #c9a257; outline-offset: -2px; }
-        .trm-folder__icon { flex: none; font-size: 0.95rem; }
+        .trm-folder__icon { flex: none; font-size: 1rem; }
         .trm-folder__title { flex: 1; min-width: 0; }
-        .trm-folder__badge { flex: none; background: #c9a257; color: #fff; border-radius: 999px; padding: 0.05rem 0.5rem; font-size: 0.73rem; font-weight: 800; }
-        .trm-folder__caret { flex: none; color: #b99a3e; font-size: 0.75rem; transition: transform .18s; }
+        .trm-folder__badge { flex: none; background: #c9a257; color: #fff; border-radius: 999px; padding: 0.05rem 0.5rem; font-size: 0.915rem; font-weight: 800; }
+        .trm-folder__caret { flex: none; color: #b99a3e; font-size: 0.925rem; transition: transform .18s; }
         .trm-folder[data-open="true"] .trm-folder__caret { transform: rotate(180deg); }
         .trm-folder__body { padding: 0.15rem 0.8rem 0.85rem; }
 
         /* ── Phone sheet ── */
         .trm-fab { position: fixed; left: 50%; transform: translateX(-50%); z-index: 950; display: inline-flex; align-items: center; gap: .5rem;
           padding: .8rem 1.3rem; border: none; border-radius: 999px; background: linear-gradient(135deg, #7a5540, #93694f); color: #fff;
-          font-family: inherit; font-weight: 800; font-size: .95rem; box-shadow: 0 10px 28px rgba(42,26,18,.4); cursor: pointer; white-space: nowrap; }
-        .trm-fab-count { background: rgba(255,255,255,.22); border-radius: 999px; padding: .05rem .55rem; font-size: .78rem; font-weight: 700; }
+          font-family: inherit; font-weight: 800; font-size: 1rem; box-shadow: 0 10px 28px rgba(42,26,18,.4); cursor: pointer; white-space: nowrap; }
+        .trm-fab-count { background: rgba(255,255,255,.22); border-radius: 999px; padding: .05rem .55rem; font-size: 0.94rem; font-weight: 700; }
         .trm-backdrop { position: fixed; inset: 0; z-index: 9990; background: rgba(0,0,0,.5); display: flex; align-items: flex-end; }
         .trm-sheet { width: 100%; max-height: 88vh; max-height: 88dvh; background: #fff; border-radius: 20px 20px 0 0; display: flex; flex-direction: column; box-shadow: 0 -10px 40px rgba(0,0,0,.3); }
         .trm-sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 1.25rem; border-bottom: 1px solid #f2ece1; }
@@ -504,7 +504,7 @@ export default function TreatRefineMenu({ treats, value, onChange, shown, varian
                 <div className="trm-sheet-head">
                   <div>
                     <strong style={{ display: 'block', fontSize: '1.05rem', color: '#2a1a12' }}>🔎 {title}</strong>
-                    <span style={{ fontSize: '0.82rem', color: '#8a7a6b' }}>Mostrando {shown} de {treats.length} doces</span>
+                    <span style={{ fontSize: '0.96rem', color: '#8a7a6b' }}>Mostrando {shown} de {treats.length} doces</span>
                   </div>
                   <button type="button" aria-label="Fechar" onClick={() => setSheetOpen(false)} style={{ width: '40px', height: '40px', flexShrink: 0, borderRadius: '50%', border: 'none', background: '#f1ece2', fontSize: '1.2rem', cursor: 'pointer', color: '#2a1a12' }}>✕</button>
                 </div>

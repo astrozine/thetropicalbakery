@@ -123,7 +123,7 @@ export default function TodasAsParcerias() {
       }}>
         <span style={{
           display: 'inline-block',
-          fontSize: '0.75rem',
+          fontSize: '0.925rem',
           letterSpacing: '0.18em',
           textTransform: 'uppercase',
           fontWeight: 800,
@@ -164,7 +164,7 @@ export default function TodasAsParcerias() {
               border: '1px solid rgba(201,162,87,0.55)',
               borderRadius: '2px',
               padding: '0.4rem 0.8rem',
-              fontSize: '0.7rem',
+              fontSize: '0.9rem',
               letterSpacing: '0.14em',
               textTransform: 'uppercase',
               fontWeight: 600,
@@ -180,7 +180,7 @@ export default function TodasAsParcerias() {
           .b2b-card__photo { aspect-ratio: 16 / 9 !important; }
           .b2b-card__inset, .b2b-card__tags { display: none !important; }
           .b2b-card h2 { font-size: 1.45rem !important; margin-bottom: 0.5rem !important; }
-          .b2b-card p { line-height: 1.6 !important; margin-bottom: 0.9rem !important; font-size: 0.95rem !important; }
+          .b2b-card p { line-height: 1.6 !important; margin-bottom: 0.9rem !important; font-size: 1rem !important; }
           .b2b-card .b2b-index-cta { padding: 0.75rem 1.4rem !important; }
         }
         html:has(.b2b-card) { scroll-behavior: smooth; }
@@ -249,7 +249,7 @@ export default function TodasAsParcerias() {
                 <div style={{ direction: 'ltr' }}>
                   <span style={{
                     display: 'inline-block',
-                    fontSize: '0.75rem',
+                    fontSize: '0.925rem',
                     letterSpacing: '0.16em',
                     textTransform: 'uppercase',
                     fontWeight: 800,
@@ -285,7 +285,7 @@ export default function TodasAsParcerias() {
                         color: '#7a5a14',
                         borderRadius: '2px',
                         padding: '0.25rem 0.75rem',
-                        fontSize: '0.78rem',
+                        fontSize: '0.94rem',
                         fontWeight: 700,
                       }}>{t}</span>
                     ))}
@@ -300,7 +300,7 @@ export default function TodasAsParcerias() {
                       background: '#2a1a12',
                       color: '#e8c77e',
                       fontWeight: 600,
-                      fontSize: '0.78rem',
+                      fontSize: '0.94rem',
                       letterSpacing: '0.14em',
                       textTransform: 'uppercase',
                       padding: '0.95rem 1.8rem',
@@ -333,7 +333,7 @@ export default function TodasAsParcerias() {
         marginBottom: 'clamp(3rem, 7vw, 5rem)',
       }}>
         <span style={{
-          fontSize: '0.75rem',
+          fontSize: '0.925rem',
           letterSpacing: '0.16em',
           textTransform: 'uppercase',
           fontWeight: 800,
@@ -372,7 +372,7 @@ export default function TodasAsParcerias() {
             background: '#c9a257',
             color: '#2a1a12',
             fontWeight: 600,
-            fontSize: '0.8rem',
+            fontSize: '0.95rem',
             letterSpacing: '0.14em',
             textTransform: 'uppercase',
             padding: '1rem 2rem',

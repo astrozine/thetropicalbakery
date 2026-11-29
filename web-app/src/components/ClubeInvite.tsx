@@ -22,7 +22,7 @@ const PERKS: { icon: string; title: string; text: string }[] = [
 
 /** Small second line under a gold pill, saying what it is. Also used by Navigation (Assinatura). */
 export const SUB_STYLE: React.CSSProperties = {
-  fontSize: '0.62rem', fontWeight: 500, textTransform: 'none', letterSpacing: '0.2px', opacity: 0.85, whiteSpace: 'nowrap',
+  fontSize: '0.86rem', fontWeight: 500, textTransform: 'none', letterSpacing: '0.2px', opacity: 0.85, whiteSpace: 'nowrap',
 };
 
 export function ClubeModal({ open, onClose }: { open: boolean; onClose: () => void }) {
@@ -73,7 +73,7 @@ export function ClubeModal({ open, onClose }: { open: boolean; onClose: () => vo
         >
           ×
         </button>
-        <p style={{ margin: 0, fontSize: '0.75rem', letterSpacing: '2px', textTransform: 'uppercase', color: '#8a6d1f', fontWeight: 700 }}>
+        <p style={{ margin: 0, fontSize: '0.925rem', letterSpacing: '2px', textTransform: 'uppercase', color: '#8a6d1f', fontWeight: 700 }}>
           Clube Tropical · grátis · 10 segundos
         </p>
         <h2 style={{ margin: '0.3rem 0 1rem', fontFamily: 'var(--font-heading)', color: 'var(--color-primary)', fontSize: '1.7rem', lineHeight: 1.2 }}>
@@ -81,7 +81,7 @@ export function ClubeModal({ open, onClose }: { open: boolean; onClose: () => vo
         </h2>
         <ul style={{ listStyle: 'none', padding: 0, margin: '0 0 1.2rem', display: 'grid', gap: '0.7rem' }}>
           {PERKS.map(p => (
-            <li key={p.title} style={{ display: 'flex', gap: '0.7rem', alignItems: 'flex-start', lineHeight: 1.45, fontSize: '0.92rem' }}>
+            <li key={p.title} style={{ display: 'flex', gap: '0.7rem', alignItems: 'flex-start', lineHeight: 1.45, fontSize: '1rem' }}>
               <span aria-hidden style={{ fontSize: '1.3rem', lineHeight: 1.1 }}>{p.icon}</span>
               <span><strong style={{ color: '#2a1a12' }}>{p.title}.</strong> {p.text}</span>
             </li>

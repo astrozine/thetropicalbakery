@@ -200,13 +200,13 @@ const chipStyle = (on: boolean, disabled = false): React.CSSProperties => ({
   background: on ? 'rgba(212,175,55,0.2)' : 'transparent',
   color: on ? '#faf5ec' : 'rgba(253,250,243,0.75)',
   fontWeight: on ? 700 : 500,
-  fontSize: '0.9rem',
+  fontSize: '1rem',
   cursor: disabled ? 'not-allowed' : 'pointer',
   opacity: disabled ? 0.35 : 1,
 });
-const stepLabel: React.CSSProperties = { fontSize: '0.75rem', fontWeight: 700, color: '#c9a257', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '0.6rem' };
+const stepLabel: React.CSSProperties = { fontSize: '0.925rem', fontWeight: 700, color: '#c9a257', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '0.6rem' };
 const soft: React.CSSProperties = { color: 'rgba(253,250,243,0.55)', fontWeight: 500, textTransform: 'none', letterSpacing: 0 };
-const line: React.CSSProperties = { display: 'flex', justifyContent: 'space-between', gap: '1rem', color: 'rgba(253,250,243,0.85)', fontSize: '0.92rem', marginBottom: '0.6rem' };
+const line: React.CSSProperties = { display: 'flex', justifyContent: 'space-between', gap: '1rem', color: 'rgba(253,250,243,0.85)', fontSize: '1rem', marginBottom: '0.6rem' };
 
 interface Props {
   whatsappNumber: string;
@@ -332,7 +332,7 @@ export default function RetreatPricingCalculator({ whatsappNumber, locale = 'pt'
       <h3 style={{ fontFamily: 'var(--font-heading)', fontSize: '1.5rem', color: '#faf5ec', marginBottom: '0.5rem', textAlign: 'center' }}>
         {t.title}
       </h3>
-      <p style={{ color: 'rgba(253,250,243,0.7)', fontSize: '0.9rem', textAlign: 'center', marginBottom: '2rem', lineHeight: 1.7 }}>
+      <p style={{ color: 'rgba(253,250,243,0.7)', fontSize: '1rem', textAlign: 'center', marginBottom: '2rem', lineHeight: 1.7 }}>
         {t.intro}
       </p>
 
@@ -348,7 +348,7 @@ export default function RetreatPricingCalculator({ whatsappNumber, locale = 'pt'
                 </button>
               ))}
             </div>
-            <a href="/cursos" style={{ display: 'inline-block', marginTop: '0.6rem', fontSize: '0.82rem', color: '#c9a257', textDecoration: 'underline' }}>
+            <a href="/cursos" style={{ display: 'inline-block', marginTop: '0.6rem', fontSize: '0.96rem', color: '#c9a257', textDecoration: 'underline' }}>
               {t.seeCourses}
             </a>
           </div>
@@ -395,7 +395,7 @@ export default function RetreatPricingCalculator({ whatsappNumber, locale = 'pt'
               <button type="button" aria-label={t.nextMonth} disabled={monthOffset >= 14} onClick={() => setMonthOffset(m => m + 1)} style={{ ...chipStyle(false, monthOffset >= 14), padding: '0.3rem 0.8rem' }}>›</button>
             </div>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', gap: '4px', textAlign: 'center' }}>
-              {t.week.map((w, i) => <span key={i} style={{ fontSize: '0.7rem', color: 'rgba(253,250,243,0.5)', paddingBottom: '0.2rem' }}>{w}</span>)}
+              {t.week.map((w, i) => <span key={i} style={{ fontSize: '0.9rem', color: 'rgba(253,250,243,0.5)', paddingBottom: '0.2rem' }}>{w}</span>)}
               {cells.map((d, i) => {
                 if (!d) return <span key={i} />;
                 const ok = canArrive(d);
@@ -406,7 +406,7 @@ export default function RetreatPricingCalculator({ whatsappNumber, locale = 'pt'
                     key={d} type="button" disabled={!ok} onClick={() => setArrival(d)}
                     title={taken ? t.taken : ok ? t.arriveHere : t.noFit(nights)}
                     style={{
-                      aspectRatio: '1', minHeight: '34px', borderRadius: '8px', fontSize: '0.85rem', border: '1px solid',
+                      aspectRatio: '1', minHeight: '34px', borderRadius: '8px', fontSize: '0.975rem', border: '1px solid',
                       borderColor: picked ? '#c9a257' : 'transparent',
                       background: picked ? '#c9a257' : stay ? 'rgba(212,175,55,0.35)' : ok ? 'rgba(46,68,50,0.85)' : 'transparent',
                       color: picked ? '#2a1a12' : ok || stay ? '#faf5ec' : 'rgba(253,250,243,0.28)',
@@ -418,7 +418,7 @@ export default function RetreatPricingCalculator({ whatsappNumber, locale = 'pt'
                 );
               })}
             </div>
-            <p style={{ fontSize: '0.75rem', color: 'rgba(253,250,243,0.55)', marginTop: '0.6rem', lineHeight: 1.5 }}>
+            <p style={{ fontSize: '0.925rem', color: 'rgba(253,250,243,0.55)', marginTop: '0.6rem', lineHeight: 1.5 }}>
               <span style={{ display: 'inline-block', width: 10, height: 10, borderRadius: 3, background: 'rgba(46,68,50,0.85)', marginRight: 5 }} />{t.canArrive}
               <span style={{ marginLeft: 12, textDecoration: 'line-through' }}>12</span> {t.takenLegend}
               {busyData?.connected ? t.connected : t.notConnected}
@@ -438,14 +438,14 @@ export default function RetreatPricingCalculator({ whatsappNumber, locale = 'pt'
               <div key={d.day} style={{ display: 'grid', gridTemplateColumns: '2.2rem 1fr', gap: '0.6rem', alignItems: 'start', padding: '0.6rem 0.75rem', borderRadius: '10px', background: d.kind === 'class' ? 'rgba(212,175,55,0.14)' : 'rgba(0,0,0,0.15)' }}>
                 <span aria-hidden style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#c9a257', marginTop: '0.45rem', justifySelf: 'center' }} />
                 <div>
-                  <div style={{ color: '#faf5ec', fontWeight: 700, fontSize: '0.9rem' }}>
+                  <div style={{ color: '#faf5ec', fontWeight: 700, fontSize: '1rem' }}>
                     {t.day(d.day)}{d.date ? ` · ${prettyDate(d.date)}` : ''} · {d.title}
                   </div>
-                  <div style={{ color: 'rgba(253,250,243,0.7)', fontSize: '0.82rem', lineHeight: 1.5 }}>{d.text}</div>
+                  <div style={{ color: 'rgba(253,250,243,0.7)', fontSize: '0.96rem', lineHeight: 1.5 }}>{d.text}</div>
                 </div>
               </div>
             ))}
-            <div style={{ padding: '0.75rem', borderRadius: '10px', border: '1px dashed rgba(212,175,55,0.5)', color: 'rgba(253,250,243,0.8)', fontSize: '0.82rem', lineHeight: 1.6 }}>
+            <div style={{ padding: '0.75rem', borderRadius: '10px', border: '1px dashed rgba(212,175,55,0.5)', color: 'rgba(253,250,243,0.8)', fontSize: '0.96rem', lineHeight: 1.6 }}>
               <strong style={{ color: '#faf5ec' }}>{t.rainTitle}</strong> {t.rainText} {rainPlanFor(locale).join(' · ')}.
             </div>
           </div>
@@ -472,15 +472,15 @@ export default function RetreatPricingCalculator({ whatsappNumber, locale = 'pt'
           <span>{formatBRL(total)}</span>
         </div>
         {foreignLine && (
-          <div style={{ textAlign: 'right', color: 'rgba(253,250,243,0.6)', fontSize: '0.82rem', marginTop: '0.3rem' }}>
+          <div style={{ textAlign: 'right', color: 'rgba(253,250,243,0.6)', fontSize: '0.96rem', marginTop: '0.3rem' }}>
             {foreignLine} <span style={{ opacity: 0.7 }}>{t.approx}</span>
           </div>
         )}
-        <div style={{ display: 'flex', justifyContent: 'space-between', color: '#c9a257', fontSize: '0.92rem', marginTop: '0.75rem', fontWeight: 700 }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', color: '#c9a257', fontSize: '1rem', marginTop: '0.75rem', fontWeight: 700 }}>
           <span>{t.deposit(depositPct)}</span>
           <span>{formatBRL(deposit)}</span>
         </div>
-        <div style={{ color: 'rgba(253,250,243,0.55)', fontSize: '0.78rem', marginTop: '0.3rem' }}>
+        <div style={{ color: 'rgba(253,250,243,0.55)', fontSize: '0.94rem', marginTop: '0.3rem' }}>
           {cappedGuests > 0 && <>{formatBRL(total / cappedGuests)} {t.perPerson} · </>}{t.rest}
         </div>
       </div>
@@ -497,7 +497,7 @@ export default function RetreatPricingCalculator({ whatsappNumber, locale = 'pt'
       </WhatsAppGate>
 
       {room.airbnb_nightly_rate === 0 && (
-        <p style={{ fontSize: '0.75rem', color: 'rgba(253,250,243,0.5)', marginTop: '1rem', textAlign: 'center' }}>
+        <p style={{ fontSize: '0.925rem', color: 'rgba(253,250,243,0.5)', marginTop: '1rem', textAlign: 'center' }}>
           {t.noRate}
         </p>
       )}

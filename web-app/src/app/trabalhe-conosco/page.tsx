@@ -53,7 +53,7 @@ const ROLES = [
 ];
 
 const labelStyle: React.CSSProperties = {
-  display: 'block', fontSize: '0.75rem', fontWeight: 600, color: 'var(--color-primary)',
+  display: 'block', fontSize: '0.925rem', fontWeight: 600, color: 'var(--color-primary)',
   marginBottom: '0.4rem', textTransform: 'uppercase', letterSpacing: '0.08em',
 };
 
@@ -117,15 +117,15 @@ export default function CareersPage() {
       <RailCard title={role ? `${role.icon} ${role.title}` : 'Vagas abertas'}>
         {role ? (
           <>
-            <p style={{ margin: 0, fontSize: '0.84rem', color: '#594a42', lineHeight: 1.5 }}><strong>Quando:</strong> {role.when}</p>
-            <p style={{ margin: '0.5rem 0 0', fontSize: '0.82rem', color: '#7a6a61', lineHeight: 1.5 }}>{role.summary}</p>
+            <p style={{ margin: 0, fontSize: '0.97rem', color: '#594a42', lineHeight: 1.5 }}><strong>Quando:</strong> {role.when}</p>
+            <p style={{ margin: '0.5rem 0 0', fontSize: '0.96rem', color: '#7a6a61', lineHeight: 1.5 }}>{role.summary}</p>
           </>
         ) : (
           <div style={{ display: 'grid', gap: '0.4rem' }}>
             {ROLES.map(r => (
-              <p key={r.id} style={{ margin: 0, fontSize: '0.84rem', color: '#594a42', lineHeight: 1.4 }}>
+              <p key={r.id} style={{ margin: 0, fontSize: '0.97rem', color: '#594a42', lineHeight: 1.4 }}>
                 <span aria-hidden>{r.icon}</span> <strong>{r.title}</strong><br />
-                <span style={{ color: '#7a6a61', fontSize: '0.78rem' }}>{r.when}</span>
+                <span style={{ color: '#7a6a61', fontSize: '0.94rem' }}>{r.when}</span>
               </p>
             ))}
           </div>
@@ -149,7 +149,7 @@ export default function CareersPage() {
           <img src="/logo-gold.webp" alt="" style={{ height: 'clamp(64px, 10vw, 88px)', margin: '0 auto 1.75rem', display: 'block' }} />
           <span style={{
             display: 'inline-block', border: '1px solid rgba(212,175,55,0.6)', color: '#c9a257',
-            padding: '0.4rem 1.1rem', borderRadius: '30px', fontSize: '0.8rem',
+            padding: '0.4rem 1.1rem', borderRadius: '30px', fontSize: '0.95rem',
             textTransform: 'uppercase', letterSpacing: '0.16em', marginBottom: '1.5rem',
           }}>
             Ubatuba · Perequê-Açu · Taquaral · Praia do Prumirim
@@ -193,7 +193,7 @@ export default function CareersPage() {
                   }}>
                     {role.title}
                   </h3>
-                  <p style={{ color: '#7a6a61', lineHeight: 1.7, marginBottom: '1.5rem', fontSize: '0.95rem' }}>
+                  <p style={{ color: '#7a6a61', lineHeight: 1.7, marginBottom: '1.5rem', fontSize: '1rem' }}>
                     {role.summary}
                   </p>
 
@@ -202,7 +202,7 @@ export default function CareersPage() {
                     {role.looking.map(item => (
                       <li key={item} style={{
                         display: 'flex', gap: '0.6rem', alignItems: 'flex-start',
-                        color: '#594a42', lineHeight: 1.7, marginBottom: '0.65rem', fontSize: '0.9rem',
+                        color: '#594a42', lineHeight: 1.7, marginBottom: '0.65rem', fontSize: '1rem',
                       }}>
                         <span style={{ color: '#c9a257', flexShrink: 0 }}>✦</span>
                         <span>{item}</span>
@@ -210,7 +210,7 @@ export default function CareersPage() {
                     ))}
                   </ul>
 
-                  <p style={{ fontSize: '0.82rem', color: '#7a6a61', marginBottom: '1.5rem' }}>
+                  <p style={{ fontSize: '0.96rem', color: '#7a6a61', marginBottom: '1.5rem' }}>
                     <strong style={{ color: 'var(--color-primary)' }}>Quando:</strong> {role.when}
                   </p>
 
@@ -219,7 +219,7 @@ export default function CareersPage() {
                     style={{
                       width: '100%', padding: '0.9rem', borderRadius: '10px', cursor: 'pointer',
                       border: 'none', background: 'var(--color-primary)', color: '#faf5ec',
-                      fontWeight: 700, fontSize: '0.95rem',
+                      fontWeight: 700, fontSize: '1rem',
                     }}
                   >
                     Quero esta vaga
@@ -277,7 +277,7 @@ export default function CareersPage() {
               }}>
                 Candidatar-se
               </h2>
-              <p style={{ color: '#7a6a61', fontSize: '0.9rem', textAlign: 'center', marginBottom: '2rem' }}>
+              <p style={{ color: '#7a6a61', fontSize: '1rem', textAlign: 'center', marginBottom: '2rem' }}>
                 Não precisa de currículo formal. Conte quem você é.
               </p>
 
@@ -297,7 +297,7 @@ export default function CareersPage() {
                             borderColor: on ? '#c9a257' : '#e8e1d7',
                             background: on ? 'rgba(212,175,55,0.15)' : 'transparent',
                             color: on ? '#2a1a12' : '#7a6a61', fontWeight: on ? 700 : 500,
-                            fontSize: '0.88rem', cursor: 'pointer',
+                            fontSize: '0.99rem', cursor: 'pointer',
                           }}
                         >
                           {on ? '✓ ' : ''}{r.title}
@@ -353,7 +353,7 @@ export default function CareersPage() {
 
                 <label style={{
                   display: 'flex', alignItems: 'center', gap: '0.75rem', cursor: 'pointer',
-                  color: '#594a42', fontSize: '0.95rem', minHeight: '44px',
+                  color: '#594a42', fontSize: '1rem', minHeight: '44px',
                 }}>
                   <input
                     type="checkbox"
@@ -376,7 +376,7 @@ export default function CareersPage() {
                 </div>
               </div>
 
-              {error && <p style={{ color: '#c0392b', fontSize: '0.9rem', marginTop: '1rem' }}>{error}</p>}
+              {error && <p style={{ color: '#c0392b', fontSize: '1rem', marginTop: '1rem' }}>{error}</p>}
 
               <button
                 type="submit"

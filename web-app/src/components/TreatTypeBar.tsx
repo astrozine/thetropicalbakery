@@ -172,7 +172,7 @@ export default function TreatTypeBar({ treats, value, onChange, label = 'Ver só
         /* min-width/max-width matter: without them this flex item sizes to its content, the inner
            strip never gets to scroll, and the pills push the whole page sideways. */
         .ttb { display: flex; align-items: center; gap: 0.7rem; min-width: 0; max-width: 100%; }
-        .ttb__label { flex: none; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: #c9a257; }
+        .ttb__label { flex: none; font-size: 0.91rem; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: #c9a257; }
         /* On a light surface the gold label washes out and the cream ring below disappears. */
         .ttb[data-tone="light"] .ttb__label { color: #8a6d1f; }
         /* Phones: one swipeable strip rather than a block of chips that pushes the treats down the page. */
@@ -181,7 +181,7 @@ export default function TreatTypeBar({ treats, value, onChange, label = 'Ver só
         .ttb__pill {
           flex: none; display: inline-flex; align-items: center; gap: 0.35rem; min-height: 38px;
           padding: 0.42rem 0.85rem; border-radius: 999px; cursor: pointer; white-space: nowrap;
-          font-family: inherit; font-size: 0.83rem; font-weight: 700; line-height: 1;
+          font-family: inherit; font-size: 0.965rem; font-weight: 700; line-height: 1;
           background: #fff; color: #6d5c50; border: 1px solid #e6ddcd;
           transition: background .15s, color .15s, border-color .15s, transform .12s;
         }
@@ -197,9 +197,9 @@ export default function TreatTypeBar({ treats, value, onChange, label = 'Ver só
         .ttb-wrap[data-tone="light"] .ttb__rule { background: #d8cfbf; }
         /* Toggles wear a dashed ring while off, so they read as switches rather than one more kind. */
         .ttb__pill--toggle[data-on="false"] { border-style: dashed; border-color: var(--pill-accent); }
-        .ttb__note { margin: 0; max-width: 40rem; font-size: 0.8rem; line-height: 1.5; color: #e9dcc4; }
+        .ttb__note { margin: 0; max-width: 40rem; font-size: 0.95rem; line-height: 1.5; color: #e9dcc4; }
         .ttb-wrap[data-tone="light"] .ttb__note { color: #5d4c42; }
-        .ttb__n { font-size: 0.72rem; font-weight: 700; opacity: 0.65; }
+        .ttb__n { font-size: 0.91rem; font-weight: 700; opacity: 0.65; }
         .ttb__pill[data-on="true"] .ttb__n { opacity: 0.85; }
 
         @media (max-width: 1023px) {

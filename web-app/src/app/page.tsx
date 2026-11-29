@@ -235,7 +235,7 @@ export default function Home() {
 const CSS = `
 .hm { background: #faf5ec; color: #2a1a12; }
 .hm-wrap { max-width: 1120px; margin: 0 auto; padding: 0 1.25rem; }
-.hm-kicker { margin: 0 0 0.5rem; font-size: 0.76rem; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: #a8843f; }
+.hm-kicker { margin: 0 0 0.5rem; font-size: 0.93rem; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: #a8843f; }
 .hm-kicker--light { color: #e8c77e; }
 .hm-h2 { margin: 0 0 0.6rem; font-family: var(--font-heading); font-weight: 500; font-size: clamp(2.1rem, 5.6vw, 3.4rem); line-height: 1.08; color: #2a1a12; text-wrap: balance; }
 .hm-h2--light { color: #faf5ec; }
@@ -259,10 +259,10 @@ const CSS = `
 .hm-hero__title em { font-style: italic; color: #ee8c9c; }
 .hm-hero__text { margin: 0 0 1.3rem; max-width: 36ch; color: #dccdb8; font-size: clamp(1.05rem, 2.4vw, 1.25rem); line-height: 1.5; }
 .hm-pills { list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem 1.1rem; margin: 0 0 1.75rem; padding: 0; }
-.hm-pills li { color: #c9a257; font-size: 0.74rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; }
+.hm-pills li { color: #c9a257; font-size: 0.92rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; }
 .hm-pills li + li::before { content: ''; display: inline-block; width: 5px; height: 5px; border-radius: 50%; background: #ee8c9c; margin-right: 1.1rem; vertical-align: middle; }
 .hm-hero__ctas { display: flex; flex-wrap: wrap; gap: 0.7rem; }
-.hm-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 1.7rem; border-radius: 0; font-weight: 600; font-size: 0.8rem; letter-spacing: 0.18em; text-transform: uppercase; text-decoration: none; transition: background .2s, color .2s; }
+.hm-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 1.7rem; border-radius: 0; font-weight: 600; font-size: 0.95rem; letter-spacing: 0.18em; text-transform: uppercase; text-decoration: none; transition: background .2s, color .2s; }
 .hm-btn--dark { background: #c9a257; color: #2a1a12; }
 .hm-btn--dark:hover { background: #e2c27a; }
 .hm-btn--ghost { border: 1px solid rgba(250,245,236,0.55); color: #faf5ec; }
@@ -577,7 +577,7 @@ const CSS = `
 .hm-dolly { display: grid; gap: 1.5rem; align-items: center; }
 .hm-dolly img { width: min(260px, 70%); aspect-ratio: 4 / 5; object-fit: cover; border-radius: 9999px 9999px 18px 18px; box-shadow: 0 0 0 6px #faf5ec, 0 0 0 8px #c9a257, 22px 22px 0 8px #e2b04a; margin: 0 0 1rem; }
 @media (min-width: 760px) { .hm-dolly { grid-template-columns: 300px minmax(0, 1fr); gap: 3rem; } .hm-dolly img { width: 100%; } }
-.hm-link { font-weight: 600; font-size: 0.8rem; letter-spacing: 0.18em; text-transform: uppercase; color: #2a1a12; text-decoration: none; border-bottom: 1px solid #c9a257; padding-bottom: 3px; }
+.hm-link { font-weight: 600; font-size: 0.95rem; letter-spacing: 0.18em; text-transform: uppercase; color: #2a1a12; text-decoration: none; border-bottom: 1px solid #c9a257; padding-bottom: 3px; }
 
 /* offers swipe row */
 .hm-offers { background: #faf5ec; padding: 1.5rem 0 1.6rem; }
@@ -587,7 +587,7 @@ const CSS = `
 .hm-offer img { width: 132px; height: 132px; object-fit: cover; object-position: center top; border-radius: 58% 42% 46% 54% / 44% 52% 48% 56%; margin: 4px 4px 0.5rem; background: #f3ece0; box-shadow: 0 0 0 3px #faf5ec, 0 0 0 4.5px #c9a257; }
 .hm-offer:nth-child(even) img { border-radius: 9999px 9999px 12px 12px; }
 .hm-offer b { font-family: var(--font-heading); font-weight: 600; font-size: 1.05rem; line-height: 1.15; }
-.hm-offer small { color: #7a6a61; font-size: 0.78rem; line-height: 1.3; }
+.hm-offer small { color: #7a6a61; font-size: 0.94rem; line-height: 1.3; }
 .hm-offer:hover img { transform: translateY(-2px); }
 .hm-offer img { transition: transform .2s, box-shadow .2s; }
 @media (min-width: 900px) { .hm-offer { flex-basis: 150px; } .hm-offer img { width: 150px; height: 150px; } }

@@ -115,12 +115,12 @@ export default async function BoxSaleHome() {
             {announcementLink ? (
               <Link
                 href={announcementLink}
-                style={{ display: 'block', background: '#2a1a12', color: '#faf5ec', padding: '0.65rem 1.1rem', borderRadius: '30px', fontSize: '0.82rem', fontWeight: 600, border: '1px solid rgba(212,175,55,0.6)', boxShadow: '0 8px 20px rgba(42,26,18,0.25)', lineHeight: 1.5 }}
+                style={{ display: 'block', background: '#2a1a12', color: '#faf5ec', padding: '0.65rem 1.1rem', borderRadius: '30px', fontSize: '0.96rem', fontWeight: 600, border: '1px solid rgba(212,175,55,0.6)', boxShadow: '0 8px 20px rgba(42,26,18,0.25)', lineHeight: 1.5 }}
               >
                 {announcement}
               </Link>
             ) : (
-              <div style={{ background: '#2a1a12', color: '#faf5ec', padding: '0.65rem 1.1rem', borderRadius: '30px', fontSize: '0.82rem', fontWeight: 600, border: '1px solid rgba(212,175,55,0.6)', boxShadow: '0 8px 20px rgba(42,26,18,0.25)', lineHeight: 1.5 }}>
+              <div style={{ background: '#2a1a12', color: '#faf5ec', padding: '0.65rem 1.1rem', borderRadius: '30px', fontSize: '0.96rem', fontWeight: 600, border: '1px solid rgba(212,175,55,0.6)', boxShadow: '0 8px 20px rgba(42,26,18,0.25)', lineHeight: 1.5 }}>
                 {announcement}
               </div>
             )}

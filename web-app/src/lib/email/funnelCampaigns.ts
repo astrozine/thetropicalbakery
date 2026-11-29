@@ -380,7 +380,7 @@ export const FUNNEL_CAMPAIGNS: Campaign[] = STEPS.map(c => {
       // Every step ends with the "Follow Dolly" line (day 1 already asks for the BLISS DM in the text).
       afterCta: (built.afterCta || '') + (c.id === 'receitas-d1' ? '' : igLine(lang(v))),
       look: {
-        hero: `se-hero-${lang(v)}.jpg`, heroHeight: 420, accent: '#ff4f0a',
+        hero: `se-hero-${lang(v)}.jpg`, heroHeight: 420, accent: '#d93d00',
         heroAlt: HERO_WORDS[lang(v)].alt,
         kicker: HERO_WORDS[lang(v)].kicker,
       },

@@ -86,8 +86,8 @@ export default function TravelManagersPage() {
             <div key={i} className="liquid-glass-card" style={{ padding: '2rem', display: 'flex', flexDirection: 'column' }}>
               <div style={{ fontSize: '2.4rem', marginBottom: '1rem' }}>{o.icon}</div>
               <h3 style={{ fontFamily: 'var(--font-heading)', fontSize: '1.2rem', color: '#2a1a12', marginBottom: '0.75rem' }}>{o.title}</h3>
-              <p style={{ color: '#594a42', lineHeight: 1.7, fontSize: '0.96rem', marginBottom: '1.25rem', flex: 1 }}>{o.description}</p>
-              <Link href={o.href} style={{ color: 'var(--color-secondary)', fontWeight: 700, fontSize: '0.9rem', textDecoration: 'none' }}>
+              <p style={{ color: '#594a42', lineHeight: 1.7, fontSize: '1rem', marginBottom: '1.25rem', flex: 1 }}>{o.description}</p>
+              <Link href={o.href} style={{ color: 'var(--color-secondary)', fontWeight: 700, fontSize: '1rem', textDecoration: 'none' }}>
                 {o.cta} →
               </Link>
             </div>

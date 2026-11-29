@@ -146,7 +146,7 @@ const WhatsAppIcon = () => (
   </svg>
 );
 
-const fieldLabel: React.CSSProperties = { display: 'block', fontSize: '0.8rem', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: '#8a6d1f', marginBottom: '0.3rem' };
+const fieldLabel: React.CSSProperties = { display: 'block', fontSize: '0.95rem', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: '#8a6d1f', marginBottom: '0.3rem' };
 const fieldInput: React.CSSProperties = { width: '100%', padding: '0.8rem 0.9rem', fontSize: '1rem', fontFamily: 'var(--font-body)', border: '1px solid rgba(42,26,18,0.25)', borderRadius: '8px', background: '#fff', color: '#2a1a12' };
 const greenButton: React.CSSProperties = { display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem', background: '#25D366', color: '#0b3d1e', fontWeight: 800, fontSize: '1rem', fontFamily: 'var(--font-body)', padding: '0.95rem 1.6rem', minHeight: '50px', borderRadius: '999px', border: 'none', cursor: 'pointer', textDecoration: 'none' };
 
@@ -301,7 +301,7 @@ export default function WhatsAppGate({ href, topic, tags = [], locale = 'pt', ch
                   <WhatsAppIcon /> {t.open}
                 </a>
                 {!user && oauth.length > 0 && (
-                  <p style={{ marginTop: '1.5rem', fontSize: '0.88rem', color: '#7a6a61', lineHeight: 1.6 }}>{t.next(viaNames)}</p>
+                  <p style={{ marginTop: '1.5rem', fontSize: '0.99rem', color: '#7a6a61', lineHeight: 1.6 }}>{t.next(viaNames)}</p>
                 )}
               </div>
             ) : phase === 'ready' ? (
@@ -315,7 +315,7 @@ export default function WhatsAppGate({ href, topic, tags = [], locale = 'pt', ch
               </div>
             ) : (
               <>
-                <span style={{ display: 'block', color: '#a8843f', letterSpacing: '0.18em', textTransform: 'uppercase', fontSize: '0.75rem', fontWeight: 700, marginBottom: '0.5rem' }}>
+                <span style={{ display: 'block', color: '#a8843f', letterSpacing: '0.18em', textTransform: 'uppercase', fontSize: '0.925rem', fontWeight: 700, marginBottom: '0.5rem' }}>
                   {t.kicker}
                 </span>
                 <h2 style={{ fontFamily: 'var(--font-heading)', fontSize: 'clamp(1.25rem, 4.5vw, 1.55rem)', lineHeight: 1.25, marginBottom: '0.75rem', paddingRight: '1.5rem' }}>
@@ -323,9 +323,9 @@ export default function WhatsAppGate({ href, topic, tags = [], locale = 'pt', ch
                 </h2>
 
                 {user ? (
-                  <p style={{ color: '#594a42', fontSize: '0.95rem', lineHeight: 1.6, margin: '0 0 1.25rem' }}>{t.known}</p>
+                  <p style={{ color: '#594a42', fontSize: '1rem', lineHeight: 1.6, margin: '0 0 1.25rem' }}>{t.known}</p>
                 ) : (
-                  <ul style={{ listStyle: 'none', padding: 0, margin: '0 0 1.25rem', color: '#594a42', fontSize: '0.95rem', lineHeight: 1.6, display: 'grid', gap: '0.35rem' }}>
+                  <ul style={{ listStyle: 'none', padding: 0, margin: '0 0 1.25rem', color: '#594a42', fontSize: '1rem', lineHeight: 1.6, display: 'grid', gap: '0.35rem' }}>
                     {t.bullets.map(b => <li key={b}>✦ {b}</li>)}
                   </ul>
                 )}
@@ -351,7 +351,7 @@ export default function WhatsAppGate({ href, topic, tags = [], locale = 'pt', ch
                 {!user && (
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', margin: '0 0 1rem' }}>
                     <span style={{ flex: 1, height: '1px', background: '#e8e1d7' }} />
-                    <span style={{ fontSize: '0.75rem', color: '#7a6a61', textTransform: 'uppercase', letterSpacing: '1px' }}>
+                    <span style={{ fontSize: '0.925rem', color: '#7a6a61', textTransform: 'uppercase', letterSpacing: '1px' }}>
                       {oauth.length > 0 ? t.orWith : t.orWithout}
                     </span>
                     <span style={{ flex: 1, height: '1px', background: '#e8e1d7' }} />
@@ -371,13 +371,13 @@ export default function WhatsAppGate({ href, topic, tags = [], locale = 'pt', ch
                     <label style={fieldLabel} htmlFor="wag-mail">{t.email} <span style={{ fontWeight: 400, textTransform: 'none', letterSpacing: 0 }}>{t.optional}</span></label>
                     <input id="wag-mail" type="email" autoComplete="email" placeholder="seu@email.com" value={person.email} onChange={e => setPerson({ ...person, email: e.target.value })} style={fieldInput} />
                   </div>
-                  {error && <p role="alert" style={{ color: '#c0392b', fontSize: '0.9rem', lineHeight: 1.5 }}>{error}</p>}
+                  {error && <p role="alert" style={{ color: '#c0392b', fontSize: '1rem', lineHeight: 1.5 }}>{error}</p>}
                   <button type="submit" style={{ ...greenButton, display: 'flex', width: '100%', borderRadius: '10px' }}>
                     <WhatsAppIcon /> {t.submit}
                   </button>
                 </form>
 
-                <p style={{ fontSize: '0.75rem', color: '#7a6a61', marginTop: '1rem', lineHeight: 1.5, textAlign: 'center' }}>
+                <p style={{ fontSize: '0.925rem', color: '#7a6a61', marginTop: '1rem', lineHeight: 1.5, textAlign: 'center' }}>
                   {t.privacy} <Link href="/privacidade" style={{ color: '#7a6a61', textDecoration: 'underline' }}>{t.privacyLink}</Link>
                 </p>
               </>

@@ -16,6 +16,6 @@ const WORDS: Record<IgLang, { lead: string; cta: string }> = {
 
 export function igLine(lang: string | undefined): string {
   const w = WORDS[(lang as IgLang)] || WORDS.en;
-  return `<p style="text-align:center;font-family:'Outfit',Helvetica,Arial,sans-serif;font-size:14px;line-height:1.6;color:#8a7a70;margin:24px 0 8px;padding-top:16px;border-top:1px solid #eadfcb;">`
+  return `<p style="text-align:center;font-family:'Outfit',Helvetica,Arial,sans-serif;font-size:16px;line-height:1.6;color:#6e5c50;margin:24px 0 8px;padding-top:16px;border-top:1px solid #eadfcb;">`
     + `${w.lead}<br><a href="${IG_URL}" style="color:#a8843f;font-weight:700;letter-spacing:0.04em;text-decoration:none;">${w.cta} · ${IG_HANDLE} →</a></p>`;
 }

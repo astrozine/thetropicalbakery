@@ -181,14 +181,14 @@ function EmailPreferences() {
         {prefs && (
           <>
             <div style={{ borderBottom: '1px solid #f0e9dd', paddingBottom: '1.25rem', marginBottom: '1.5rem' }}>
-              <p style={{ fontSize: '0.75rem', letterSpacing: '0.14em', textTransform: 'uppercase', color: '#a8843f', fontWeight: 700, marginBottom: '0.3rem' }}>
+              <p style={{ fontSize: '0.925rem', letterSpacing: '0.14em', textTransform: 'uppercase', color: '#a8843f', fontWeight: 700, marginBottom: '0.3rem' }}>
                 Estas preferências são de
               </p>
               <p style={{ color: '#2a1a12', fontWeight: 700, wordBreak: 'break-all' }}>{prefs.email}</p>
               {(prefs.tags || []).length > 0 && (
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem', marginTop: '0.6rem' }}>
                   {(prefs.tags || []).map(t => (
-                    <span key={t} style={{ background: '#f5efe2', color: '#7a6a61', fontSize: '0.75rem', padding: '0.2rem 0.6rem', borderRadius: '20px' }}>
+                    <span key={t} style={{ background: '#f5efe2', color: '#7a6a61', fontSize: '0.925rem', padding: '0.2rem 0.6rem', borderRadius: '20px' }}>
                       {TAG_LABELS[t as ContactTag] || t}
                     </span>
                   ))}
@@ -202,13 +202,13 @@ function EmailPreferences() {
                   <strong>Pronto: você saiu de todos os e-mails.</strong> Só vamos escrever sobre algo que você pedir —
                   um pedido, uma inscrição, sua conta.
                 </p>
-                <button type="button" onClick={resubscribe} disabled={saving} className="btn btn-secondary" style={{ padding: '0.7rem 1.4rem', fontSize: '0.9rem' }}>
+                <button type="button" onClick={resubscribe} disabled={saving} className="btn btn-secondary" style={{ padding: '0.7rem 1.4rem', fontSize: '1rem' }}>
                   Quero voltar a receber
                 </button>
               </div>
             )}
 
-            <p style={{ fontSize: '0.75rem', letterSpacing: '0.14em', textTransform: 'uppercase', color: '#a8843f', fontWeight: 700, marginBottom: '1rem' }}>
+            <p style={{ fontSize: '0.925rem', letterSpacing: '0.14em', textTransform: 'uppercase', color: '#a8843f', fontWeight: 700, marginBottom: '1rem' }}>
               O que você quer receber
             </p>
 
@@ -225,7 +225,7 @@ function EmailPreferences() {
                     <span aria-hidden style={{ fontSize: '1.5rem' }}>{t.emoji}</span>
                     <div style={{ flex: 1, minWidth: 0 }}>
                       <p style={{ color: '#2a1a12', fontWeight: 700, marginBottom: '0.2rem' }}>{t.label}</p>
-                      <p style={{ color: '#7a6a61', fontSize: '0.86rem', lineHeight: 1.6 }}>{t.description}</p>
+                      <p style={{ color: '#7a6a61', fontSize: '0.98rem', lineHeight: 1.6 }}>{t.description}</p>
                     </div>
                     <Switch on={on} label={t.label} onChange={v => toggleTopic(t.id, v)} />
                   </div>
@@ -236,13 +236,13 @@ function EmailPreferences() {
             <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', flexWrap: 'wrap', minHeight: '2rem' }}>
               {!prefs.unsubscribed_all && (
                 <button type="button" onClick={unsubscribeAll} disabled={saving}
-                  style={{ background: 'none', border: '1px solid #d9b3ad', color: '#b03a2e', borderRadius: '8px', padding: '0.7rem 1.3rem', cursor: 'pointer', fontWeight: 700, fontSize: '0.9rem' }}>
+                  style={{ background: 'none', border: '1px solid #d9b3ad', color: '#b03a2e', borderRadius: '8px', padding: '0.7rem 1.3rem', cursor: 'pointer', fontWeight: 700, fontSize: '1rem' }}>
                   Descadastrar de tudo
                 </button>
               )}
-              {saving && <span style={{ color: '#7a6a61', fontSize: '0.9rem' }}>Salvando…</span>}
-              {saved && !saving && <span style={{ color: '#0b6b3a', fontSize: '0.9rem', fontWeight: 700 }}>Salvo ✓</span>}
-              {error && <span style={{ color: '#c0392b', fontSize: '0.9rem' }}>{error}</span>}
+              {saving && <span style={{ color: '#7a6a61', fontSize: '1rem' }}>Salvando…</span>}
+              {saved && !saving && <span style={{ color: '#0b6b3a', fontSize: '1rem', fontWeight: 700 }}>Salvo ✓</span>}
+              {error && <span style={{ color: '#c0392b', fontSize: '1rem' }}>{error}</span>}
             </div>
 
             {/* ------------------------------------------------- what they eat */}
@@ -250,7 +250,7 @@ function EmailPreferences() {
               <h2 style={{ fontFamily: 'var(--font-heading)', fontSize: '1.3rem', color: 'var(--color-primary)', marginBottom: '0.5rem' }}>
                 🍽️ O que você pode comer
               </h2>
-              <p style={{ color: '#594a42', fontSize: '0.92rem', lineHeight: 1.75, marginBottom: '1.25rem' }}>
+              <p style={{ color: '#594a42', fontSize: '1rem', lineHeight: 1.75, marginBottom: '1.25rem' }}>
                 Conte pra gente e a gente confere <strong>cada doce</strong> antes de te mandar qualquer novidade —
                 você só recebe o que combina com você, e avisamos direitinho quando algo leva o que você evita. 💛
               </p>
@@ -259,11 +259,11 @@ function EmailPreferences() {
                 <button type="button" onClick={saveDiet} disabled={dietSaving} className="btn btn-primary" style={{ padding: '0.8rem 1.6rem' }}>
                   {dietSaving ? 'Salvando…' : 'Salvar minhas restrições'}
                 </button>
-                {dietSaved && !dietSaving && <span style={{ color: '#0b6b3a', fontSize: '0.9rem', fontWeight: 700 }}>Salvo ✓</span>}
+                {dietSaved && !dietSaving && <span style={{ color: '#0b6b3a', fontSize: '1rem', fontWeight: 700 }}>Salvo ✓</span>}
               </div>
             </div>
 
-            <p style={{ color: '#a89a90', fontSize: '0.8rem', lineHeight: 1.7, marginTop: '1.75rem' }}>
+            <p style={{ color: '#a89a90', fontSize: '0.95rem', lineHeight: 1.7, marginTop: '1.75rem' }}>
               Confirmações de pedido, inscrições e avisos da sua conta continuam chegando, porque respondem a algo que
               você fez. Eles não são divulgação.
             </p>
@@ -272,7 +272,7 @@ function EmailPreferences() {
       </div>
 
       <p style={{ textAlign: 'center', marginTop: '2rem' }}>
-        <Link href="/" style={{ color: '#7a6a61', fontSize: '0.9rem' }}>← Voltar para o site</Link>
+        <Link href="/" style={{ color: '#7a6a61', fontSize: '1rem' }}>← Voltar para o site</Link>
       </p>
     </main>
   );

@@ -141,14 +141,14 @@ export default function MobileBuyBar({ kicker, price, note, label, targetId }: P
              instead of sliding underneath the button (large phone fonts made "a partir de R$ 89" do that). */
           .tb-buybar__price { display: flex; flex-direction: column; line-height: 1.15; min-width: 0; flex: 1 1 0; overflow: hidden; }
           .tb-buybar__kicker {
-            font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase;
+            font-size: 0.925rem; letter-spacing: 0.1em; text-transform: uppercase;
             color: #a8843f; font-weight: 800;
             max-height: 2em; overflow: hidden;
             transition: max-height .28s, opacity .28s, margin .28s;
           }
           .tb-buybar__price strong { font-family: var(--font-heading); font-size: 1.3rem; color: #2a1a12; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
           .tb-buybar__note {
-            font-size: 0.75rem; color: #7a6a61; white-space: nowrap;
+            font-size: 0.925rem; color: #7a6a61; white-space: nowrap;
             overflow: hidden; text-overflow: ellipsis;
             max-height: 2em;
             transition: max-height .28s, opacity .28s, margin .28s;
@@ -164,7 +164,7 @@ export default function MobileBuyBar({ kicker, price, note, label, targetId }: P
             color: #2a1a12;
             font-family: inherit;
             font-weight: 800;
-            font-size: 0.98rem;
+            font-size: 1rem;
             letter-spacing: 0.02em;
             cursor: pointer;
             box-shadow: 0 6px 16px rgba(212,175,55,0.45);
@@ -189,7 +189,7 @@ export default function MobileBuyBar({ kicker, price, note, label, targetId }: P
           .tb-buybar--compact .tb-buybar__cta {
             min-height: 36px;
             padding: 0 1rem;
-            font-size: 0.88rem;
+            font-size: 0.99rem;
           }
         }
         @media (prefers-reduced-motion: reduce) {

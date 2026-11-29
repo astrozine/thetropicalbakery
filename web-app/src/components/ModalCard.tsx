@@ -178,8 +178,8 @@ export default function ModalCard({ imageSrc, title, description }: ModalCardPro
                         style={{ flex: 1, padding: '0.6rem 0.25rem', borderRadius: '10px', cursor: 'pointer', textAlign: 'center', lineHeight: 1.3, background: selected ? '#c9a257' : '#fdf7ee', color: selected ? 'white' : '#2a1a12', border: `1px solid ${selected ? '#c9a257' : '#e8e1d7'}` }}
                       >
                         <strong style={{ display: 'block' }}>{option.pieces} peças</strong>
-                        <span style={{ fontSize: '0.85rem' }}>R$ {option.price}</span>
-                        <span style={{ display: 'block', fontSize: '0.75rem', opacity: 0.85 }}>{usualCaption(option.pieces)}</span>
+                        <span style={{ fontSize: '0.975rem' }}>R$ {option.price}</span>
+                        <span style={{ display: 'block', fontSize: '0.925rem', opacity: 0.85 }}>{usualCaption(option.pieces)}</span>
                       </button>
                     );
                   })}
@@ -226,7 +226,7 @@ export default function ModalCard({ imageSrc, title, description }: ModalCardPro
                   className="btn btn-primary"
                   style={{
                     flex: '1 1 200px',
-                    fontSize: '0.95rem',
+                    fontSize: '1rem',
                     padding: '1rem 0.75rem',
                     background: '#c9a257',
                     color: 'white',
@@ -243,7 +243,7 @@ export default function ModalCard({ imageSrc, title, description }: ModalCardPro
                   disabled={loading}
                   style={{
                     flex: '1 1 200px',
-                    fontSize: '0.95rem',
+                    fontSize: '1rem',
                     padding: '1rem 0.75rem',
                     background: 'transparent',
                     color: '#2c3e50',

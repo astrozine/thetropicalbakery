@@ -187,9 +187,9 @@ function VideoCard({ v, t }: { v: typeof VIDEOS[number]; t: Copy }) {
       </div>
       <figcaption style={{ padding: '0.85rem 0.25rem 0' }}>
         <strong style={{ color: '#2a1a12', display: 'block', fontSize: '1rem' }}>{v.who}</strong>
-        <span style={{ color: '#8a6d1f', fontSize: '0.82rem', lineHeight: 1.55, display: 'block', margin: '0.15rem 0 0.45rem' }}>{v.credential}</span>
-        <span style={{ color: '#594a42', fontSize: '0.9rem', lineHeight: 1.6, display: 'block' }}>{v.caption}</span>
-        <span style={{ color: '#a89a90', fontSize: '0.75rem' }}>{v.source} · {t.thirdParty}</span>
+        <span style={{ color: '#8a6d1f', fontSize: '0.96rem', lineHeight: 1.55, display: 'block', margin: '0.15rem 0 0.45rem' }}>{v.credential}</span>
+        <span style={{ color: '#594a42', fontSize: '1rem', lineHeight: 1.6, display: 'block' }}>{v.caption}</span>
+        <span style={{ color: '#a89a90', fontSize: '0.925rem' }}>{v.source} · {t.thirdParty}</span>
       </figcaption>
     </figure>
   );
@@ -203,7 +203,7 @@ export function InspirationSection({ locale = 'pt' }: { locale?: 'pt' | 'en' | '
     <section id="inspiracao" style={{ background: '#faf5ec', padding: 'clamp(2.25rem, 8vw, 7rem) clamp(1rem, 4vw, 2rem)' }}>
       <div style={{ maxWidth: '1000px', margin: '0 auto' }}>
         <div style={{ textAlign: 'center', marginBottom: '2.75rem' }}>
-          <span style={{ color: '#a8843f', letterSpacing: '3px', textTransform: 'uppercase', fontSize: '0.8rem', fontWeight: 700, display: 'block', marginBottom: '1rem' }}>
+          <span style={{ color: '#a8843f', letterSpacing: '3px', textTransform: 'uppercase', fontSize: '0.95rem', fontWeight: 700, display: 'block', marginBottom: '1rem' }}>
             {t.eyebrow}
           </span>
           <h2 data-sign-top="🌱" style={{ fontSize: 'clamp(1.8rem, 4vw, 3rem)', color: '#2a1a12', lineHeight: 1.15, marginBottom: '1.25rem' }}>
@@ -241,11 +241,11 @@ export function InspirationSection({ locale = 'pt' }: { locale?: 'pt' | 'en' | '
           {t.videos.map(v => <VideoCard key={v.id} v={v} t={t} />)}
         </div>
 
-        <p style={{ background: '#f5efe2', border: '1px solid #e8e1d7', borderRadius: '14px', padding: '1.1rem 1.4rem', color: '#7a6a61', fontSize: '0.85rem', lineHeight: 1.75, margin: 0 }}>
+        <p style={{ background: '#f5efe2', border: '1px solid #e8e1d7', borderRadius: '14px', padding: '1.1rem 1.4rem', color: '#7a6a61', fontSize: '0.975rem', lineHeight: 1.75, margin: 0 }}>
           <strong style={{ color: '#2a1a12' }}>{t.important}</strong> {t.disclaimer}
         </p>
         </details>
-        <p style={{ textAlign: 'center', color: '#7a6a61', fontSize: '0.85rem', margin: '0.6rem 0 0' }}>
+        <p style={{ textAlign: 'center', color: '#7a6a61', fontSize: '0.975rem', margin: '0.6rem 0 0' }}>
           {t.short}
         </p>
         <style>{`
@@ -267,7 +267,7 @@ export function InspirationTeaser({ href = '/retreats#inspiracao' }: { href?: st
       style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '1rem', flexWrap: 'wrap', maxWidth: '900px', margin: '0 auto', padding: '1.25rem 1.6rem', background: '#f5efe2', border: '1px solid #e8e1d7', borderRadius: '16px', textDecoration: 'none' }}
     >
       <span>
-        <span style={{ display: 'block', color: '#a8843f', fontSize: '0.8rem', fontWeight: 700, letterSpacing: '0.16em', textTransform: 'uppercase', marginBottom: '0.25rem' }}>
+        <span style={{ display: 'block', color: '#a8843f', fontSize: '0.95rem', fontWeight: 700, letterSpacing: '0.16em', textTransform: 'uppercase', marginBottom: '0.25rem' }}>
           Inspiração por trás da nossa dieta e do nosso pensamento
         </span>
         <span style={{ color: '#2a1a12', fontSize: '1rem', lineHeight: 1.5 }}>

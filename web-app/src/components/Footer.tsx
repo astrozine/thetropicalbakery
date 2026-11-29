@@ -37,7 +37,7 @@ export default function Footer() {
           .footer-grid > .footer-brand, .footer-grid > .footer-contact { grid-column: 1 / -1; }
           .footer-grid ul { line-height: 1.5 !important; }
           .footer-grid li a { display: inline-block; padding: 0.35rem 0; }
-          .footer-grid h3 { font-size: 0.85rem; margin-bottom: 0.4rem !important; }
+          .footer-grid h3 { font-size: 0.975rem; margin-bottom: 0.4rem !important; }
           .footer-brand > p, .footer-brand > br, .footer-seal, .footer-contact > p { display: none; }
           .footer-brand { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
           .footer-brand img { height: 44px !important; margin: 0 !important; }
@@ -56,7 +56,7 @@ export default function Footer() {
           <p style={{ marginBottom: '1rem', color: '#e8e1d7' }}>{t('Confeitaria saudável de luxo em Ubatuba, pelas mãos da chef belga Elisabeth “Dolly” Van Dam.')}</p>
           <span className="footer-seal"><OriginSeal tone="dark" style={{ marginBottom: '1.75rem' }} /></span>
           <br />
-          <InstagramLink size={22} showHandle style={{ color: '#e8e1d7', fontSize: '0.95rem', letterSpacing: '0.3px' }} />
+          <InstagramLink size={22} showHandle style={{ color: '#e8e1d7', fontSize: '1rem', letterSpacing: '0.3px' }} />
         </div>
         
         <div>
@@ -91,7 +91,7 @@ export default function Footer() {
         </div>
         <div className="footer-contact">
           <h3 style={{ marginBottom: '1rem', color: '#c9a257', textTransform: 'uppercase', letterSpacing: '1.5px' }}>{t('Contato')}</h3>
-          <p style={{ lineHeight: 1.7, color: '#e8e1d7', fontSize: '0.92rem' }}>
+          <p style={{ lineHeight: 1.7, color: '#e8e1d7', fontSize: '1rem' }}>
             {lang === 'pt' ? (
               <>Home bakery em Itamambuca, Ubatuba · SP.<br />
               Quem escolhe <strong>retirada</strong> recebe o endereço na sua conta assim que o pedido é confirmado.</>
@@ -106,10 +106,10 @@ export default function Footer() {
       </div>
       
       <div className="container" style={{ position: 'relative', zIndex: 1, textAlign: 'center', borderTop: '1px solid rgba(255,255,255,0.1)', paddingTop: '2rem', color: '#b2bec3' }}>
-        <p style={{ fontSize: '0.85rem', marginBottom: '0.75rem' }}>
+        <p style={{ fontSize: '0.975rem', marginBottom: '0.75rem' }}>
           &copy; {new Date().getFullYear()} The Tropical Bakery. {t('Todos os direitos reservados.')}
         </p>
-        <p className="footer-legal" style={{ fontSize: '0.8rem' }}>
+        <p className="footer-legal" style={{ fontSize: '0.95rem' }}>
           <Link href="/privacidade" style={{ color: '#b2bec3', textDecoration: 'underline', display: 'inline-block', padding: '0.7rem 0.25rem' }}>{t('Política de Privacidade')}</Link>
           {' · '}
           <Link href={shellHref('/cuidados', lang)} style={{ color: '#b2bec3', textDecoration: 'underline', display: 'inline-block', padding: '0.7rem 0.25rem' }}>{t('Cuidados com os doces')}</Link>

@@ -128,7 +128,7 @@ export default function BrunchRoom({ slug }: { slug: string }) {
     <main className="bn" style={{ paddingBottom: '4rem' }}>
       <section className="bn-room-top">
         <div className="bn-wrap">
-          <Link href="/minha-conta" style={{ color: 'rgba(255,255,255,0.75)', fontSize: '0.9rem' }}>← Minha Conta</Link>
+          <Link href="/minha-conta" style={{ color: 'rgba(255,255,255,0.75)', fontSize: '1rem' }}>← Minha Conta</Link>
           {room.is_admin && <span className="bn-chip bn-chip--gold" style={{ marginLeft: '0.6rem' }}>Você está como anfitriã</span>}
           <h1>{e.title}</h1>
           <p style={{ margin: 0, color: 'rgba(255,255,255,0.85)' }}>🗓️ {fmtWhen(e)}</p>
@@ -139,7 +139,7 @@ export default function BrunchRoom({ slug }: { slug: string }) {
             {e.maps_url && <a className="bn-btn bn-btn--light" style={{ minHeight: 44, padding: '0.5rem 1rem' }} href={e.maps_url} target="_blank" rel="noopener noreferrer">📍 Como chegar</a>}
             {!past && <a className="bn-btn bn-btn--light" style={{ minHeight: 44, padding: '0.5rem 1rem' }} href={calendarLink(e)} target="_blank" rel="noopener noreferrer">📅 Pôr na agenda</a>}
           </div>
-          {e.arrival_notes && <p style={{ margin: '0.9rem 0 0', color: 'rgba(255,255,255,0.85)', fontSize: '0.92rem', lineHeight: 1.6 }}>ℹ️ {e.arrival_notes}</p>}
+          {e.arrival_notes && <p style={{ margin: '0.9rem 0 0', color: 'rgba(255,255,255,0.85)', fontSize: '1rem', lineHeight: 1.6 }}>ℹ️ {e.arrival_notes}</p>}
           {!past && <Countdown to={e.starts_at} />}
         </div>
       </section>

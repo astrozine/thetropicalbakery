@@ -58,7 +58,7 @@ export default function FeaturedBoxCard({ title, description, items, imageUrl, d
         </div>
 
         <div className="fbc-text">
-          <span style={{ alignSelf: 'flex-start', display: 'inline-block', background: '#c9a257', color: 'white', padding: '0.4rem 1rem', borderRadius: '20px', fontSize: '0.85rem', fontWeight: 'bold', textTransform: 'uppercase', letterSpacing: '1px', marginBottom: '1rem' }}>
+          <span style={{ alignSelf: 'flex-start', display: 'inline-block', background: '#c9a257', color: 'white', padding: '0.4rem 1rem', borderRadius: '20px', fontSize: '0.975rem', fontWeight: 'bold', textTransform: 'uppercase', letterSpacing: '1px', marginBottom: '1rem' }}>
             {badge}{dateLabel ? ` • ${dateLabel}` : ''}
           </span>
           <h2 style={{ fontSize: 'clamp(1.8rem, 3.6vw, 2.7rem)', color: '#2a1a12', fontFamily: 'var(--font-heading)', lineHeight: 1.1, marginBottom: '1.25rem' }}>
