@@ -165,7 +165,7 @@ export default function BoxOrder({ box, maxQuantity, sale, prices }: BoxOrderPro
                 : sale.state === 'soon' ? `Os pedidos abrem ${sale.opensOn ? longDay(sale.opensOn) : 'em breve'}`
                 : 'Os pedidos desta edição foram encerrados'}
             </p>
-            <p style={{ color: '#594a42', fontSize: '0.95rem', marginBottom: '1rem' }}>
+            <p style={{ color: '#594a42', fontSize: '1rem', marginBottom: '1rem' }}>
               {sale.state === 'soon'
                 ? 'Volte nesse dia para garantir a sua. Assinantes têm prioridade em todas as edições.'
                 : 'A próxima caixa já está sendo preparada. Assinantes recebem toda semana, sem correr atrás do lote.'}
@@ -180,7 +180,7 @@ export default function BoxOrder({ box, maxQuantity, sale, prices }: BoxOrderPro
         ) : (
           <>
         <div>
-          <p style={{ fontSize: '0.75rem', letterSpacing: '0.16em', textTransform: 'uppercase', color: '#a8843f', fontWeight: 700, marginBottom: '0.6rem' }}>1 · Como você quer pegar sua caixa?</p>
+          <p style={{ fontSize: '0.925rem', letterSpacing: '0.16em', textTransform: 'uppercase', color: '#a8843f', fontWeight: 700, marginBottom: '0.6rem' }}>1 · Como você quer pegar sua caixa?</p>
           <FulfillmentPicker value={fulfillment} onChange={setFulfillment} />
         </div>
 
@@ -195,7 +195,7 @@ export default function BoxOrder({ box, maxQuantity, sale, prices }: BoxOrderPro
             <span style={{ fontSize: '1.8rem' }} aria-hidden>🎁</span>
             <span style={{ flex: 1, minWidth: 0, lineHeight: 1.45 }}>
               <strong style={{ display: 'block' }}>Caixa completa{treats.length ? `: os ${treats.length} doces desta edição` : ''}</strong>
-              <span style={{ fontSize: '0.9rem', color: '#594a42' }}>Vem montada assim, do jeito que a Dolly pensou.</span>
+              <span style={{ fontSize: '1rem', color: '#594a42' }}>Vem montada assim, do jeito que a Dolly pensou.</span>
             </span>
             <strong style={{ fontSize: '1.15rem', whiteSpace: 'nowrap' }}>{formatBRL(own)}</strong>
           </div>
@@ -231,11 +231,11 @@ export default function BoxOrder({ box, maxQuantity, sale, prices }: BoxOrderPro
           <span>{quantity}x {own ? wholeText : sizeText(size)} · {formatBRL(unit)}</span>
           <strong>{formatBRL(quantity * unit)}</strong>
         </div>
-        <p style={{ fontSize: '0.8rem', color: '#7a6a61', marginTop: '-0.75rem', padding: '0 0.5rem' }}>
+        <p style={{ fontSize: '0.95rem', color: '#7a6a61', marginTop: '-0.75rem', padding: '0 0.5rem' }}>
           {pickup ? 'Retirada grátis. O endereço aparece em Minha Conta assim que confirmarmos o seu Pix.' : '+ taxa de entrega conforme a região (Itamambuca é grátis), calculada no próximo passo.'}
         </p>
 
-        {error && <p style={{ color: '#c0392b', fontSize: '0.92rem' }}>{error}</p>}
+        {error && <p style={{ color: '#c0392b', fontSize: '1rem' }}>{error}</p>}
 
         <button type="button" onClick={goToCheckout} className="btn btn-primary" style={{ width: '100%', padding: '1.2rem', fontSize: '1.1rem', borderRadius: '40px' }}>
           {presale ? 'Encomendar e pagar ➔' : 'Continuar para o pagamento ➔'}

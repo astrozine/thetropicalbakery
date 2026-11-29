@@ -8,7 +8,7 @@ export default function RecipeBodyView({ body, lang, yieldText, printable = true
   return (
     <section className="rj-recipe" id="receita" aria-label={c.ingredients}>
       <div className="rj-recipe__top">
-        <h2 className="rj-h2">{lang === 'en' ? 'The recipe' : 'A receita'}{yieldText ? <small style={{ display: 'block', fontFamily: 'var(--font-body)', fontWeight: 500, fontSize: '0.9rem', color: 'var(--rj-soft)', marginTop: '0.25rem' }}>{yieldText}</small> : null}</h2>
+        <h2 className="rj-h2">{lang === 'en' ? 'The recipe' : 'A receita'}{yieldText ? <small style={{ display: 'block', fontFamily: 'var(--font-body)', fontWeight: 500, fontSize: '1rem', color: 'var(--rj-soft)', marginTop: '0.25rem' }}>{yieldText}</small> : null}</h2>
         {printable && <PrintButton label={c.printBtn} />}
       </div>
       {body.sections.map((s, i) => (

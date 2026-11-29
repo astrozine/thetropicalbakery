@@ -208,14 +208,14 @@ function Field({ id, label, optional, optionalText = '(opcional)', hint, error, 
 }) {
   return (
     <div>
-      <label htmlFor={id} style={{ display: 'block', fontSize: '0.9rem', fontWeight: 600, color: '#594a42', marginBottom: '0.4rem' }}>
+      <label htmlFor={id} style={{ display: 'block', fontSize: '1rem', fontWeight: 600, color: '#594a42', marginBottom: '0.4rem' }}>
         {label}{optional && <span style={{ fontWeight: 400, color: '#7a6a61' }}> {optionalText}</span>}
       </label>
       {children}
       {error ? (
-        <span id={`${id}-error`} role="alert" style={{ display: 'block', fontSize: '0.82rem', color: '#c0392b', fontWeight: 600, marginTop: '0.35rem' }}>{error}</span>
+        <span id={`${id}-error`} role="alert" style={{ display: 'block', fontSize: '0.96rem', color: '#c0392b', fontWeight: 600, marginTop: '0.35rem' }}>{error}</span>
       ) : hint ? (
-        <span style={{ display: 'block', fontSize: '0.78rem', color: '#7a6a61', marginTop: '0.3rem' }}>{hint}</span>
+        <span style={{ display: 'block', fontSize: '0.94rem', color: '#7a6a61', marginTop: '0.3rem' }}>{hint}</span>
       ) : null}
     </div>
   );
@@ -576,10 +576,10 @@ export default function CrmRegistrationModal({ isOpen, onClose, interestType, sp
 
   const focusBlock = (
     <div className="crm-focus">
-      <span style={{ display: 'block', fontSize: '0.95rem', fontWeight: 600, color: '#2a1a12', marginBottom: '0.75rem' }}>
+      <span style={{ display: 'block', fontSize: '1rem', fontWeight: 600, color: '#2a1a12', marginBottom: '0.75rem' }}>
         {t.focusTitle}
       </span>
-      <p style={{ fontSize: '0.85rem', color: '#7a6a61', marginBottom: '1rem' }}>
+      <p style={{ fontSize: '0.975rem', color: '#7a6a61', marginBottom: '1rem' }}>
         {t.focusIntro}
       </p>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem' }}>
@@ -598,7 +598,7 @@ export default function CrmRegistrationModal({ isOpen, onClose, interestType, sp
                 border: on ? '1px solid #c9a257' : '1px solid rgba(0,0,0,0.15)',
                 background: on ? 'rgba(212,175,55,0.1)' : 'white',
                 color: on ? '#2a1a12' : '#594a42',
-                fontFamily: 'inherit', fontSize: '0.9rem', textAlign: 'left',
+                fontFamily: 'inherit', fontSize: '1rem', textAlign: 'left',
                 cursor: 'pointer', transition: 'all 0.2s',
               }}
             >
@@ -612,7 +612,7 @@ export default function CrmRegistrationModal({ isOpen, onClose, interestType, sp
   );
 
   const privacyNote = (
-    <p style={{ fontSize: '0.8rem', color: '#7a6a61', textAlign: 'center' }}>
+    <p style={{ fontSize: '0.95rem', color: '#7a6a61', textAlign: 'center' }}>
       {t.privacy}
     </p>
   );
@@ -620,7 +620,7 @@ export default function CrmRegistrationModal({ isOpen, onClose, interestType, sp
   const stepBody = [
     // 0: you
     <>
-      <p style={{ color: '#594a42', fontSize: '0.92rem', lineHeight: 1.5 }}>{introText}</p>
+      <p style={{ color: '#594a42', fontSize: '1rem', lineHeight: 1.5 }}>{introText}</p>
       {loginBlock}
       {personFields}
     </>,
@@ -649,7 +649,7 @@ export default function CrmRegistrationModal({ isOpen, onClose, interestType, sp
             .crm-overlay { position: fixed; inset: 0; z-index: 99999; background: rgba(0,0,0,0.6); backdrop-filter: blur(10px); display: flex; padding: 1rem; overflow-y: auto; overscroll-behavior: contain; }
             .crm-card { position: relative; margin: auto; width: 100%; max-width: 1040px; background: #faf5ec; padding: 2.5rem; border-radius: 16px; border: 1px solid rgba(212,175,55,0.3); box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5); }
             .crm-close { position: absolute; top: 1.5rem; right: 1.5rem; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; background: none; border: none; font-size: 1.5rem; cursor: pointer; color: #7a6a61; }
-            .crm-eyebrow { color: #c9a257; letter-spacing: 3px; text-transform: uppercase; font-size: 0.8rem; font-weight: 700; display: block; margin-bottom: 0.5rem; }
+            .crm-eyebrow { color: #c9a257; letter-spacing: 3px; text-transform: uppercase; font-size: 0.95rem; font-weight: 700; display: block; margin-bottom: 0.5rem; }
             .crm-title { font-family: var(--font-heading); font-size: 2rem; color: #2a1a12; margin-bottom: 0.5rem; line-height: 1.1; }
             .crm-intro { color: #594a42; margin-bottom: 2rem; font-size: 1rem; max-width: 760px; }
             .crm-progress { display: none; }
@@ -660,20 +660,20 @@ export default function CrmRegistrationModal({ isOpen, onClose, interestType, sp
             .crm-foot { display: flex; flex-direction: column; align-items: center; gap: 0.75rem; }
             .crm-submit { width: 100%; max-width: 520px; min-height: 52px; padding: 1rem; }
             .crm-back { display: none; }
-            .crm-login-toggle { width: 100%; min-height: 48px; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0.7rem 1rem; border-radius: 10px; border: 1px dashed rgba(212,175,55,0.7); background: rgba(212,175,55,0.08); color: #2a1a12; font-family: inherit; font-size: 0.92rem; font-weight: 600; text-align: left; cursor: pointer; }
+            .crm-login-toggle { width: 100%; min-height: 48px; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0.7rem 1rem; border-radius: 10px; border: 1px dashed rgba(212,175,55,0.7); background: rgba(212,175,55,0.08); color: #2a1a12; font-family: inherit; font-size: 1rem; font-weight: 600; text-align: left; cursor: pointer; }
             @media (min-width: 900px) { .crm-cols { grid-template-columns: 1fr 1fr; gap: 2.5rem; align-items: start; } }
             @media (max-width: 899px) {
               .crm-overlay { padding: 0; overflow: hidden; }
               .crm-card { margin: 0; max-width: none; height: 100%; padding: 0; border: none; border-radius: 0; box-shadow: none; display: flex; flex-direction: column; }
               .crm-close { top: 0.4rem; right: 0.4rem; }
               .crm-head { flex: none; padding: 0.9rem 3.5rem 0.75rem 1rem; border-bottom: 1px solid rgba(0,0,0,0.08); }
-              .crm-eyebrow { font-size: 0.68rem; letter-spacing: 2px; margin-bottom: 0.25rem; }
+              .crm-eyebrow { font-size: 0.89rem; letter-spacing: 2px; margin-bottom: 0.25rem; }
               .crm-title { font-size: 1.45rem; margin-bottom: 0; }
               .crm-progress { display: block; margin-top: 0.7rem; }
               .crm-bars { display: flex; gap: 0.35rem; }
               .crm-bars span { flex: 1; height: 4px; border-radius: 4px; background: rgba(0,0,0,0.1); }
               .crm-bars span.on { background: #c9a257; }
-              .crm-step-label { display: block; margin-top: 0.4rem; font-size: 0.78rem; color: #7a6a61; font-weight: 600; }
+              .crm-step-label { display: block; margin-top: 0.4rem; font-size: 0.94rem; color: #7a6a61; font-weight: 600; }
               .crm-form { flex: 1; min-height: 0; gap: 0; }
               .crm-body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding: 1rem 1rem 1.5rem; }
               .crm-step-title { font-family: var(--font-heading); font-size: 1.25rem; color: #2a1a12; margin: 0; outline: none; }
@@ -724,7 +724,7 @@ export default function CrmRegistrationModal({ isOpen, onClose, interestType, sp
               <form ref={formRef} className="crm-form" onSubmit={handleSubmit} noValidate>
                 <div ref={bodyRef} className="crm-body">
                   {status === 'error' && (
-                    <div role="alert" style={{ padding: '1rem', background: '#f8d7da', color: '#721c24', borderRadius: '8px', fontSize: '0.9rem', fontWeight: 600 }}>
+                    <div role="alert" style={{ padding: '1rem', background: '#f8d7da', color: '#721c24', borderRadius: '8px', fontSize: '1rem', fontWeight: 600 }}>
                       {errorMsg}
                     </div>
                   )}

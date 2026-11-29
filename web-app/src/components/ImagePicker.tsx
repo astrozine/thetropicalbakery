@@ -16,7 +16,7 @@ interface ImagePickerProps {
 export default function ImagePicker({ label, imageUrl, uploading, onChange }: ImagePickerProps) {
   return (
     <div>
-      <span style={{ display: 'block', marginBottom: '0.5rem', fontWeight: 'bold', fontSize: '0.9rem' }}>{label}</span>
+      <span style={{ display: 'block', marginBottom: '0.5rem', fontWeight: 'bold', fontSize: '1rem' }}>{label}</span>
       <label
         style={{
           display: 'flex', alignItems: 'center', gap: '1rem', padding: '0.85rem 1.1rem', maxWidth: '460px',
@@ -34,7 +34,7 @@ export default function ImagePicker({ label, imageUrl, uploading, onChange }: Im
           <strong style={{ display: 'block', color: '#8a6d1f', fontSize: '1rem' }}>
             {uploading ? 'Enviando a foto…' : imageUrl ? 'Trocar a foto' : 'Clique aqui para escolher uma foto'}
           </strong>
-          <span style={{ fontSize: '0.8rem', color: '#7f8c8d' }}>
+          <span style={{ fontSize: '0.95rem', color: '#7f8c8d' }}>
             {uploading ? 'Aguarde um instante' : imageUrl ? 'A foto atual aparece ao lado' : 'Do computador ou do celular (JPG, PNG)'}
           </span>
         </span>

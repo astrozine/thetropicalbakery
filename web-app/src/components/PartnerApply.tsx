@@ -120,7 +120,7 @@ const input: React.CSSProperties = {
 };
 const label: React.CSSProperties = {
   // 0.8rem = 12.8px: the smallest a form label should ever be on a phone.
-  display: 'block', fontSize: '0.8rem', letterSpacing: '0.12em', textTransform: 'uppercase',
+  display: 'block', fontSize: '0.95rem', letterSpacing: '0.12em', textTransform: 'uppercase',
   color: '#a8843f', fontWeight: 700, marginBottom: '0.4rem',
 };
 
@@ -239,16 +239,16 @@ export default function PartnerApply({ defaultKind, whatsappHref, locale = 'pt' 
           .pa-rail-inner { position: sticky; top: 7rem; }
         }
         .pa-card { background: rgba(255,255,255,0.7); border: 1px solid #efe4c8; border-radius: 16px; padding: 1rem 1.1rem; }
-        .pa-card h3 { margin: 0 0 0.6rem; font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; color: #a8843f; font-weight: 700; }
+        .pa-card h3 { margin: 0 0 0.6rem; font-size: 0.925rem; letter-spacing: 0.14em; text-transform: uppercase; color: #a8843f; font-weight: 700; }
         .pa-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.55rem; }
-        .pa-steps li { display: flex; gap: 0.6rem; align-items: flex-start; font-size: 0.86rem; line-height: 1.4; color: #594a42; }
-        .pa-steps b { flex-shrink: 0; width: 1.35rem; height: 1.35rem; border-radius: 50%; background: #c9a257; color: #2a1a12; font-size: 0.75rem; display: inline-flex; align-items: center; justify-content: center; }
+        .pa-steps li { display: flex; gap: 0.6rem; align-items: flex-start; font-size: 0.98rem; line-height: 1.4; color: #594a42; }
+        .pa-steps b { flex-shrink: 0; width: 1.35rem; height: 1.35rem; border-radius: 50%; background: #c9a257; color: #2a1a12; font-size: 0.925rem; display: inline-flex; align-items: center; justify-content: center; }
         .pa-links { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-        .pa-links a { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.35rem 0.7rem; border-radius: 999px; background: #fff; border: 1px solid #efe4c8; font-size: 0.82rem; color: #6b5a4e; text-decoration: none; transition: border-color 0.2s, color 0.2s; }
+        .pa-links a { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.35rem 0.7rem; border-radius: 999px; background: #fff; border: 1px solid #efe4c8; font-size: 0.96rem; color: #6b5a4e; text-decoration: none; transition: border-color 0.2s, color 0.2s; }
         .pa-links a:hover { border-color: #c9a257; color: #2a1a12; }
         .pa-photo { position: absolute; margin: 0; background: #fff; padding: 7px 7px 0; border-radius: 12px; box-shadow: 0 12px 28px rgba(42,26,18,0.16); }
         .pa-photo img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 8px; }
-        .pa-photo figcaption { padding: 0.35rem 0.2rem 0.5rem; font-size: 0.75rem; line-height: 1.25; text-align: center; color: #6b5a4e; }
+        .pa-photo figcaption { padding: 0.35rem 0.2rem 0.5rem; font-size: 0.925rem; line-height: 1.25; text-align: center; color: #6b5a4e; }
       `}</style>
       <div className="pa-wrap">
         <aside className="pa-rail" aria-label={c.railLabel}>
@@ -334,7 +334,7 @@ export default function PartnerApply({ defaultKind, whatsappHref, locale = 'pt' 
           {showDiet && (
             <div>
               <span style={label}>Que restrições alimentares e alergias o seu negócio precisa atender?</span>
-              <p style={{ fontSize: '0.88rem', color: '#7a6a61', lineHeight: 1.6, margin: '0 0 0.75rem' }}>
+              <p style={{ fontSize: '0.99rem', color: '#7a6a61', lineHeight: 1.6, margin: '0 0 0.75rem' }}>
                 Pense nos seus hóspedes ou clientes. Marque o que se aplica (é opcional): a gente ajusta a proposta e avisa abaixo os doces que contêm o que você marcou.
               </p>
               <DietaryPicker value={diet} onChange={setDiet} compact showNotes={false} audience="business" />
@@ -344,7 +344,7 @@ export default function PartnerApply({ defaultKind, whatsappHref, locale = 'pt' 
           {showPicker && (
             <div>
               <span style={label}>{c.picksTitle}</span>
-              <p style={{ fontSize: '0.88rem', color: '#7a6a61', lineHeight: 1.6, margin: '0 0 0.75rem' }}>
+              <p style={{ fontSize: '0.99rem', color: '#7a6a61', lineHeight: 1.6, margin: '0 0 0.75rem' }}>
                 {c.picksHint}{diet.allergens.length > 0 && c.picksWarn}
               </p>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(104px, 1fr))', gap: '0.6rem', maxHeight: '340px', overflowY: 'auto', padding: '2px' }}>
@@ -367,14 +367,14 @@ export default function PartnerApply({ defaultKind, whatsappHref, locale = 'pt' 
                           <img src={optimizedSrc(t.image_url, 256)} alt="" loading="lazy" decoding="async" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
                         )}
                       </span>
-                      <span style={{ display: 'block', padding: '0.35rem 0.4rem 0.45rem', fontSize: '0.8rem', lineHeight: 1.25, fontWeight: on ? 700 : 500, color: '#2a1a12' }}>{t.name}</span>
-                      {flag && <span style={{ display: 'block', padding: '0 0.4rem 0.45rem', fontSize: '0.75rem', lineHeight: 1.25, color: m?.status === 'unsafe' ? '#b03a2e' : '#8a5a00', fontWeight: 700 }}>{flag}</span>}
-                      {on && <span aria-hidden style={{ position: 'absolute', top: '6px', right: '6px', width: '24px', height: '24px', borderRadius: '50%', background: '#c9a257', color: '#2a1a12', fontWeight: 800, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.85rem' }}>✓</span>}
+                      <span style={{ display: 'block', padding: '0.35rem 0.4rem 0.45rem', fontSize: '0.95rem', lineHeight: 1.25, fontWeight: on ? 700 : 500, color: '#2a1a12' }}>{t.name}</span>
+                      {flag && <span style={{ display: 'block', padding: '0 0.4rem 0.45rem', fontSize: '0.925rem', lineHeight: 1.25, color: m?.status === 'unsafe' ? '#b03a2e' : '#8a5a00', fontWeight: 700 }}>{flag}</span>}
+                      {on && <span aria-hidden style={{ position: 'absolute', top: '6px', right: '6px', width: '24px', height: '24px', borderRadius: '50%', background: '#c9a257', color: '#2a1a12', fontWeight: 800, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.975rem' }}>✓</span>}
                     </button>
                   );
                 })}
               </div>
-              <p style={{ fontSize: '0.85rem', color: on0(chosen), marginTop: '0.6rem', fontWeight: 600 }}>
+              <p style={{ fontSize: '0.975rem', color: on0(chosen), marginTop: '0.6rem', fontWeight: 600 }}>
                 {chosen.length === 0 ? c.noneYet : `${c.chosen(chosen.length)}: ${chosen.join(', ')}`}
               </p>
             </div>
@@ -386,13 +386,13 @@ export default function PartnerApply({ defaultKind, whatsappHref, locale = 'pt' 
               placeholder={c.notesPh} style={{ ...input, resize: 'vertical' }} />
           </div>
 
-          {error && <p style={{ color: '#c0392b', fontSize: '0.92rem', lineHeight: 1.6 }}>{error}</p>}
+          {error && <p style={{ color: '#c0392b', fontSize: '1rem', lineHeight: 1.6 }}>{error}</p>}
 
           <button type="submit" disabled={sending} className="btn btn-primary" style={{ padding: '1.1rem 2rem', fontSize: '1.02rem' }}>
             {sending ? c.sending : c.submit}
           </button>
 
-          <p style={{ textAlign: 'center', fontSize: '0.85rem', color: '#7a6a61' }}>
+          <p style={{ textAlign: 'center', fontSize: '0.975rem', color: '#7a6a61' }}>
             {c.already} <Link href="/parceiro" style={{ color: '#8a6d1f', fontWeight: 700, display: 'inline-block', padding: '0.6rem 0.25rem' }}>{c.signIn}</Link>
           </p>
         </form>

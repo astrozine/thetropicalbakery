@@ -106,19 +106,19 @@ export default function DeliveryCalendar({ value, onChange, highlight = [], titl
   const today = toISODate(new Date());
 
   if (!schedule) {
-    return <p style={{ color: '#7a6a61', fontSize: '0.9rem' }}>Carregando o calendário...</p>;
+    return <p style={{ color: '#7a6a61', fontSize: '1rem' }}>Carregando o calendário...</p>;
   }
 
   if (sortedSelectable.length === 0) {
     if (hasWindow) {
       return (
-        <div style={{ padding: '1.25rem', background: '#fff4e5', border: '1px solid #f0d9b5', borderRadius: '14px', color: '#7a4a00', fontSize: '0.92rem', lineHeight: 1.7 }}>
+        <div style={{ padding: '1.25rem', background: '#fff4e5', border: '1px solid #f0d9b5', borderRadius: '14px', color: '#7a4a00', fontSize: '1rem', lineHeight: 1.7 }}>
           Não há mais dias de entrega disponíveis para esta edição. Fale com a gente no WhatsApp ou entre na lista da próxima caixa. 🌴
         </div>
       );
     }
     return (
-      <div style={{ padding: '1.25rem', background: '#fff4e5', border: '1px solid #f0d9b5', borderRadius: '14px', color: '#7a4a00', fontSize: '0.92rem', lineHeight: 1.7 }}>
+      <div style={{ padding: '1.25rem', background: '#fff4e5', border: '1px solid #f0d9b5', borderRadius: '14px', color: '#7a4a00', fontSize: '1rem', lineHeight: 1.7 }}>
         Ainda não abrimos as próximas datas de entrega. Fale com a gente no WhatsApp para saber quando sai a próxima caixa. 🌴
       </div>
     );
@@ -140,7 +140,7 @@ export default function DeliveryCalendar({ value, onChange, highlight = [], titl
 
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.75rem', marginBottom: '0.9rem' }}>
         <div>
-          <p style={{ fontSize: '0.75rem', letterSpacing: '0.16em', textTransform: 'uppercase', color: '#a8843f', fontWeight: 700 }}>
+          <p style={{ fontSize: '0.925rem', letterSpacing: '0.16em', textTransform: 'uppercase', color: '#a8843f', fontWeight: 700 }}>
             {title} <span style={{ display: 'inline-block', animation: 'dc-wiggle 2.4s ease-in-out infinite' }}>📦</span>
           </p>
           <h3 style={{ fontFamily: 'var(--font-heading)', fontSize: 'clamp(1.15rem, 3vw, 1.5rem)', color: '#2a1a12', lineHeight: 1.2 }}>
@@ -157,7 +157,7 @@ export default function DeliveryCalendar({ value, onChange, highlight = [], titl
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', gap: 'clamp(3px, 1vw, 8px)' }}>
         {WEEKDAY.map((w, i) => (
-          <div key={i} style={{ textAlign: 'center', fontSize: '0.75rem', fontWeight: 700, color: '#b3a08a', paddingBottom: '0.2rem' }}>{w}</div>
+          <div key={i} style={{ textAlign: 'center', fontSize: '0.925rem', fontWeight: 700, color: '#b3a08a', paddingBottom: '0.2rem' }}>{w}</div>
         ))}
         {cells.map((iso, i) => {
           if (!iso) return <div key={`b${i}`} />;
@@ -210,7 +210,7 @@ export default function DeliveryCalendar({ value, onChange, highlight = [], titl
         })}
       </div>
 
-      <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', marginTop: '0.9rem', fontSize: '0.75rem', color: '#7a6a61' }}>
+      <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', marginTop: '0.9rem', fontSize: '0.925rem', color: '#7a6a61' }}>
         <span><span style={{ display: 'inline-block', width: 10, height: 10, borderRadius: '50%', background: '#fb8500', marginRight: 6 }} />{pickup ? 'dia em que a caixa fica pronta' : `dia de ${dayWord}`}</span>
         {fridgeDays.size > 0 && <span><span style={{ display: 'inline-block', width: 10, height: 10, borderRadius: '50%', background: 'rgba(255,209,102,0.6)', border: '1px dashed #c9a257', marginRight: 6 }} />ainda dá para retirar</span>}
         {highlight.length > 0 && <span><span style={{ display: 'inline-block', width: 10, height: 10, borderRadius: '50%', background: '#2a9d8f', marginRight: 6 }} />sua caixa</span>}
@@ -227,7 +227,7 @@ export default function DeliveryCalendar({ value, onChange, highlight = [], titl
         >
           <span style={{ fontSize: '2.2rem' }} aria-hidden>{value ? '🎉' : '🌴'}</span>
           <div>
-            <p style={{ fontSize: '0.75rem', letterSpacing: '0.14em', textTransform: 'uppercase', color: '#ffd166', fontWeight: 700 }}>
+            <p style={{ fontSize: '0.925rem', letterSpacing: '0.14em', textTransform: 'uppercase', color: '#ffd166', fontWeight: 700 }}>
               {value ? (pickup ? 'Retire sua caixa' : 'Sua caixa chega') : 'Próximo dia de caixa'}
             </p>
             <p style={{ fontFamily: 'var(--font-heading)', fontSize: 'clamp(1.05rem, 3vw, 1.35rem)', lineHeight: 1.25 }}>
@@ -235,7 +235,7 @@ export default function DeliveryCalendar({ value, onChange, highlight = [], titl
                 ? <>de {shortDay(value)}<br />até {shortDay(pickupLastDay(value))}</>
                 : focusDate.toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' })}
             </p>
-            <p style={{ fontSize: '0.85rem', color: 'rgba(253,250,243,0.8)' }}>
+            <p style={{ fontSize: '0.975rem', color: 'rgba(253,250,243,0.8)' }}>
               {value && pickup
                 ? `Fica pronta ${readyIn(focus!)}. Guardamos no freezer por até ${PICKUP_EXTRA_DAYS} dias. Venha no dia que for melhor para você.`
                 : `${countdown(focus!)} — ${value
@@ -247,13 +247,13 @@ export default function DeliveryCalendar({ value, onChange, highlight = [], titl
       )}
 
       {pickup && !value && (
-        <p style={{ fontSize: '0.82rem', color: '#7a6a61', marginTop: '0.8rem', lineHeight: 1.6 }}>
+        <p style={{ fontSize: '0.96rem', color: '#7a6a61', marginTop: '0.8rem', lineHeight: 1.6 }}>
           🛍️ Escolha o dia em que a caixa fica pronta. Depois ela te espera no nosso freezer por até {PICKUP_EXTRA_DAYS} dias: é só vir quando for melhor para você.
         </p>
       )}
 
       {schedule.rules.length > 0 && (
-        <p style={{ fontSize: '0.75rem', color: '#a89a90', marginTop: '0.8rem' }}>
+        <p style={{ fontSize: '0.925rem', color: '#a89a90', marginTop: '0.8rem' }}>
           {schedule.rules.map(describeRule).join(' · ')}
         </p>
       )}

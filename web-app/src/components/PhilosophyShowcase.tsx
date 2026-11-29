@@ -41,7 +41,7 @@ interface Panel {
 
 function Footnotes({ tone }: { tone: 'dark' | 'light' }) {
   return (
-    <div style={{ fontSize: '0.78rem', lineHeight: 1.65, color: tone === 'dark' ? 'rgba(253,250,243,0.62)' : '#7a6a61' }}>
+    <div style={{ fontSize: '0.94rem', lineHeight: 1.65, color: tone === 'dark' ? 'rgba(253,250,243,0.62)' : '#7a6a61' }}>
       {FOOTNOTES.map(f => <p key={f} style={{ marginBottom: '0.25rem' }}>{f}</p>)}
       {/* Nobody knows what SOS-free means: the answer is one tap from every place the word is used. */}
       <SosFreeExplainer tone={tone} style={{ margin: '0.35rem auto 0', textAlign: 'inherit' }} />
@@ -171,7 +171,7 @@ const panels: Panel[] = [
             <div key={zone.id} style={rowStyle}>
               <span>
                 {zone.label}
-                {zone.minBoxes > 1 && <span style={{ color: '#7a6a61', fontSize: '0.85rem' }}> · mín. {zone.minBoxes} caixas</span>}
+                {zone.minBoxes > 1 && <span style={{ color: '#7a6a61', fontSize: '0.975rem' }}> · mín. {zone.minBoxes} caixas</span>}
               </span>
               <strong style={{ flexShrink: 0 }}>{zone.fee === 0 ? 'Grátis' : formatBRL(zone.fee)}</strong>
             </div>
@@ -206,7 +206,7 @@ export default function PhilosophyShowcase({ featuredImage }: { featuredImage: s
           <div style={{ textAlign: 'center', maxWidth: '640px', margin: '0 auto' }}>
             <span style={{
               display: 'inline-block', color: '#c9a257', letterSpacing: '0.28em', textTransform: 'uppercase',
-              fontSize: '0.78rem', fontWeight: 600, marginBottom: '1.4rem', paddingBottom: '0.5rem',
+              fontSize: '0.94rem', fontWeight: 600, marginBottom: '1.4rem', paddingBottom: '0.5rem',
               borderBottom: '1px solid rgba(212,175,55,0.4)',
             }}>
               Itamambuca · Mata Atlântica
@@ -230,7 +230,7 @@ export default function PhilosophyShowcase({ featuredImage }: { featuredImage: s
         </ScrollReveal>
 
         <ScrollReveal delay={0.1}>
-          <p style={{ textAlign: 'center', color: '#c9a257', fontSize: '0.8rem', letterSpacing: '0.18em', textTransform: 'uppercase', fontWeight: 600, margin: 'clamp(2rem, 5vw, 3rem) 0 1.1rem' }}>
+          <p style={{ textAlign: 'center', color: '#c9a257', fontSize: '0.95rem', letterSpacing: '0.18em', textTransform: 'uppercase', fontWeight: 600, margin: 'clamp(2rem, 5vw, 3rem) 0 1.1rem' }}>
             Toque para saber mais
           </p>
           <div className="phil-grid">

@@ -108,7 +108,7 @@ const COPY: Record<EbookLang, MailCopy> = {
 };
 
 // The book's own colours (sweetEscape.css), so the e-mail looks like the page they signed up on.
-const ORANGE = '#ff4f0a';
+const ORANGE = '#d93d00';
 const COCOA = '#2a1a12';
 const PAPER = '#fdf7ec';
 const FONT = `'Outfit',Helvetica,Arial,sans-serif`;
@@ -126,9 +126,9 @@ function recipeCards(c: MailCopy, base: string): string {
             style="display:block;width:100%;max-width:250px;height:auto;border:0;background:${PAPER};">
         </td></tr>
         <tr><td style="padding:10px 12px 14px;">
-          <span style="display:inline-block;padding:3px 9px;border-radius:999px;background:${ORANGE};color:#ffffff;font-family:${FONT};font-size:10px;font-weight:bold;letter-spacing:1.5px;text-transform:uppercase;">${esc(c.free)}</span>
-          <p style="font-family:${HEAD};font-weight:700;font-size:15px;line-height:1.25;color:${COCOA};margin:8px 0 4px;">${esc(r.name)}</p>
-          <p style="font-family:${FONT};font-size:12px;line-height:1.4;color:#8a7466;margin:0;">${esc(r.makes)}</p>
+          <span style="display:inline-block;padding:3px 9px;border-radius:999px;background:${ORANGE};color:#ffffff;font-family:${FONT};font-size:12px;font-weight:bold;letter-spacing:1.5px;text-transform:uppercase;">${esc(c.free)}</span>
+          <p style="font-family:${HEAD};font-weight:700;font-size:17px;line-height:1.25;color:${COCOA};margin:8px 0 4px;">${esc(r.name)}</p>
+          <p style="font-family:${FONT};font-size:14px;line-height:1.4;color:#6e5c50;margin:0;">${esc(r.makes)}</p>
         </td></tr>
       </table>
     </td>`).join('');
@@ -141,7 +141,7 @@ function bookBlock(c: MailCopy, lang: EbookLang, base: string, href: string, pri
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="${PAPER}"
       style="background:${PAPER};border:2px solid ${ORANGE};border-radius:18px;border-collapse:separate;margin:28px 0 0;">
       <tr><td style="padding:20px 18px 22px;">
-        <p style="text-align:center;font-family:${FONT};font-size:11px;letter-spacing:2.5px;text-transform:uppercase;font-weight:bold;color:${ORANGE};margin:0 0 12px;">&#10022;&nbsp; ${esc(c.moreKicker)} &nbsp;&#10022;</p>
+        <p style="text-align:center;font-family:${FONT};font-size:13px;letter-spacing:2.5px;text-transform:uppercase;font-weight:bold;color:${ORANGE};margin:0 0 12px;">&#10022;&nbsp; ${esc(c.moreKicker)} &nbsp;&#10022;</p>
         <a href="${href}" style="text-decoration:none;"><img src="${base}/email/se-seven.jpg" width="500" height="67" alt="Sweet Escape: 7 colors"
           style="display:block;width:100%;max-width:500px;height:auto;border:0;margin:0 auto 16px;"></a>
         <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
@@ -151,7 +151,7 @@ function bookBlock(c: MailCopy, lang: EbookLang, base: string, href: string, pri
           </td>
           <td valign="middle">
             <p style="font-family:${HEAD};font-weight:700;font-size:18px;line-height:1.2;color:${COCOA};margin:0 0 8px;">${esc(c.moreTitle)}</p>
-            <p style="font-family:${FONT};font-size:14px;line-height:1.55;color:#594a42;margin:0;">${esc(c.moreText)}</p>
+            <p style="font-family:${FONT};font-size:16px;line-height:1.55;color:#594a42;margin:0;">${esc(c.moreText)}</p>
           </td>
         </tr></table>
         <div style="height:16px;line-height:16px;font-size:0;">&nbsp;</div>

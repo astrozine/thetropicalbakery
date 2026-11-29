@@ -21,7 +21,7 @@ const card: React.CSSProperties = {
   padding: 'clamp(1.25rem, 3vw, 2rem)', boxShadow: '0 8px 24px rgba(42,26,18,0.05)',
 };
 const label: React.CSSProperties = {
-  display: 'block', fontSize: '0.75rem', letterSpacing: '0.14em', textTransform: 'uppercase',
+  display: 'block', fontSize: '0.925rem', letterSpacing: '0.14em', textTransform: 'uppercase',
   color: '#a8843f', fontWeight: 700, marginBottom: '0.4rem',
 };
 const input: React.CSSProperties = {
@@ -184,10 +184,10 @@ export default function PartnerPortalPage() {
           <h1 style={{ fontFamily: 'var(--font-heading)', fontSize: 'clamp(1.9rem, 5vw, 3rem)', color: 'var(--color-primary)', lineHeight: 1.15, marginBottom: '0.75rem' }}>
             {kind.emoji} {partner.business_name}
           </h1>
-          <span style={{ display: 'inline-block', background: status.bg, color: status.color, padding: '0.35rem 1rem', borderRadius: '30px', fontSize: '0.85rem', fontWeight: 700 }}>
+          <span style={{ display: 'inline-block', background: status.bg, color: status.color, padding: '0.35rem 1rem', borderRadius: '30px', fontSize: '0.975rem', fontWeight: 700 }}>
             {status.label}
           </span>
-          <p style={{ color: '#7a6a61', marginTop: '0.75rem', fontSize: '0.95rem' }}>{status.hint}</p>
+          <p style={{ color: '#7a6a61', marginTop: '0.75rem', fontSize: '1rem' }}>{status.hint}</p>
         </div>
 
         {/* A note from Dolly */}
@@ -220,7 +220,7 @@ export default function PartnerPortalPage() {
                     <code style={{ background: '#f5efe2', color: '#8a6d1f', padding: '0.4rem 0.9rem', borderRadius: '8px', fontSize: '1.1rem', fontWeight: 700, letterSpacing: '0.05em' }}>
                       {partner.affiliate_code}
                     </code>
-                    <span style={{ display: 'block', color: '#7a6a61', fontSize: '0.85rem', marginTop: '0.5rem', lineHeight: 1.6 }}>
+                    <span style={{ display: 'block', color: '#7a6a61', fontSize: '0.975rem', marginTop: '0.5rem', lineHeight: 1.6 }}>
                       Quem digitar este código no checkout conta como sua indicação.
                     </span>
                   </dd>
@@ -231,7 +231,7 @@ export default function PartnerPortalPage() {
             {partner.monthly_goal > 0 && (
               <div style={{ marginTop: '1.5rem' }}>
                 <span style={label}>Meta do mês</span>
-                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.9rem', color: '#594a42', marginBottom: '0.4rem' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '1rem', color: '#594a42', marginBottom: '0.4rem' }}>
                   <span>{delivered} de {partner.monthly_goal} reposições entregues</span>
                   <strong>{goalPct}%</strong>
                 </div>
@@ -260,7 +260,7 @@ export default function PartnerPortalPage() {
                   <p style={{ fontFamily: 'var(--font-heading)', fontSize: '1.9rem', color: '#0b6b3a' }}>{formatBRL(affiliate.commission || 0)}</p>
                 </div>
               </div>
-              <p style={{ color: '#a89a90', fontSize: '0.8rem', lineHeight: 1.7, marginTop: '1.25rem' }}>
+              <p style={{ color: '#a89a90', fontSize: '0.95rem', lineHeight: 1.7, marginTop: '1.25rem' }}>
                 Conta os pedidos feitos no site com o seu código. O pagamento das comissões é combinado com a Dolly no WhatsApp.
               </p>
             </div>
@@ -269,14 +269,14 @@ export default function PartnerPortalPage() {
           {/* How to keep the treats: partners hold stock, so they get the freezer rules before they ask for more. */}
           <div style={{ ...card, gridColumn: '1 / -1' }}>
             <h2 style={{ fontFamily: 'var(--font-heading)', fontSize: '1.3rem', color: 'var(--color-primary)', marginBottom: '0.75rem' }}>Como guardar e servir</h2>
-            <ul style={{ color: '#594a42', fontSize: '0.92rem', lineHeight: 1.7, paddingLeft: '1.2rem', margin: 0, display: 'grid', gap: '0.35rem' }}>
+            <ul style={{ color: '#594a42', fontSize: '1rem', lineHeight: 1.7, paddingLeft: '1.2rem', margin: 0, display: 'grid', gap: '0.35rem' }}>
               <li><strong>Chegou, freezer.</strong> Guarde as caixas no freezer assim que receber: ficam ótimas por até {FREEZER_WEEKS} semanas. Use primeiro as que chegaram antes.</li>
               <li><strong>Geladeira ou vitrine refrigerada: {FRIDGE_DAYS} dias no máximo.</strong> Anote na caixa o dia em que saiu do freezer.</li>
               <li><strong>Crus e cremosos:</strong> tire do freezer uns {THAW_MINUTES} minutos antes de servir. <strong>Cookies e tortinhas:</strong> descongelam em temperatura ambiente, ou vão mornos na airfryer/forno baixo.</li>
               <li><strong>Fora do freezer e da geladeira, poucas horas</strong>, menos ainda no calor. Não deixe doce cremoso exposto ao sol.</li>
               <li><strong>Alérgenos:</strong> nada leva trigo, mas todos podem ter traços de glúten, castanhas, amendoim, coco, gergelim, soja e aveia. Se um cliente perguntar, mostre os ingredientes no site ou chame a Dolly.</li>
             </ul>
-            <Link href={CARE_PATH} target="_blank" style={{ display: 'inline-block', marginTop: '0.9rem', fontSize: '0.88rem', fontWeight: 600, color: '#a8843f' }}>
+            <Link href={CARE_PATH} target="_blank" style={{ display: 'inline-block', marginTop: '0.9rem', fontSize: '0.99rem', fontWeight: 600, color: '#a8843f' }}>
               Página para mostrar aos seus clientes →
             </Link>
           </div>
@@ -284,7 +284,7 @@ export default function PartnerPortalPage() {
           {/* Restock */}
           <div style={{ ...card, gridColumn: affiliate ? '1 / -1' : undefined }}>
             <h2 style={{ fontFamily: 'var(--font-heading)', fontSize: '1.3rem', color: 'var(--color-primary)', marginBottom: '0.5rem' }}>Pedir reposição</h2>
-            <p style={{ color: '#7a6a61', fontSize: '0.92rem', lineHeight: 1.7, marginBottom: '1.25rem' }}>
+            <p style={{ color: '#7a6a61', fontSize: '1rem', lineHeight: 1.7, marginBottom: '1.25rem' }}>
               Diga o que está faltando. O pedido cai direto na caixa de entrada da padaria e a Dolly confirma com você.
             </p>
 
@@ -311,7 +311,7 @@ export default function PartnerPortalPage() {
                     <input id="notes" type="text" value={form.notes} onChange={e => setForm({ ...form, notes: e.target.value })} placeholder="Horário melhor para entrega, quem recebe…" style={input} />
                   </div>
                 </div>
-                {error && <p style={{ color: '#c0392b', fontSize: '0.9rem' }}>{error}</p>}
+                {error && <p style={{ color: '#c0392b', fontSize: '1rem' }}>{error}</p>}
                 {sent && <p style={{ color: '#0b6b3a', fontWeight: 700 }}>Pedido enviado ✓ A Dolly já recebeu.</p>}
                 <button type="submit" disabled={sending} className="btn btn-primary" style={{ padding: '1rem 1.75rem', justifySelf: 'start' }}>
                   {sending ? 'Enviando…' : 'Enviar pedido'}
@@ -329,11 +329,11 @@ export default function PartnerPortalPage() {
                       <div key={r.id} style={{ border: '1px solid #f0e9dd', borderRadius: '12px', padding: '0.85rem 1rem', display: 'flex', gap: '1rem', flexWrap: 'wrap', alignItems: 'center' }}>
                         <span style={{ flex: 1, minWidth: '200px', color: '#2a1a12', lineHeight: 1.6 }}>{r.items}</span>
                         {r.wanted_date && (
-                          <span style={{ color: '#7a6a61', fontSize: '0.85rem' }}>
+                          <span style={{ color: '#7a6a61', fontSize: '0.975rem' }}>
                             para {new Date(r.wanted_date + 'T00:00:00').toLocaleDateString('pt-BR')}
                           </span>
                         )}
-                        <span style={{ background: st.bg, color: st.color, fontSize: '0.78rem', fontWeight: 700, padding: '0.25rem 0.75rem', borderRadius: '20px' }}>{st.label}</span>
+                        <span style={{ background: st.bg, color: st.color, fontSize: '0.94rem', fontWeight: 700, padding: '0.25rem 0.75rem', borderRadius: '20px' }}>{st.label}</span>
                       </div>
                     );
                   })}
@@ -355,7 +355,7 @@ export default function PartnerPortalPage() {
         </div>
 
         <p style={{ textAlign: 'center', marginTop: '2rem' }}>
-          <Link href="/" style={{ color: '#7a6a61', fontSize: '0.9rem' }}>← Voltar para o site</Link>
+          <Link href="/" style={{ color: '#7a6a61', fontSize: '1rem' }}>← Voltar para o site</Link>
         </p>
       </div>
     </main>

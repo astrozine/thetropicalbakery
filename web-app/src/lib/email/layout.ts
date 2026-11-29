@@ -18,17 +18,17 @@ export const FROM_ADDRESS = 'The Tropical Bakery <nao-responda@thetropicalbakery
 
 const COCOA = '#2a1a12';
 const GOLD = '#c9a257';
-const GOLD_DEEP = '#a8843f';
+const GOLD_DEEP = '#86651a';
 const CREAM = '#faf5ec';
 const SAND = '#f3ead8';
 const LINE = '#eadfca';
 const TEXT = '#594a42';
-const MUTED = '#a89a90';
+const MUTED = '#7a6a60';
 /**
  * Kicker colour stand-in: kicker() is a pure helper with no idea which e-mail it is in, so it writes this and
  * renderEmail() swaps in the e-mail's accent (orange on a Sweet Escape e-mail, gold everywhere else).
  */
-const KICKER_MARK = '#a6832c';
+const KICKER_MARK = '#86651a';
 
 const HEADING_FONT = `'Fraunces',Georgia,'Times New Roman',serif`;
 const BODY_FONT = `'Outfit',Helvetica,Arial,sans-serif`;
@@ -256,7 +256,7 @@ export const paragraphs = (text: string) =>
   esc(text)
     .split(/\n\s*\n/)
     .filter(p => p.trim())
-    .map(p => `<p style="color:${TEXT};font-family:${BODY_FONT};font-size:16px;line-height:1.7;margin:0 0 16px;">${p.replace(/\n/g, '<br>')}</p>`)
+    .map(p => `<p style="color:${TEXT};font-family:${BODY_FONT};font-size:17px;line-height:1.7;margin:0 0 16px;">${p.replace(/\n/g, '<br>')}</p>`)
     .join('');
 
 export const bulletList = (items: string[]) =>
@@ -264,8 +264,8 @@ export const bulletList = (items: string[]) =>
     ? `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:4px 0 20px;">${items
         .map(
           i =>
-            `<tr><td valign="top" style="color:${GOLD};font-size:14px;line-height:1.7;padding:0 10px 8px 0;">&bull;</td>` +
-            `<td style="color:${TEXT};font-family:${BODY_FONT};font-size:15px;line-height:1.7;padding:0 0 8px;">${esc(i)}</td></tr>`,
+            `<tr><td valign="top" style="color:${GOLD};font-size:16px;line-height:1.7;padding:0 10px 8px 0;">&bull;</td>` +
+            `<td style="color:${TEXT};font-family:${BODY_FONT};font-size:17px;line-height:1.7;padding:0 0 8px;">${esc(i)}</td></tr>`,
         )
         .join('')}</table>`
     : '';
@@ -276,7 +276,7 @@ export const greeting = (firstName: string, lang: EmailLang = 'pt') =>
 
 /** Small gold uppercase label above a list or section, the same one the site uses. With an emoji, it gets the signpost tile. */
 export const kicker = (text: string, _icon?: string) =>
-  `<p style="color:${KICKER_MARK};font-family:${BODY_FONT};font-size:11px;letter-spacing:2.5px;text-transform:uppercase;font-weight:bold;margin:14px 0 10px;">${esc(text)}</p>`;
+  `<p style="color:${KICKER_MARK};font-family:${BODY_FONT};font-size:13px;letter-spacing:2.5px;text-transform:uppercase;font-weight:bold;margin:14px 0 10px;">${esc(text)}</p>`;
 
 export interface OrderLine {
   label: string;
@@ -311,7 +311,7 @@ export const orderTable = (lines: OrderLine[]) =>
  * breaks anywhere, and on a background so it reads as a field rather than prose.
  */
 export const copyBox = (label: string, code: string) =>
-  `${kicker(label)}<div style="margin:0 0 20px;padding:12px 14px;border-radius:10px;background:${SAND};border:1px solid ${LINE};color:${COCOA};font-family:'Courier New',Courier,monospace;font-size:13px;line-height:1.6;word-break:break-all;">${esc(code)}</div>`;
+  `${kicker(label)}<div style="margin:0 0 20px;padding:12px 14px;border-radius:10px;background:${SAND};border:1px solid ${LINE};color:${COCOA};font-family:'Courier New',Courier,monospace;font-size:15px;line-height:1.6;word-break:break-all;">${esc(code)}</div>`;
 
 /** The English words for a theme's frame, where an English e-mail uses that theme. */
 const THEMES_EN: Partial<Record<EmailTheme, Partial<ThemeDef>>> = {
@@ -398,8 +398,8 @@ function factsRow(facts: EmailFact[]): string {
     <td class="tb-fact" width="${w}%" valign="top" style="padding:0 4px;">
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
         <tr><td class="tb-fact-in" height="96" valign="middle" bgcolor="${SAND}" style="height:96px;background:${SAND};border:1px solid ${LINE};border-radius:4px;padding:12px 10px;text-align:center;">
-          <div class="tb-fact-num${f.num.length > 7 ? " tb-fact-num--long" : ""}" style="font-family:${HEADING_FONT};font-weight:700;font-size:${f.num.length > 7 ? 16 : 22}px;line-height:1.15;color:${GOLD_DEEP};">${esc(f.num)}</div>
-          <div class="tb-fact-lbl" style="font-family:${BODY_FONT};font-size:12px;line-height:1.4;color:${TEXT};margin-top:6px;">${esc(f.label)}</div>
+          <div class="tb-fact-num${f.num.length > 7 ? " tb-fact-num--long" : ""}" style="font-family:${HEADING_FONT};font-weight:700;font-size:${f.num.length > 7 ? 17 : 23}px;line-height:1.15;color:${GOLD_DEEP};">${esc(f.num)}</div>
+          <div class="tb-fact-lbl" style="font-family:${BODY_FONT};font-size:14px;line-height:1.4;color:${TEXT};margin-top:6px;">${esc(f.label)}</div>
         </td></tr>
       </table>
     </td>`).join('');
@@ -410,7 +410,7 @@ export function button(label: string, href: string, bg = GOLD, ink = COCOA): str
   return `
     <table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center" style="margin:6px auto 4px;">
       <tr><td bgcolor="${bg}" style="background:${bg};">
-        <a href="${href}" style="display:inline-block;padding:17px 34px;font-family:${BODY_FONT};font-size:13px;font-weight:bold;letter-spacing:2.5px;text-transform:uppercase;color:${ink};text-decoration:none;">${esc(label)}</a>
+        <a href="${href}" style="display:inline-block;padding:17px 34px;font-family:${BODY_FONT};font-size:15px;font-weight:bold;letter-spacing:2.5px;text-transform:uppercase;color:${ink};text-decoration:none;">${esc(label)}</a>
       </td></tr>
     </table>`;
 }
@@ -421,12 +421,12 @@ function photoStrip(t: ThemeDef, base: string): string {
       <a href="${SITE_URL}${s.path}" style="text-decoration:none;">
         <img src="${img(base, s.img)}" width="176" height="176" alt="${esc(s.alt)}"
           style="display:block;width:100%;max-width:176px;height:auto;border:0;border-radius:88px 88px 6px 6px;background:${SAND};">
-        <div style="font-family:${HEADING_FONT};font-style:italic;font-size:14px;line-height:1.3;color:${COCOA};margin-top:8px;">${esc(s.caption)}</div>
+        <div style="font-family:${HEADING_FONT};font-style:italic;font-size:16px;line-height:1.3;color:${COCOA};margin-top:8px;">${esc(s.caption)}</div>
       </a>
     </td>`).join('');
   return `
     <tr><td style="padding:34px 0 0;">
-      <p style="text-align:center;color:${GOLD_DEEP};font-family:${BODY_FONT};font-size:11px;letter-spacing:2.5px;text-transform:uppercase;font-weight:bold;margin:0 0 14px;">${esc(t.stripTitle)}</p>
+      <p style="text-align:center;color:${GOLD_DEEP};font-family:${BODY_FONT};font-size:13px;letter-spacing:2.5px;text-transform:uppercase;font-weight:bold;margin:0 0 14px;">${esc(t.stripTitle)}</p>
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="table-layout:fixed;"><tr>${cells}</tr></table>
     </td></tr>`;
 }
@@ -440,8 +440,8 @@ function originBand(base: string, t: (typeof UI)[EmailLang]): string {
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
         <tr><td bgcolor="${COCOA}" style="background:${COCOA};padding:26px 24px;text-align:center;">
           <img src="${img(base, 'flags', 'png')}" width="66" height="36" alt="${t.flagsAlt}" style="display:block;margin:0 auto 12px;border:0;">
-          <p style="font-family:${BODY_FONT};font-size:11px;letter-spacing:2.5px;text-transform:uppercase;font-weight:bold;color:${GOLD};margin:0 0 10px;">${t.originKicker}</p>
-          <p style="font-family:${BODY_FONT};font-size:14px;line-height:1.7;color:#d9cfc4;margin:0;">
+          <p style="font-family:${BODY_FONT};font-size:13px;letter-spacing:2.5px;text-transform:uppercase;font-weight:bold;color:${GOLD};margin:0 0 10px;">${t.originKicker}</p>
+          <p style="font-family:${BODY_FONT};font-size:16px;line-height:1.7;color:#d9cfc4;margin:0;">
             ${t.origin}
           </p>
         </td></tr>
@@ -464,11 +464,11 @@ export function renderEmail(o: LayoutOptions): string {
   const footerLinks = lang === 'pt' ? FOOTER_LINKS : lang === 'en' ? FOOTER_LINKS_EN : FOOTER_LINKS_INTL[lang];
 
   const note = o.note
-    ? `<p style="color:${MUTED};font-family:${BODY_FONT};font-size:12px;line-height:1.6;text-align:center;margin:16px 0 0;">${o.note}</p>`
+    ? `<p style="color:${MUTED};font-family:${BODY_FONT};font-size:14px;line-height:1.6;text-align:center;margin:16px 0 0;">${o.note}</p>`
     : '';
 
   const manage = o.prefsUrl
-    ? `<p style="color:${MUTED};font-family:${BODY_FONT};font-size:12px;line-height:1.7;margin:14px 0 0;">
+    ? `<p style="color:${MUTED};font-family:${BODY_FONT};font-size:14px;line-height:1.7;margin:14px 0 0;">
          ${o.reason ? `${esc(o.reason)}<br>` : ''}
          <a href="${o.prefsUrl}" style="color:${MUTED};text-decoration:underline;">${t.choose}</a>
          &nbsp;·&nbsp;
@@ -490,13 +490,13 @@ export function renderEmail(o: LayoutOptions): string {
   a { color: ${GOLD_DEEP}; }
   @media (max-width: 480px) {
     .tb-card { padding: 26px 20px 28px !important; }
-    .tb-h1 { font-size: 23px !important; }
+    .tb-h1 { font-size: 26px !important; }
     .tb-fact { padding: 0 3px !important; }
     .tb-fact-in { padding: 10px 5px !important; height: 88px !important; }
     .tb-fact-num { font-size: 17px !important; }
-    .tb-fact-num--long { font-size: 12px !important; }
-    .tb-fact-lbl { font-size: 11px !important; }
-    .tb-tile div { font-size: 11px !important; }
+    .tb-fact-num--long { font-size: 14px !important; }
+    .tb-fact-lbl { font-size: 13px !important; }
+    .tb-tile div { font-size: 13px !important; }
   }
 </style>
 </head>
@@ -510,7 +510,7 @@ export function renderEmail(o: LayoutOptions): string {
           <a href="${SITE_URL}" style="text-decoration:none;">
             <img src="${img(base, 'logo-pineapple', 'png')}" width="92" height="138" alt="The Tropical Bakery" style="display:block;margin:0 auto;border:0;">
           </a>
-          <p style="font-family:${BODY_FONT};font-size:11px;letter-spacing:3px;text-transform:uppercase;color:${GOLD_DEEP};margin:12px 0 0;">Itamambuca &middot; Ubatuba</p>
+          <p style="font-family:${BODY_FONT};font-size:13px;letter-spacing:3px;text-transform:uppercase;color:${GOLD_DEEP};margin:12px 0 0;">Itamambuca &middot; Ubatuba</p>
         </td></tr>
 
         <tr><td>
@@ -522,7 +522,7 @@ export function renderEmail(o: LayoutOptions): string {
             </td></tr>
             <tr><td height="${look ? 6 : 4}" bgcolor="${accent}" style="background:${accent};line-height:${look ? 6 : 4}px;font-size:0;">&nbsp;</td></tr>
             <tr><td class="tb-card" style="padding:32px 36px 34px;">
-              <p style="text-align:center;font-family:${BODY_FONT};font-size:11px;letter-spacing:3px;text-transform:uppercase;font-weight:bold;color:${look ? accent : GOLD_DEEP};margin:0 0 12px;">${esc(look ? look.kicker : theme.kicker)}</p>
+              <p style="text-align:center;font-family:${BODY_FONT};font-size:13px;letter-spacing:3px;text-transform:uppercase;font-weight:bold;color:${look ? accent : GOLD_DEEP};margin:0 0 12px;">${esc(look ? look.kicker : theme.kicker)}</p>
               <h1 class="tb-h1" style="font-family:${HEADING_FONT};font-weight:600;color:${COCOA};font-size:31px;line-height:1.15;margin:0 0 22px;text-align:center;letter-spacing:-0.2px;">${esc(o.heading)}</h1>
               ${o.body.split(KICKER_MARK).join(look ? accent : GOLD_DEEP)}
               ${o.facts?.length ? factsRow(o.facts) : ''}
@@ -537,16 +537,16 @@ export function renderEmail(o: LayoutOptions): string {
         ${originBand(base, t)}
 
         <tr><td align="center" style="padding:26px 8px 0;">
-          <p style="color:${TEXT};font-family:${BODY_FONT};font-size:13px;line-height:1.7;margin:0 0 16px;">
+          <p style="color:${TEXT};font-family:${BODY_FONT};font-size:15px;line-height:1.7;margin:0 0 16px;">
             ${t.deeper} <a href="${SUBSTACK_URL}" style="color:${GOLD_DEEP};font-weight:bold;text-decoration:underline;">Sunbaked Letters</a>,
             ${t.newsletter}${t.inEnglish ? ` <span style="color:${MUTED};">${t.inEnglish}</span>` : ''}.
           </p>
           <p style="margin:0 0 12px;font-family:${BODY_FONT};line-height:2;">
             ${footerLinks.map(
-              l => `<a href="${SITE_URL}${l.path}" style="color:${TEXT};font-size:12px;text-decoration:none;margin:0 4px;white-space:nowrap;">${l.label}</a>`,
+              l => `<a href="${SITE_URL}${l.path}" style="color:${TEXT};font-size:14px;text-decoration:none;margin:0 4px;white-space:nowrap;">${l.label}</a>`,
             ).join(`<span style="color:${GOLD};">&nbsp;&middot;</span> `)}
           </p>
-          <p style="color:${MUTED};font-family:${BODY_FONT};font-size:12px;line-height:1.7;margin:0;">
+          <p style="color:${MUTED};font-family:${BODY_FONT};font-size:14px;line-height:1.7;margin:0;">
             The Tropical Bakery · Itamambuca, Ubatuba — SP<br>
             <a href="https://wa.me/${STORE_WHATSAPP}" style="color:${GOLD_DEEP};text-decoration:none;">${t.whatsapp}</a>
             &nbsp;·&nbsp;

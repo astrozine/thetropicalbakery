@@ -30,9 +30,9 @@ export default function PhotoShowcase() {
         .photo-showcase__img { display: block; width: 100%; height: clamp(300px, 92vw, 460px); object-fit: cover; object-position: 68% 68%; }
         .photo-showcase__shade { display: none; }
         .photo-showcase__card { padding: 1.75rem 1.5rem 2.25rem; color: #faf5ec; }
-        .photo-showcase__eyebrow { display: block; color: #c9a257; font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 700; margin-bottom: 0.75rem; }
+        .photo-showcase__eyebrow { display: block; color: #c9a257; font-size: 0.925rem; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 700; margin-bottom: 0.75rem; }
         .photo-showcase__title { font-family: var(--font-heading); font-size: clamp(1.5rem, 5vw, 2.2rem); line-height: 1.15; margin: 0 0 0.9rem; color: #faf5ec; }
-        .photo-showcase__text { color: rgba(253,250,243,0.85); line-height: 1.75; margin: 0 0 1.4rem; font-size: 0.98rem; }
+        .photo-showcase__text { color: rgba(253,250,243,0.85); line-height: 1.75; margin: 0 0 1.4rem; font-size: 1rem; }
         .photo-showcase__cta { display: inline-block; background: #c9a257; color: #2a1a12; padding: 0.9rem 1.8rem; border-radius: 8px; text-decoration: none; font-weight: 700; letter-spacing: 0.02em; }
         @media (min-width: 768px) {
           .photo-showcase__img { height: clamp(460px, 80vh, 900px); }

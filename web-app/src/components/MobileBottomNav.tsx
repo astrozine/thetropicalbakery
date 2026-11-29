@@ -95,7 +95,7 @@ export default function MobileBottomNav() {
             flexDirection: 'column',
             alignItems: 'center',
             textDecoration: 'none',
-            color: isActive ? '#c9a257' : '#887d77',
+            color: isActive ? '#8a6620' : '#6b5d55',
             gap: '4px',
             position: 'relative',
             flex: '1 1 0',
@@ -121,7 +121,7 @@ export default function MobileBottomNav() {
 
       {/* Signed out: the Clube Tropical invitation. Signed in: their account. */}
       {user ? (
-        <Link href="/minha-conta" style={{ ...tabStyle, color: pathname === '/minha-conta' ? '#c9a257' : '#887d77' }}>
+        <Link href="/minha-conta" style={{ ...tabStyle, color: pathname === '/minha-conta' ? '#8a6620' : '#6b5d55' }}>
           <span style={{ height: '1.5rem', display: 'flex', alignItems: 'center' }}><PersonIcon size={24} /></span>
           <span {...own} style={tabLabel}>{shellText('Conta', ownL)}</span>
         </Link>
@@ -141,6 +141,6 @@ const tabStyle: React.CSSProperties = {
 };
 // One line per label, shrinking with the phone and never touching the next one (big system fonts ran them together).
 const tabLabel: React.CSSProperties = {
-  fontSize: 'min(0.68rem, 2.9vw)', textTransform: 'uppercase', letterSpacing: '0.3px', whiteSpace: 'nowrap',
+  fontSize: 'min(0.8125rem, 3.4vw)', letterSpacing: '0.1px', whiteSpace: 'nowrap',
   maxWidth: '100%', overflow: 'hidden', textOverflow: 'ellipsis', padding: '0 2px',
 };

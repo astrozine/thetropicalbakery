@@ -39,7 +39,7 @@ export default function FulfillmentPicker({ value, onChange }: { value: Fulfillm
           >
             <span style={{ fontSize: '1.4rem' }} aria-hidden>{emoji}</span>{' '}
             <strong>{title}</strong>
-            <span style={{ display: 'block', fontSize: '0.8rem', color: '#7a6a61', marginTop: '0.2rem' }}>{hint}</span>
+            <span style={{ display: 'block', fontSize: '0.95rem', color: '#7a6a61', marginTop: '0.2rem' }}>{hint}</span>
           </button>
         );
       })}

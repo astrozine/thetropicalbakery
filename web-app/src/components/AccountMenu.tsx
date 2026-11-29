@@ -43,7 +43,7 @@ export default function AccountMenu({ variant = 'desktop' }: { variant?: 'deskto
     : (
       <span style={{
         width: '28px', height: '28px', borderRadius: '50%', background: '#c9a257', color: '#fff',
-        display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.8rem', fontWeight: 700,
+        display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.95rem', fontWeight: 700,
       }}>
         {(displayName[0] || '?').toUpperCase()}
       </span>
@@ -102,7 +102,7 @@ export default function AccountMenu({ variant = 'desktop' }: { variant?: 'deskto
       <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
         {avatar}
         <span className="notranslate" translate="no" style={{
-          color: '#2a1a12', fontSize: '0.9rem', textTransform: 'uppercase', letterSpacing: '1px',
+          color: '#2a1a12', fontSize: '1rem', textTransform: 'uppercase', letterSpacing: '1px',
         }}>
           {displayName}
         </span>
@@ -117,18 +117,18 @@ export default function AccountMenu({ variant = 'desktop' }: { variant?: 'deskto
             href="/minha-conta"
             style={{
               display: 'block', padding: '0.5rem 1.5rem', color: '#594a42',
-              fontSize: '0.9rem', textTransform: 'uppercase', textDecoration: 'none',
+              fontSize: '1rem', textTransform: 'uppercase', textDecoration: 'none',
             }}
           >
             Minha Conta
           </Link>
           {portals.is_partner && (
-            <Link href="/parceiro" style={{ display: 'block', padding: '0.5rem 1.5rem', color: '#594a42', fontSize: '0.9rem', textTransform: 'uppercase', textDecoration: 'none' }}>
+            <Link href="/parceiro" style={{ display: 'block', padding: '0.5rem 1.5rem', color: '#594a42', fontSize: '1rem', textTransform: 'uppercase', textDecoration: 'none' }}>
               Portal do Parceiro
             </Link>
           )}
           {portals.is_worker && (
-            <Link href="/equipe" style={{ display: 'block', padding: '0.5rem 1.5rem', color: '#594a42', fontSize: '0.9rem', textTransform: 'uppercase', textDecoration: 'none' }}>
+            <Link href="/equipe" style={{ display: 'block', padding: '0.5rem 1.5rem', color: '#594a42', fontSize: '1rem', textTransform: 'uppercase', textDecoration: 'none' }}>
               Área da Equipe
             </Link>
           )}
@@ -137,7 +137,7 @@ export default function AccountMenu({ variant = 'desktop' }: { variant?: 'deskto
               href="/admin"
               style={{
                 display: 'block', padding: '0.5rem 1.5rem', color: '#8a6d1f', fontWeight: 700,
-                fontSize: '0.9rem', textTransform: 'uppercase', textDecoration: 'none',
+                fontSize: '1rem', textTransform: 'uppercase', textDecoration: 'none',
               }}
             >
               Administração
@@ -147,7 +147,7 @@ export default function AccountMenu({ variant = 'desktop' }: { variant?: 'deskto
             onClick={signOut}
             style={{
               width: '100%', textAlign: 'left', padding: '0.5rem 1.5rem', background: 'none',
-              border: 'none', cursor: 'pointer', color: '#594a42', fontSize: '0.9rem', textTransform: 'uppercase',
+              border: 'none', cursor: 'pointer', color: '#594a42', fontSize: '1rem', textTransform: 'uppercase',
             }}
           >
             Sair

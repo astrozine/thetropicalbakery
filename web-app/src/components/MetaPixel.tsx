@@ -68,7 +68,7 @@ export default function MetaPixel() {
         boxShadow: '0 10px 40px rgba(42,26,18,0.25)',
         padding: '0.6rem 0.7rem 0.6rem 0.9rem',
         color: '#594a42',
-        fontSize: '0.8rem',
+        fontSize: '0.95rem',
         lineHeight: 1.4,
         display: 'flex',
         alignItems: 'center',
@@ -85,13 +85,13 @@ export default function MetaPixel() {
           <button
             type="button"
             onClick={() => setMore(true)}
-            style={{ background: 'none', border: 'none', padding: 0, color: 'var(--color-secondary)', fontWeight: 600, cursor: 'pointer', font: 'inherit' }}
+            style={{ background: 'none', border: 'none', padding: 0, color: '#86651a', fontWeight: 600, textDecoration: 'underline', cursor: 'pointer', font: 'inherit' }}
           >
             {t.more}
           </button>
         )}
         {more ? null : ' · '}
-        <Link href="/privacidade" style={{ color: 'var(--color-secondary)', fontWeight: 600 }}>
+        <Link href="/privacidade" style={{ color: '#86651a', fontWeight: 600, textDecoration: 'underline' }}>
           {t.privacy}
         </Link>
       </p>
@@ -142,19 +142,19 @@ export default function MetaPixel() {
 const TEXT = {
   pt: {
     label: 'Aviso de cookies',
-    short: 'Sejamos sinceros: o algoritmo não está fazendo favor a ninguém. Aceitar os cookies é um empurrãozinho pra Chef Dolly aparecer pra quem vai amar. Só ativamos se você aceitar.',
+    short: 'Aceitar os cookies ajuda a Chef Dolly a aparecer pra quem vai amar os doces. Só ativamos se você aceitar.',
     more: 'Ler mais',
     privacy: 'Privacidade',
-    long: 'Pra uma cozinha pequena como a da Chef Dolly, chegar até a comunidade vegana nas redes está cada vez mais difícil. Aceitar os cookies da Meta e do Google é um empurrãozinho contra o algoritmo: a gente aparece pra quem vai amar, e você vê menos anúncio aleatório.',
+    long: 'Sejamos sinceros: o algoritmo não está fazendo favor a ninguém. Pra uma cozinha pequena como a da Chef Dolly, chegar até a comunidade vegana nas redes está cada vez mais difícil. Aceitar os cookies da Meta e do Google é um empurrãozinho contra o algoritmo: a gente aparece pra quem vai amar, e você vê menos anúncio aleatório.',
     accept: 'Aceitar',
     decline: 'Recusar',
   },
   en: {
     label: 'Cookie notice',
-    short: "Let's be honest: the algorithm isn't doing anyone favors. Accepting cookies gives Chef Dolly a little push to reach people who'll love her treats. Only on if you say yes.",
+    short: "Accepting cookies helps Chef Dolly reach people who'll love her treats. Only on if you say yes.",
     more: 'Read more',
     privacy: 'Privacy',
-    long: "For a small kitchen like Chef Dolly's, reaching the vegan community on social media keeps getting harder. Accepting Meta and Google cookies is a small push against the algorithm: we show up for people who'll love it, and you see fewer random ads.",
+    long: "Let's be honest: the algorithm isn't doing anyone favors. For a small kitchen like Chef Dolly's, reaching the vegan community on social media keeps getting harder. Accepting Meta and Google cookies is a small push against the algorithm: we show up for people who'll love it, and you see fewer random ads.",
     accept: 'Accept',
     decline: 'Decline',
   },

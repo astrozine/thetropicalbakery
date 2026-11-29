@@ -27,12 +27,12 @@ const chip = (on: boolean): React.CSSProperties => ({
   borderColor: on ? '#c9a257' : '#e8e1d7',
   background: on ? 'rgba(212,175,55,0.15)' : 'rgba(255,255,255,0.7)',
   color: on ? '#2a1a12' : '#7a6a61',
-  fontWeight: on ? 700 : 500, fontSize: '0.85rem', cursor: 'pointer',
+  fontWeight: on ? 700 : 500, fontSize: '0.975rem', cursor: 'pointer',
   fontFamily: 'inherit', textAlign: 'left', lineHeight: 1.3,
 });
 
 const groupTitle: React.CSSProperties = {
-  fontSize: '0.75rem', letterSpacing: '0.12em', textTransform: 'uppercase',
+  fontSize: '0.925rem', letterSpacing: '0.12em', textTransform: 'uppercase',
   color: '#a8843f', fontWeight: 800, marginBottom: '0.5rem',
 };
 
@@ -41,12 +41,12 @@ const expander = (open: boolean): React.CSSProperties => ({
   padding: '0.75rem 1rem', borderRadius: '12px', cursor: 'pointer',
   border: `1px dashed ${open ? '#c9a257' : '#e0d6c8'}`,
   background: open ? 'rgba(212,175,55,0.08)' : 'rgba(255,255,255,0.55)',
-  color: '#594a42', fontSize: '0.9rem', fontWeight: 600, fontFamily: 'inherit', textAlign: 'left',
+  color: '#594a42', fontSize: '1rem', fontWeight: 600, fontFamily: 'inherit', textAlign: 'left',
 });
 
 const countPill = (n: number): React.CSSProperties => ({
   marginLeft: 'auto', background: n ? '#c9a257' : '#eee7db', color: n ? '#fff' : '#a89a90',
-  borderRadius: '999px', padding: '0.1rem 0.6rem', fontSize: '0.78rem', fontWeight: 800,
+  borderRadius: '999px', padding: '0.1rem 0.6rem', fontSize: '0.94rem', fontWeight: 800,
 });
 
 /**
@@ -129,7 +129,7 @@ export default function DietaryPicker({ value, onChange, compact = true, showNot
         {openAllergens && (
           <div style={{ display: 'grid', gap: '1rem', padding: '1rem 0.25rem 0' }}>
             <KitchenFacts />
-            <p style={{ fontSize: '0.85rem', color: '#7a6a61', lineHeight: 1.65, margin: 0 }}>
+            <p style={{ fontSize: '0.975rem', color: '#7a6a61', lineHeight: 1.65, margin: 0 }}>
               {biz ? (
                 <>Fora isso, é isto que passa pela nossa cozinha. Marque o que o seu negócio precisa evitar: a gente confere <strong>cada doce</strong> e avisa com honestidade, inclusive quando é só risco de contato. 💛</>
               ) : (
@@ -160,7 +160,7 @@ export default function DietaryPicker({ value, onChange, compact = true, showNot
             placeholder="Alguma outra alergia ou algo que a gente deva saber? (ex: alérgico a banana, evito frutas muito doces…)"
             style={{
               width: '100%', padding: '0.85rem 1rem', border: '1px solid rgba(212,175,55,0.5)', borderRadius: '8px',
-              background: 'rgba(255,255,255,0.7)', fontFamily: 'inherit', fontSize: '0.95rem', resize: 'vertical', outline: 'none',
+              background: 'rgba(255,255,255,0.7)', fontFamily: 'inherit', fontSize: '1rem', resize: 'vertical', outline: 'none',
             }}
           />
         </div>

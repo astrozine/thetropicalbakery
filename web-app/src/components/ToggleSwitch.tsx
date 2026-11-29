@@ -46,12 +46,12 @@ export default function ToggleSwitch({
         </button>
         <div>
           <div style={{ fontWeight: 'bold', color: '#2c3e50', fontSize: '1rem' }}>{label}</div>
-          <div style={{ fontWeight: 'bold', fontSize: '0.85rem', color: checked ? '#27ae60' : '#7f8c8d' }}>
+          <div style={{ fontWeight: 'bold', fontSize: '0.975rem', color: checked ? '#27ae60' : '#7f8c8d' }}>
             {checked ? `● ${onText}` : `○ ${offText}`}
           </div>
         </div>
       </div>
-      {helper && <p style={{ fontSize: '0.82rem', color: '#7f8c8d', marginTop: '0.5rem', lineHeight: 1.5 }}>{helper}</p>}
+      {helper && <p style={{ fontSize: '0.96rem', color: '#7f8c8d', marginTop: '0.5rem', lineHeight: 1.5 }}>{helper}</p>}
     </div>
   );
 }

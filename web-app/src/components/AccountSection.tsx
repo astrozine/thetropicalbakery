@@ -60,12 +60,12 @@ export default function AccountSection({ id, emoji, accent, title, summary, stat
           <strong style={{ display: 'block', fontFamily: 'var(--font-heading)', fontSize: 'clamp(1.05rem, 2.6vw, 1.25rem)', color: '#2a1a12', lineHeight: 1.2 }}>
             {title}
           </strong>
-          <span style={{ display: 'block', color: '#7a6a61', fontSize: '0.86rem', marginTop: '0.25rem', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+          <span style={{ display: 'block', color: '#7a6a61', fontSize: '0.98rem', marginTop: '0.25rem', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
             {summary}
           </span>
         </span>
         {status && tone && (
-          <span style={{ flexShrink: 0, background: tone.bg, color: tone.color, fontSize: '0.75rem', fontWeight: 800, letterSpacing: '0.04em', padding: '0.28rem 0.7rem', borderRadius: '999px', whiteSpace: 'nowrap' }}>
+          <span style={{ flexShrink: 0, background: tone.bg, color: tone.color, fontSize: '0.925rem', fontWeight: 800, letterSpacing: '0.04em', padding: '0.28rem 0.7rem', borderRadius: '999px', whiteSpace: 'nowrap' }}>
             {status.tone === 'ok' ? '✓ ' : ''}{status.label}
           </span>
         )}

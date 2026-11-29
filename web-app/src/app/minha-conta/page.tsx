@@ -22,7 +22,7 @@ import { ACCOUNT_CSS } from './accountStyles';
 
 const labelStyle: React.CSSProperties = {
   display: 'block',
-  fontSize: '0.75rem',
+  fontSize: '0.925rem',
   fontWeight: 600,
   color: 'var(--color-primary)',
   marginBottom: '0.4rem',
@@ -479,7 +479,7 @@ export default function MyAccountPage() {
                   status={done.dieta ? { label: 'Preenchido', tone: 'ok' } : { label: 'Conte pra gente', tone: 'todo' }}
                   summary={dietSummaryLine || 'Vegano, sem glúten, alergias…'}
                 >
-                  <p style={{ fontSize: '0.86rem', color: '#7a6a61', lineHeight: 1.7, margin: '0 0 1rem' }}>
+                  <p style={{ fontSize: '0.98rem', color: '#7a6a61', lineHeight: 1.7, margin: '0 0 1rem' }}>
                     A Dolly confere isto antes de preparar <strong>qualquer doce ou refeição</strong> para você.
                   </p>
                   <DietaryPicker value={diet} onChange={setDiet} showNotes={false} />
@@ -492,7 +492,7 @@ export default function MyAccountPage() {
                       placeholder="Ex: castanha de caju, amendoim"
                       style={{ ...inputStyle, borderColor: tastes.allergies ? '#c0392b' : 'rgba(212,175,55,0.5)' }}
                     />
-                    <p style={{ fontSize: '0.75rem', color: '#7a6a61', marginTop: '0.4rem' }}>
+                    <p style={{ fontSize: '0.925rem', color: '#7a6a61', marginTop: '0.4rem' }}>
                       Aparece destacado em vermelho para a cozinha.
                     </p>
                   </div>
@@ -514,7 +514,7 @@ export default function MyAccountPage() {
                     <div>
                       <label style={labelStyle}>O que você prefere não receber</label>
                       <input type="text" value={tastes.avoid_ingredients} onChange={e => setTastes({ ...tastes, avoid_ingredients: e.target.value })} placeholder="Ex: banana, hortelã" style={inputStyle} />
-                      <p style={{ fontSize: '0.75rem', color: '#7a6a61', marginTop: '0.4rem' }}>
+                      <p style={{ fontSize: '0.925rem', color: '#7a6a61', marginTop: '0.4rem' }}>
                         Não é alergia — só não é a sua praia. A Dolly troca por outra coisa.
                       </p>
                     </div>

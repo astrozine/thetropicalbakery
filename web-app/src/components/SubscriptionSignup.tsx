@@ -19,7 +19,7 @@ const STORE_WHATSAPP = '5511932119196';
 
 const labelStyle: React.CSSProperties = {
   display: 'block',
-  fontSize: '0.75rem',
+  fontSize: '0.925rem',
   fontWeight: 600,
   color: 'var(--color-primary)',
   marginBottom: '0.4rem',
@@ -221,7 +221,7 @@ export default function SubscriptionSignup({ plans, selectedPlanId, onSelectPlan
           chamar no WhatsApp para confirmar tudo e combinar o pagamento por Pix — normalmente no
           mesmo dia.
         </p>
-        <p style={{ color: '#7a6a61', fontSize: '0.9rem', marginBottom: '2rem' }}>
+        <p style={{ color: '#7a6a61', fontSize: '1rem', marginBottom: '2rem' }}>
           Sua primeira caixa sai no próximo dia de entrega depois da confirmação.
         </p>
         <a
@@ -235,7 +235,7 @@ export default function SubscriptionSignup({ plans, selectedPlanId, onSelectPlan
         >
           Falar com a Dolly agora
         </a>
-        <p style={{ fontSize: '0.8rem', color: '#a89a90', marginTop: '1.25rem' }}>
+        <p style={{ fontSize: '0.95rem', color: '#a89a90', marginTop: '1.25rem' }}>
           Quer adiantar? Toque acima e a mensagem já vai pronta.
         </p>
         <SunbakedLettersNote />
@@ -249,14 +249,14 @@ export default function SubscriptionSignup({ plans, selectedPlanId, onSelectPlan
       {plan && (
         <RailCard title="Seu plano">
           <p style={{ margin: 0, fontWeight: 700, color: 'var(--color-primary)' }}>{plan.name}</p>
-          <p style={{ margin: '0.2rem 0 0', fontSize: '0.84rem', color: '#7a6a61', lineHeight: 1.5 }}>
+          <p style={{ margin: '0.2rem 0 0', fontSize: '0.97rem', color: '#7a6a61', lineHeight: 1.5 }}>
             {boxesPerWeek} {boxesPerWeek === 1 ? 'caixa' : 'caixas'} de {sizeText(boxSize)} por semana · entrega {deliveryFee === 0 ? 'inclusa' : `${formatBRL(deliveryFee)}/semana`}
           </p>
           <div style={{ marginTop: '0.7rem', paddingTop: '0.7rem', borderTop: '1px solid #efe4c8' }}>
-            <span style={{ display: 'block', fontSize: '0.75rem', color: '#594a42', textTransform: 'uppercase', letterSpacing: '0.08em' }}>Total por mês</span>
+            <span style={{ display: 'block', fontSize: '0.925rem', color: '#594a42', textTransform: 'uppercase', letterSpacing: '0.08em' }}>Total por mês</span>
             <span style={{ display: 'block', fontFamily: 'var(--font-heading)', fontSize: '1.45rem', color: 'var(--color-primary)', whiteSpace: 'nowrap' }}>{formatBRL(total)}</span>
           </div>
-          <p style={{ margin: '0.3rem 0 0', fontSize: '0.75rem', color: '#7a6a61' }}>
+          <p style={{ margin: '0.3rem 0 0', fontSize: '0.925rem', color: '#7a6a61' }}>
             {formatBRL(perBox)} por caixa{plan.commitment_months > 1 && ` · ${plan.commitment_months} meses`}
           </p>
         </RailCard>
@@ -283,7 +283,7 @@ export default function SubscriptionSignup({ plans, selectedPlanId, onSelectPlan
       <h3 style={{ fontFamily: 'var(--font-heading)', fontSize: 'clamp(1.5rem, 4vw, 2rem)', color: 'var(--color-primary)', marginBottom: '0.5rem', textAlign: 'center' }}>
         Reservar minha vaga
       </h3>
-      <p style={{ color: '#7a6a61', fontSize: '0.9rem', textAlign: 'center', marginBottom: '2rem' }}>
+      <p style={{ color: '#7a6a61', fontSize: '1rem', textAlign: 'center', marginBottom: '2rem' }}>
         Sem pagamento agora. Você confirma tudo por WhatsApp com a Dolly.
       </p>
 
@@ -297,10 +297,10 @@ export default function SubscriptionSignup({ plans, selectedPlanId, onSelectPlan
         }}>
           <span style={{ fontSize: '1.5rem' }}>✓</span>
           <div style={{ minWidth: 0 }}>
-            <p style={{ margin: 0, fontWeight: 700, color: 'var(--color-primary)', fontSize: '0.9rem' }}>
+            <p style={{ margin: 0, fontWeight: 700, color: 'var(--color-primary)', fontSize: '1rem' }}>
               {profile?.full_name ? `Olá, ${profile.full_name.split(' ')[0]}!` : 'Você está conectado'}
             </p>
-            <p style={{ margin: 0, fontSize: '0.78rem', color: '#7a6a61' }}>
+            <p style={{ margin: 0, fontSize: '0.94rem', color: '#7a6a61' }}>
               {profile?.full_name ? 'Seus dados já estão preenchidos.' : 'Entre para preencher tudo em 10 segundos.'}
             </p>
           </div>
@@ -333,7 +333,7 @@ export default function SubscriptionSignup({ plans, selectedPlanId, onSelectPlan
                 }}
               >
                 <div style={{ fontWeight: 700, color: 'var(--color-primary)' }}>{p.name}</div>
-                <div style={{ fontSize: '0.85rem', color: '#7a6a61' }}>{formatBRL(perBoxFor(p) * 4)}/mês</div>
+                <div style={{ fontSize: '0.975rem', color: '#7a6a61' }}>{formatBRL(perBoxFor(p) * 4)}/mês</div>
               </button>
             );
           })}
@@ -351,11 +351,11 @@ export default function SubscriptionSignup({ plans, selectedPlanId, onSelectPlan
             title="Quantos doces em cada caixa?"
             picksOf={usualPicks} captionOf={usualCaption}
           />
-          <p style={{ fontSize: '0.85rem', color: '#594a42', marginTop: '0.6rem', lineHeight: 1.55 }}>
+          <p style={{ fontSize: '0.975rem', color: '#594a42', marginTop: '0.6rem', lineHeight: 1.55 }}>
             A de 4 é a caixa completa da semana. Na de 2 você escolhe os seus favoritos, e na de 6 leva a completa + 2 favoritos.
             Toda semana você escolhe em Minha Conta, ou deixa a Dolly escolher 🎲.
           </p>
-          <p style={{ fontSize: '0.8rem', color: '#7a6a61', marginTop: '0.6rem' }}>
+          <p style={{ fontSize: '0.95rem', color: '#7a6a61', marginTop: '0.6rem' }}>
             Quer mudar depois? Dá para aumentar ou diminuir a caixa a qualquer momento, é só avisar a Dolly.
           </p>
         </div>
@@ -407,7 +407,7 @@ export default function SubscriptionSignup({ plans, selectedPlanId, onSelectPlan
               cursor: 'pointer', fontFamily: 'var(--font-body)',
             }}
           >
-            <span style={{ fontWeight: 700, color: 'var(--color-primary)', fontSize: '0.9rem' }}>
+            <span style={{ fontWeight: 700, color: 'var(--color-primary)', fontSize: '1rem' }}>
               🌿 Personalizar minha caixa
             </span>
             <span style={{ color: '#c9a257', fontSize: '1.1rem', flexShrink: 0 }}>
@@ -432,7 +432,7 @@ export default function SubscriptionSignup({ plans, selectedPlanId, onSelectPlan
                           borderColor: on ? '#c9a257' : '#e8e1d7',
                           background: on ? 'rgba(212,175,55,0.15)' : 'transparent',
                           color: on ? '#2a1a12' : '#7a6a61', fontWeight: on ? 700 : 500,
-                          fontSize: '0.85rem', cursor: 'pointer',
+                          fontSize: '0.975rem', cursor: 'pointer',
                         }}
                       >
                         {on ? '✓ ' : ''}{label}
@@ -451,7 +451,7 @@ export default function SubscriptionSignup({ plans, selectedPlanId, onSelectPlan
                   placeholder="Ex: castanha de caju, amendoim, soja"
                   style={inputStyle}
                 />
-                <p style={{ fontSize: '0.75rem', color: '#7a6a61', marginTop: '0.4rem' }}>
+                <p style={{ fontSize: '0.925rem', color: '#7a6a61', marginTop: '0.4rem' }}>
                   Isso aparece destacado na cozinha toda semana.
                 </p>
               </div>
@@ -491,13 +491,13 @@ export default function SubscriptionSignup({ plans, selectedPlanId, onSelectPlan
           background: 'rgba(212,175,55,0.1)', border: '1px solid rgba(212,175,55,0.3)',
         }}>
           <div style={{
-            display: 'flex', justifyContent: 'space-between', fontSize: '0.9rem', color: '#594a42', marginBottom: '0.4rem',
+            display: 'flex', justifyContent: 'space-between', fontSize: '1rem', color: '#594a42', marginBottom: '0.4rem',
             flexWrap: 'wrap', gap: '0.25rem',
           }}>
             <span>{boxesPerWeek} {boxesPerWeek === 1 ? 'caixa' : 'caixas'} de {sizeText(boxSize)} por semana — plano {plan.name}</span>
             <span>{formatBRL(boxesMonthly)}</span>
           </div>
-          <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.9rem', color: '#594a42' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '1rem', color: '#594a42' }}>
             <span>Entrega ({zone?.label.split(',')[0]})</span>
             <span>{deliveryFee === 0 ? 'Inclusa' : `${formatBRL(deliveryFee * 4)}`}</span>
           </div>
@@ -516,7 +516,7 @@ export default function SubscriptionSignup({ plans, selectedPlanId, onSelectPlan
               {formatBRL(total)}
             </span>
           </div>
-          <p style={{ fontSize: '0.75rem', color: '#7a6a61', marginTop: '0.6rem' }}>
+          <p style={{ fontSize: '0.925rem', color: '#7a6a61', marginTop: '0.6rem' }}>
             Equivale a {formatBRL(perBox)} por caixa
             {plan.commitment_months > 1 && ` · compromisso de ${plan.commitment_months} meses`}
           </p>
@@ -524,7 +524,7 @@ export default function SubscriptionSignup({ plans, selectedPlanId, onSelectPlan
       )}
 
       {error && (
-        <p style={{ color: '#c0392b', fontSize: '0.9rem', marginTop: '1rem' }}>{error}</p>
+        <p style={{ color: '#c0392b', fontSize: '1rem', marginTop: '1rem' }}>{error}</p>
       )}
 
       <button
@@ -539,7 +539,7 @@ export default function SubscriptionSignup({ plans, selectedPlanId, onSelectPlan
         {submitting ? 'Reservando...' : 'Reservar minha vaga'}
       </button>
 
-      <p style={{ fontSize: '0.75rem', color: '#a89a90', textAlign: 'center', marginTop: '1rem', lineHeight: 1.7 }}>
+      <p style={{ fontSize: '0.925rem', color: '#a89a90', textAlign: 'center', marginTop: '1rem', lineHeight: 1.7 }}>
         Você não paga nada agora. A Dolly confirma sua vaga e o pagamento por WhatsApp.
       </p>
     </form>

@@ -239,7 +239,7 @@ export const LADDER_CAMPAIGNS: Campaign[] = [
     build: (v: CampaignValues) => ({
       ...c.build(v),
       look: {
-        hero: `se-hero-${lang(v)}.jpg`, heroHeight: 420, accent: '#ff4f0a',
+        hero: `se-hero-${lang(v)}.jpg`, heroHeight: 420, accent: '#d93d00',
         heroAlt: isPt(v) ? 'Sweet Escape, da cozinha da Dolly' : 'Sweet Escape, from Dolly’s kitchen',
         kicker: isPt(v) ? 'Sweet Escape · da cozinha da Dolly' : 'Sweet Escape · from Dolly’s kitchen',
       },

@@ -3,8 +3,8 @@
 import React, { useEffect, useState } from 'react';
 import { supabase } from '@/lib/supabase';
 
-const field: React.CSSProperties = { width: '100%', padding: '0.65rem', borderRadius: '8px', border: '1px solid #dfe4ea', background: 'white', fontSize: '0.95rem', fontFamily: 'inherit' };
-const lbl: React.CSSProperties = { display: 'block', fontSize: '0.78rem', fontWeight: 'bold', color: '#7f8c8d', marginBottom: '0.3rem' };
+const field: React.CSSProperties = { width: '100%', padding: '0.65rem', borderRadius: '8px', border: '1px solid #dfe4ea', background: 'white', fontSize: '1rem', fontFamily: 'inherit' };
+const lbl: React.CSSProperties = { display: 'block', fontSize: '0.94rem', fontWeight: 'bold', color: '#7f8c8d', marginBottom: '0.3rem' };
 
 /**
  * Admin card for the private pickup address. Customers never see it here or on
@@ -44,7 +44,7 @@ export default function PickupInfoAdmin() {
   return (
     <div style={{ background: 'white', borderRadius: '12px', padding: '1.5rem', boxShadow: '0 2px 4px rgba(0,0,0,0.05)', marginBottom: '1.5rem' }}>
       <h2 style={{ fontSize: '1.15rem', color: '#2c3e50', marginBottom: '0.4rem' }}>🛍️ Retirada no home bakery</h2>
-      <p style={{ fontSize: '0.85rem', color: '#7f8c8d', lineHeight: 1.7, marginBottom: '1.1rem' }}>
+      <p style={{ fontSize: '0.975rem', color: '#7f8c8d', lineHeight: 1.7, marginBottom: '1.1rem' }}>
         O endereço <strong>nunca aparece no site</strong>. Só o cliente que escolheu retirada vê, em Minha Conta, depois que você marcar
         o pedido como <em>Pagamento Confirmado</em> na Caixa de Entrada (e some quando marcar <em>Retirado</em>). O dia da retirada é o
         dia que ele escolheu neste mesmo calendário.
@@ -62,7 +62,7 @@ export default function PickupInfoAdmin() {
           <button type="button" onClick={save} disabled={saving || !loaded} style={{ background: '#2c3e50', color: 'white', border: 'none', padding: '0.75rem 1.25rem', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold' }}>
             {saving ? 'Salvando...' : 'Salvar'}
           </button>
-          {message && <span role="status" style={{ fontSize: '0.88rem', fontWeight: 'bold', color: message.ok ? '#2e7d32' : '#c62828' }}>{message.text}</span>}
+          {message && <span role="status" style={{ fontSize: '0.99rem', fontWeight: 'bold', color: message.ok ? '#2e7d32' : '#c62828' }}>{message.text}</span>}
         </div>
       </div>
     </div>

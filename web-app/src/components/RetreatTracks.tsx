@@ -152,7 +152,7 @@ export default function RetreatTracks({ onInquire, locale = 'pt' }: Props) {
     <section style={{ background: '#f5efe2', padding: 'clamp(2.25rem, 8vw, 7rem) clamp(1rem, 4vw, 2rem)' }}>
       <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
         <div style={{ textAlign: 'center', marginBottom: '3rem' }}>
-          <span style={{ color: '#a8843f', letterSpacing: '3px', textTransform: 'uppercase', fontSize: '0.8rem', fontWeight: 700, display: 'block', marginBottom: '1rem' }}>
+          <span style={{ color: '#a8843f', letterSpacing: '3px', textTransform: 'uppercase', fontSize: '0.95rem', fontWeight: 700, display: 'block', marginBottom: '1rem' }}>
             {c.eyebrow}
           </span>
           <h2 style={{ fontSize: 'clamp(1.8rem, 4vw, 3rem)', color: '#2a1a12', lineHeight: 1.15, marginBottom: '1.25rem' }}>
@@ -170,22 +170,22 @@ export default function RetreatTracks({ onInquire, locale = 'pt' }: Props) {
               <img src={optimizedSrc(t.photo, 750)} alt="" loading="lazy" decoding="async" style={{ width: '100%', aspectRatio: '4 / 3', objectFit: 'cover', display: 'block' }} />
               <div style={{ padding: '1.6rem 1.5rem 1.75rem', display: 'flex', flexDirection: 'column', flex: 1 }}>
                 <h3 style={{ fontSize: '1.4rem', color: '#2a1a12', marginBottom: '0.5rem' }}>{t.title}</h3>
-                <p style={{ color: '#7a6a61', fontSize: '0.92rem', lineHeight: 1.6, marginBottom: '1.1rem' }}>{t.intro}</p>
+                <p style={{ color: '#7a6a61', fontSize: '1rem', lineHeight: 1.6, marginBottom: '1.1rem' }}>{t.intro}</p>
                 <ul style={{ listStyle: 'none', padding: 0, margin: '0 0 1.5rem', flex: 1 }}>
                   {t.items.map(item => (
-                    <li key={item} style={{ display: 'flex', gap: '0.6rem', color: '#594a42', fontSize: '0.92rem', lineHeight: 1.6, marginBottom: '0.55rem' }}>
+                    <li key={item} style={{ display: 'flex', gap: '0.6rem', color: '#594a42', fontSize: '1rem', lineHeight: 1.6, marginBottom: '0.55rem' }}>
                       <span style={{ color: '#c9a257', flexShrink: 0 }}>✦</span>{item}
                     </li>
                   ))}
                 </ul>
-                <button type="button" onClick={() => onInquire(c.interest(t.title))} className="btn btn-primary" style={{ padding: '0.85rem 1.4rem', fontSize: '0.95rem' }}>
+                <button type="button" onClick={() => onInquire(c.interest(t.title))} className="btn btn-primary" style={{ padding: '0.85rem 1.4rem', fontSize: '1rem' }}>
                   {c.cta}
                 </button>
               </div>
             </div>
           ))}
         </div>
-        <p style={{ textAlign: 'center', color: '#a89a90', fontSize: '0.8rem', marginTop: '1.5rem' }}>
+        <p style={{ textAlign: 'center', color: '#a89a90', fontSize: '0.95rem', marginTop: '1.5rem' }}>
           {c.note}
         </p>
       </div>

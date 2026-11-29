@@ -153,7 +153,7 @@ export default function BrandDialogHost() {
         .bd-card h2 { font-family: var(--font-heading); font-size: 1.35rem; line-height: 1.2; margin: 0 0 0.6rem; color: #2a1a12; }
         .bd-card p { margin: 0 0 1.35rem; font-size: 1rem; line-height: 1.6; color: #594a42; white-space: pre-line; }
         .bd-actions { display: flex; gap: 0.6rem; justify-content: center; flex-wrap: wrap; }
-        .bd-btn { flex: 1 1 130px; min-height: 46px; padding: 0.7rem 1.2rem; border-radius: 999px; font-weight: 700; font-size: 0.95rem; cursor: pointer; border: 2px solid transparent; }
+        .bd-btn { flex: 1 1 130px; min-height: 46px; padding: 0.7rem 1.2rem; border-radius: 999px; font-weight: 700; font-size: 1rem; cursor: pointer; border: 2px solid transparent; }
         .bd-btn:focus-visible { outline: 3px solid #c9a257; outline-offset: 2px; }
         .bd-primary { background: #2a1a12; color: #faf5ec; }
         .bd-primary.bd-danger { background: #a63d2f; }

@@ -34,7 +34,7 @@ export default function ShowOnSiteSwitch({ shown, onChange, what = 'item' }: {
       style={{
         display: 'flex', alignItems: 'center', gap: '0.6rem', width: '100%', minHeight: '44px',
         padding: '0.45rem 0.75rem', borderRadius: '10px', cursor: busy ? 'wait' : 'pointer', textAlign: 'left',
-        fontFamily: 'inherit', fontSize: '0.85rem', fontWeight: 700, lineHeight: 1.25,
+        fontFamily: 'inherit', fontSize: '0.975rem', fontWeight: 700, lineHeight: 1.25,
         border: `1px solid ${shown ? '#b9e4c9' : '#f3d19c'}`,
         background: shown ? '#effaf3' : '#fff7e8',
         color: shown ? '#1e7a46' : '#9a5b00',
@@ -52,7 +52,7 @@ export default function ShowOnSiteSwitch({ shown, onChange, what = 'item' }: {
       </span>
       <span>
         {shown ? '👁 Aparecendo no site' : '🙈 Escondido · em preparo'}
-        <span style={{ display: 'block', fontSize: '0.75rem', fontWeight: 500, opacity: 0.8 }}>
+        <span style={{ display: 'block', fontSize: '0.925rem', fontWeight: 500, opacity: 0.8 }}>
           {busy ? 'Salvando…' : shown ? 'Toque para esconder' : 'Só você vê. Toque para mostrar'}
         </span>
       </span>

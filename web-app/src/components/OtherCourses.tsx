@@ -77,10 +77,10 @@ export default function OtherCourses({ currentSlug }: { currentSlug: string }) {
                   <h4 style={{ fontSize: '1.25rem', fontFamily: 'var(--font-heading)', color: 'var(--color-primary)', marginBottom: '0.5rem' }}>
                     {course.title}
                   </h4>
-                  <p style={{ color: '#594a42', fontSize: '0.95rem', marginBottom: '1.5rem', flex: 1 }}>
+                  <p style={{ color: '#594a42', fontSize: '1rem', marginBottom: '1.5rem', flex: 1 }}>
                     {course.description}
                   </p>
-                  <span style={{ color: '#c9a257', fontWeight: 'bold', fontSize: '0.9rem', textTransform: 'uppercase' }}>
+                  <span style={{ color: '#c9a257', fontWeight: 'bold', fontSize: '1rem', textTransform: 'uppercase' }}>
                     Ver Curso →
                   </span>
                 </div>

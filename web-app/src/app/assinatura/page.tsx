@@ -153,7 +153,7 @@ export default function SubscriptionPage() {
         @media (max-width: 699px) {
           .sub-hide-phone { display: none; }
           .sub-inside-photo img { aspect-ratio: 16 / 10; object-fit: cover; }
-          .sub-inside-list li { margin-bottom: 0.45rem !important; line-height: 1.55 !important; font-size: 0.95rem; }
+          .sub-inside-list li { margin-bottom: 0.45rem !important; line-height: 1.55 !important; font-size: 1rem; }
           .sub-why > div { background: rgba(253,250,243,0.06); border: 1px solid rgba(212,175,55,0.3); border-radius: 16px; padding: 1.1rem; }
           [data-sign-top="💛"] { margin-bottom: 1.5rem !important; }
         }
@@ -166,7 +166,7 @@ export default function SubscriptionPage() {
 
           <span style={{
             display: 'inline-block', border: '1px solid rgba(212,175,55,0.6)', color: '#c9a257',
-            padding: '0.4rem 1.1rem', borderRadius: '30px', fontSize: '0.8rem',
+            padding: '0.4rem 1.1rem', borderRadius: '30px', fontSize: '0.95rem',
             textTransform: 'uppercase', letterSpacing: '0.18em', marginBottom: '1.75rem',
           }}>
             Assinatura da Caixa de Degustação
@@ -199,8 +199,8 @@ export default function SubscriptionPage() {
                 background: 'rgba(253,250,243,0.08)', border: '1px solid rgba(212,175,55,0.45)',
                 borderRadius: '14px', padding: '0.6rem 1rem', textAlign: 'left', minWidth: 0,
               }}>
-                <span style={{ display: 'block', fontSize: '0.68rem', textTransform: 'uppercase', letterSpacing: '0.14em', color: '#c9a257' }}>{f.k}</span>
-                <span style={{ color: '#faf5ec', fontWeight: 700, fontSize: '0.98rem' }}>
+                <span style={{ display: 'block', fontSize: '0.89rem', textTransform: 'uppercase', letterSpacing: '0.14em', color: '#c9a257' }}>{f.k}</span>
+                <span style={{ color: '#faf5ec', fontWeight: 700, fontSize: '1rem' }}>
                   {f.strike && <s style={{ opacity: 0.55, fontWeight: 400, marginRight: '0.35rem' }}>{f.strike}</s>}
                   {f.v}
                 </span>
@@ -218,7 +218,7 @@ export default function SubscriptionPage() {
 
           <span className="sub-hide-phone"><OriginSeal tone="dark" style={{ marginTop: '2rem' }} /></span>
 
-          <p style={{ fontSize: '0.8rem', color: 'rgba(253,250,243,0.6)', marginTop: '1.5rem' }}>
+          <p style={{ fontSize: '0.95rem', color: 'rgba(253,250,243,0.6)', marginTop: '1.5rem' }}>
             Vagas limitadas — tudo é feito em uma cozinha, por uma pessoa.
           </p>
         </div>
@@ -244,11 +244,11 @@ export default function SubscriptionPage() {
           <ScrollReveal>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: '1rem', maxWidth: '820px', margin: '0 auto 3.5rem' }}>
               <div style={{ background: '#fff', border: '1px solid #e8e1d7', borderRadius: '18px', padding: '1.4rem 1.5rem' }}>
-                <p style={{ fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.14em', color: '#7a6a61', marginBottom: '0.4rem' }}>Caixa avulsa</p>
+                <p style={{ fontSize: '0.925rem', textTransform: 'uppercase', letterSpacing: '0.14em', color: '#7a6a61', marginBottom: '0.4rem' }}>Caixa avulsa</p>
                 <p style={{ fontFamily: 'var(--font-heading)', fontSize: '2rem', color: 'var(--color-primary)', lineHeight: 1.1, marginBottom: '0.75rem' }}>
-                  {formatBRL(single)} <span style={{ fontFamily: 'var(--font-body)', fontSize: '0.9rem', color: '#7a6a61' }}>por caixa</span>
+                  {formatBRL(single)} <span style={{ fontFamily: 'var(--font-body)', fontSize: '1rem', color: '#7a6a61' }}>por caixa</span>
                 </p>
-                <ul style={{ listStyle: 'none', padding: 0, margin: 0, color: '#594a42', lineHeight: 1.7, fontSize: '0.93rem' }}>
+                <ul style={{ listStyle: 'none', padding: 0, margin: 0, color: '#594a42', lineHeight: 1.7, fontSize: '1rem' }}>
                   <li>· Uma caixa, uma vez</li>
                   <li>· Você pede de novo quando lembrar</li>
                   <li>· Preço cheio</li>
@@ -256,16 +256,16 @@ export default function SubscriptionPage() {
               </div>
               <div style={{ background: 'var(--color-primary)', border: '2px solid #c9a257', borderRadius: '18px', padding: '1.4rem 1.5rem', position: 'relative', boxShadow: '0 18px 40px rgba(212,175,55,0.22)' }}>
                 {bestDeal && bestDeal.pct > 0 && (
-                  <span style={{ position: 'absolute', top: '-0.8rem', right: '1rem', background: '#c9a257', color: '#2a1a12', fontWeight: 800, fontSize: '0.78rem', padding: '0.3rem 0.75rem', borderRadius: '20px', letterSpacing: '0.04em' }}>
+                  <span style={{ position: 'absolute', top: '-0.8rem', right: '1rem', background: '#c9a257', color: '#2a1a12', fontWeight: 800, fontSize: '0.94rem', padding: '0.3rem 0.75rem', borderRadius: '20px', letterSpacing: '0.04em' }}>
                     ATÉ {bestDeal.pct}% OFF
                   </span>
                 )}
-                <p style={{ fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.14em', color: '#c9a257', marginBottom: '0.4rem' }}>Assinatura</p>
+                <p style={{ fontSize: '0.925rem', textTransform: 'uppercase', letterSpacing: '0.14em', color: '#c9a257', marginBottom: '0.4rem' }}>Assinatura</p>
                 <p style={{ fontFamily: 'var(--font-heading)', fontSize: '2rem', color: '#faf5ec', lineHeight: 1.1, marginBottom: '0.75rem' }}>
-                  {bestDeal && bestDeal.pct > 0 && <span style={{ display: 'block', fontFamily: 'var(--font-body)', fontSize: '0.85rem', color: 'rgba(253,250,243,0.7)' }}>a partir de</span>}
-                  {formatBRL(bestDeal?.price ?? single)} <span style={{ fontFamily: 'var(--font-body)', fontSize: '0.9rem', color: 'rgba(253,250,243,0.7)' }}>por caixa</span>
+                  {bestDeal && bestDeal.pct > 0 && <span style={{ display: 'block', fontFamily: 'var(--font-body)', fontSize: '0.975rem', color: 'rgba(253,250,243,0.7)' }}>a partir de</span>}
+                  {formatBRL(bestDeal?.price ?? single)} <span style={{ fontFamily: 'var(--font-body)', fontSize: '1rem', color: 'rgba(253,250,243,0.7)' }}>por caixa</span>
                 </p>
-                <ul style={{ listStyle: 'none', padding: 0, margin: 0, color: 'rgba(253,250,243,0.9)', lineHeight: 1.7, fontSize: '0.93rem' }}>
+                <ul style={{ listStyle: 'none', padding: 0, margin: 0, color: 'rgba(253,250,243,0.9)', lineHeight: 1.7, fontSize: '1rem' }}>
                   <li><span style={{ color: '#c9a257' }}>✓</span> Uma caixa nova <strong>toda semana</strong></li>
                   <li><span style={{ color: '#c9a257' }}>✓</span> Chega sozinha, sem pedir de novo</li>
                   <li><span style={{ color: '#c9a257' }}>✓</span> Desconto em cada caixa + mimos de assinante</li>
@@ -382,7 +382,7 @@ export default function SubscriptionPage() {
                         // A tab hanging from the top edge: inside the card, so overflow:hidden never clips it.
                         position: 'absolute', top: 0, left: '50%', transform: 'translateX(-50%)',
                         background: '#c9a257', color: '#2a1a12', padding: '0.35rem 1.1rem 0.4rem',
-                        borderRadius: '0 0 12px 12px', fontSize: '0.75rem', fontWeight: 800,
+                        borderRadius: '0 0 12px 12px', fontSize: '0.925rem', fontWeight: 800,
                         textTransform: 'uppercase', letterSpacing: '0.12em', whiteSpace: 'nowrap',
                       }}>
                         {plan.badge}
@@ -400,7 +400,7 @@ export default function SubscriptionPage() {
                       {plan.name}
                     </h3>
                     <p style={{
-                      fontSize: '0.88rem', lineHeight: 1.6, minHeight: '2.6rem',
+                      fontSize: '0.99rem', lineHeight: 1.6, minHeight: '2.6rem',
                       color: featured ? 'rgba(253,250,243,0.75)' : '#7a6a61', marginBottom: '1.5rem',
                     }}>
                       {plan.tagline}
@@ -409,24 +409,24 @@ export default function SubscriptionPage() {
                     {/* The price people compare is per box (vs the single box), so that leads; the
                         monthly total sits under it. Menu-style: small "R$", big whole number. */}
                     {off > 0 ? (
-                      <p style={{ fontSize: '0.85rem', marginBottom: '0.3rem' }}>
+                      <p style={{ fontSize: '0.975rem', marginBottom: '0.3rem' }}>
                         <s style={{ opacity: 0.6 }}>{formatBRL(single)}</s>{' '}
                         <span style={{
-                          background: '#c9a257', color: '#2a1a12', fontWeight: 800, fontSize: '0.75rem',
+                          background: '#c9a257', color: '#2a1a12', fontWeight: 800, fontSize: '0.925rem',
                           padding: '0.15rem 0.5rem', borderRadius: '6px', marginLeft: '0.25rem',
                         }}>-{off}%</span>
                       </p>
                     ) : (
-                      <p style={{ fontSize: '0.85rem', marginBottom: '0.3rem', opacity: 0.75 }}>Preço da caixa avulsa</p>
+                      <p style={{ fontSize: '0.975rem', marginBottom: '0.3rem', opacity: 0.75 }}>Preço da caixa avulsa</p>
                     )}
                     <div style={{ marginBottom: '0.35rem', display: 'flex', alignItems: 'flex-start', flexWrap: 'wrap', gap: '0.15rem', fontFamily: 'var(--font-heading)', lineHeight: 1 }}>
                       <span style={{ fontSize: '1rem', marginTop: '0.35rem', opacity: 0.8 }}>R$</span>
                       <span style={{ fontSize: 'clamp(2.4rem, 7vw, 3rem)' }}>
                         {Math.round(sizePrice(plan, 4)).toLocaleString('pt-BR')}
                       </span>
-                      <span style={{ fontFamily: 'var(--font-body)', fontSize: '0.95rem', opacity: 0.7, alignSelf: 'flex-end', marginLeft: '0.3rem' }}>por caixa</span>
+                      <span style={{ fontFamily: 'var(--font-body)', fontSize: '1rem', opacity: 0.7, alignSelf: 'flex-end', marginLeft: '0.3rem' }}>por caixa</span>
                     </div>
-                    <p style={{ fontSize: '0.85rem', opacity: 0.8, marginBottom: savings > 0 ? '0.6rem' : '1.75rem', lineHeight: 1.6 }}>
+                    <p style={{ fontSize: '0.975rem', opacity: 0.8, marginBottom: savings > 0 ? '0.6rem' : '1.75rem', lineHeight: 1.6 }}>
                       <strong>1 caixa por semana</strong> (4 doces) = {formatBRL(plan.monthly_price)}/mês
                       <span style={{ display: 'block' }}>
                         {plan.commitment_months > 1 ? `Plano de ${plan.commitment_months} meses` : 'Sem compromisso, cancele quando quiser'}
@@ -439,7 +439,7 @@ export default function SubscriptionPage() {
                       <p style={{
                         display: 'inline-block', background: featured ? 'rgba(212,175,55,0.2)' : 'rgba(46,68,50,0.09)',
                         color: featured ? '#c9a257' : '#1e5d54', padding: '0.3rem 0.8rem', borderRadius: '20px',
-                        fontSize: '0.78rem', fontWeight: 700, marginBottom: '1.75rem',
+                        fontSize: '0.94rem', fontWeight: 700, marginBottom: '1.75rem',
                       }}>
                         Você economiza {formatBRL(savings)} por mês
                       </p>
@@ -449,7 +449,7 @@ export default function SubscriptionPage() {
                       {plan.perks.map(perk => (
                         <li key={perk} style={{
                           display: 'flex', gap: '0.6rem', alignItems: 'flex-start',
-                          fontSize: '0.9rem', lineHeight: 1.7, marginBottom: '0.7rem',
+                          fontSize: '1rem', lineHeight: 1.7, marginBottom: '0.7rem',
                           color: featured ? 'rgba(253,250,243,0.9)' : '#594a42',
                         }}>
                           <span style={{ color: '#c9a257', flexShrink: 0 }}>✓</span>
@@ -463,7 +463,7 @@ export default function SubscriptionPage() {
                       onClick={e => { e.stopPropagation(); setSelectedPlanId(plan.id); scrollToSignup(); }}
                       style={{
                         width: '100%', padding: '0.95rem', borderRadius: '10px', cursor: 'pointer',
-                        fontWeight: 700, fontSize: '0.95rem', border: 'none',
+                        fontWeight: 700, fontSize: '1rem', border: 'none',
                         // Filled foil with dark cocoa text on every card — an
                         // outlined variant here was too faint to read.
                         background: '#c9a257', color: '#2a1a12',
@@ -550,7 +550,7 @@ export default function SubscriptionPage() {
                 <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: '#faf5ec', marginBottom: '0.6rem' }}>
                   {item.title}
                 </h3>
-                <p style={{ color: 'rgba(253,250,243,0.78)', lineHeight: 1.8, fontSize: '0.92rem' }}>
+                <p style={{ color: 'rgba(253,250,243,0.78)', lineHeight: 1.8, fontSize: '1rem' }}>
                   {item.body}
                 </p>
               </div>
@@ -642,7 +642,7 @@ export default function SubscriptionPage() {
           >
             Reservar minha vaga
           </button>
-          <p style={{ fontSize: '0.8rem', color: 'rgba(253,250,243,0.6)', marginTop: '1.5rem' }}>
+          <p style={{ fontSize: '0.95rem', color: 'rgba(253,250,243,0.6)', marginTop: '1.5rem' }}>
             Ou fale direto com a gente no{' '}
             <WhatsAppGate href="https://wa.me/5511932119196" topic="Assinatura: dúvidas" tags={['assinatura']} style={{ color: '#c9a257', fontWeight: 600, textDecoration: 'underline' }}>
               WhatsApp

@@ -232,11 +232,11 @@ export default function CartDrawer() {
                       <div style={{ flex: 1 }}>
                         <h4 style={{ color: '#2a1a12', fontWeight: 600, fontSize: '1.25rem', marginBottom: '0.25rem' }}>{item.name}</h4>
                         <p style={{ color: '#c9a257', fontWeight: 600, fontSize: '1.1rem', marginBottom: '0.15rem' }}>
-                          R$ {item.price} <span style={{ fontSize: '0.85rem', fontWeight: 400, color: '#7a6a61' }}>por unidade</span>
+                          R$ {item.price} <span style={{ fontSize: '0.975rem', fontWeight: 400, color: '#7a6a61' }}>por unidade</span>
                         </p>
                         {item.quantity > 1 && (
-                          <p style={{ color: '#2a1a12', fontWeight: 700, fontSize: '0.95rem', marginBottom: '0.5rem' }}>
-                            {formatBRL(parsePrice(item.price) * item.quantity)} <span style={{ fontSize: '0.8rem', fontWeight: 400, color: '#7a6a61' }}>({item.quantity}x)</span>
+                          <p style={{ color: '#2a1a12', fontWeight: 700, fontSize: '1rem', marginBottom: '0.5rem' }}>
+                            {formatBRL(parsePrice(item.price) * item.quantity)} <span style={{ fontSize: '0.95rem', fontWeight: 400, color: '#7a6a61' }}>({item.quantity}x)</span>
                           </p>
                         )}
                         <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginTop: '0.5rem' }}>
@@ -248,7 +248,7 @@ export default function CartDrawer() {
                           <button onClick={() => removeFromCart(item.id)} style={{ color: '#e74c3c', background: 'none', border: 'none', cursor: 'pointer', fontSize: '1rem', textDecoration: 'underline' }}>Remover</button>
                         </div>
                         {item.min_batch_size && item.min_batch_size > 1 && (
-                          <div style={{ fontSize: '0.8rem', color: '#c9a257', fontWeight: 600, marginTop: '0.5rem' }}>
+                          <div style={{ fontSize: '0.95rem', color: '#c9a257', fontWeight: 600, marginTop: '0.5rem' }}>
                             Pedido Mínimo: {item.min_batch_size} unidades
                           </div>
                         )}

@@ -41,7 +41,7 @@ export const formatCEP = (v: string) => {
 
 const labelStyle: React.CSSProperties = {
   display: 'block',
-  fontSize: '0.75rem',
+  fontSize: '0.925rem',
   fontWeight: 600,
   color: 'var(--color-primary)',
   marginBottom: '0.4rem',
@@ -130,7 +130,7 @@ export default function AddressFields({ value, onChange, required = false }: Add
             onChange={e => handleCEP(e.target.value)}
             style={inputStyle}
           />
-          <p style={{ fontSize: '0.8rem', marginTop: '0.35rem', minHeight: '1rem', color: lookupState === 'notfound' ? '#b9770e' : '#7a6a61' }}>
+          <p style={{ fontSize: '0.95rem', marginTop: '0.35rem', minHeight: '1rem', color: lookupState === 'notfound' ? '#b9770e' : '#7a6a61' }}>
             {lookupState === 'loading' && 'Buscando endereço...'}
             {lookupState === 'found' && '✓ Endereço encontrado'}
             {lookupState === 'notfound' && 'CEP não encontrado — preencha abaixo'}

@@ -404,7 +404,7 @@ export default function ChefDolly() {
         .cd-wrap { max-width: 1120px; margin: 0 auto; padding: 0 1.25rem; }
         .cd-wrap--narrow { max-width: 760px; }
         .cd-rule { display: block; width: 92px; height: 1px; margin: 1.5rem auto; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
-        .cd-kicker { display: block; text-align: center; color: #9a7a1f; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.24em; text-transform: uppercase; margin-bottom: 0.9rem; }
+        .cd-kicker { display: block; text-align: center; color: #9a7a1f; font-size: 0.94rem; font-weight: 700; letter-spacing: 0.24em; text-transform: uppercase; margin-bottom: 0.9rem; }
         .cd-kicker--gold { color: var(--gold); }
         .cd-h2 { font-family: var(--font-heading); font-size: clamp(1.55rem, 4.4vw, 2.7rem); line-height: 1.18; text-align: center; color: var(--cocoa); margin: 0 auto 1rem; max-width: 18ch; }
         .cd-h2--light { color: var(--cream); max-width: 22ch; }
@@ -416,7 +416,7 @@ export default function ChefDolly() {
 
         /* ── Act labels ───────────────────────────────────────────── */
         .cd-act__label { display: flex; align-items: baseline; gap: 0.85rem; margin-bottom: 1.6rem; }
-        .cd-act__label b { flex: none; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: #9a7a1f; padding: 0.35rem 0.75rem; border: 1px solid rgba(212,175,55,0.55); border-radius: 999px; }
+        .cd-act__label b { flex: none; font-size: 0.92rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: #9a7a1f; padding: 0.35rem 0.75rem; border: 1px solid rgba(212,175,55,0.55); border-radius: 999px; }
         .cd-act__label i { font-style: normal; font-family: var(--font-heading); font-size: clamp(1.15rem, 3vw, 1.6rem); color: var(--cocoa); }
         .cd-act__label i::after { content: ''; display: block; height: 1px; margin-top: 0.4rem; background: linear-gradient(90deg, rgba(212,175,55,0.65), transparent); }
 
@@ -432,27 +432,27 @@ export default function ChefDolly() {
         .cd-hero__poster { position: relative; z-index: 3; transform: rotate(-3.5deg); padding: 10px 10px 0; background: var(--cream); border: 1px solid rgba(212,175,55,0.65); border-radius: 14px; box-shadow: 0 34px 70px rgba(0,0,0,0.6); }
         .cd-hero__poster img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 8px; }
         .cd-hero__plate { display: block; padding: 0.7rem 0.3rem 0.85rem; text-align: center; }
-        .cd-hero__plate b { display: block; font-family: var(--font-heading); font-size: 0.86rem; color: var(--cocoa); line-height: 1.3; text-wrap: balance; }
-        .cd-hero__plate i { display: block; margin-top: 0.3rem; font-style: normal; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #9a7a1f; }
+        .cd-hero__plate b { display: block; font-family: var(--font-heading); font-size: 0.98rem; color: var(--cocoa); line-height: 1.3; text-wrap: balance; }
+        .cd-hero__plate i { display: block; margin-top: 0.3rem; font-style: normal; font-size: 0.9rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #9a7a1f; }
         .cd-hero__chip { position: absolute; width: 40%; aspect-ratio: 1; object-fit: cover; border-radius: 12px; box-shadow: 0 20px 44px rgba(0,0,0,0.6); z-index: 4; }
         .cd-hero__chip--a { top: -7%; right: -20%; transform: rotate(9deg); }
         .cd-hero__chip--b { bottom: 20%; left: -22%; transform: rotate(-8deg); }
         .cd-hero__bill { position: relative; z-index: 6; text-align: center; max-width: 620px; margin: 0 auto; }
-        .cd-hero__presents { display: block; color: rgba(253,250,243,0.75); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.3em; text-transform: uppercase; }
+        .cd-hero__presents { display: block; color: rgba(253,250,243,0.75); font-size: 0.91rem; font-weight: 600; letter-spacing: 0.3em; text-transform: uppercase; }
         .cd-hero__name { font-family: var(--font-heading); font-size: clamp(2.6rem, 8.5vw, 5.4rem); line-height: 0.98; color: var(--cream); margin: 1.1rem 0 1rem; text-shadow: 0 6px 40px rgba(0,0,0,0.65); }
         .cd-hero__roles { display: block; color: var(--gold); font-size: clamp(0.72rem, 1.8vw, 0.85rem); font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; }
         .cd-hero__lead { color: rgba(253,250,243,0.9); font-size: clamp(1rem, 2.2vw, 1.15rem); line-height: 1.85; margin: 0 auto 1.75rem; max-width: 46ch; }
         .cd-hero__lead em { font-style: normal; color: var(--gold); }
         .cd-hero__tag { display: inline-block; padding: 0.6rem 1.35rem; border: 1px solid rgba(212,175,55,0.6); border-radius: 999px; color: var(--gold); font-family: var(--font-heading); font-size: clamp(0.85rem, 2vw, 1rem); }
-        .cd-hero__cue { display: block; margin-top: 2.25rem; color: rgba(253,250,243,0.55); font-size: 0.75rem; letter-spacing: 0.18em; text-transform: uppercase; }
+        .cd-hero__cue { display: block; margin-top: 2.25rem; color: rgba(253,250,243,0.55); font-size: 0.925rem; letter-spacing: 0.18em; text-transform: uppercase; }
 
         /* ── Cast ─────────────────────────────────────────────────── */
         .cd-cast { padding: clamp(3.5rem, 9vw, 6.5rem) 0; background: var(--cream); }
         .cd-cast__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.1rem; }
         .cd-cast__card { position: relative; height: 100%; padding: 2.4rem 1.35rem 1.5rem; background: #fff; border: 1px solid rgba(212,175,55,0.35); border-radius: 16px; box-shadow: 0 10px 30px rgba(42,26,18,0.06); }
-        .cd-cast__num { position: absolute; top: 0.9rem; left: 1.35rem; font-family: var(--font-heading); font-size: 0.95rem; color: var(--gold); letter-spacing: 0.1em; }
+        .cd-cast__num { position: absolute; top: 0.9rem; left: 1.35rem; font-family: var(--font-heading); font-size: 1rem; color: var(--gold); letter-spacing: 0.1em; }
         .cd-cast__card h3 { font-family: var(--font-heading); font-size: 1.1rem; color: var(--cocoa); margin: 0 0 0.55rem; }
-        .cd-cast__card p { margin: 0; color: #5d4c42; font-size: 0.93rem; line-height: 1.75; }
+        .cd-cast__card p { margin: 0; color: #5d4c42; font-size: 1rem; line-height: 1.75; }
 
         /* ── Acts ─────────────────────────────────────────────────── */
         .cd-act { padding: clamp(3.5rem, 9vw, 6rem) 0; }
@@ -480,8 +480,8 @@ export default function ChefDolly() {
         .cd-frame img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; }
         .cd-frame figcaption { padding: 0.85rem 0.4rem 1rem; text-align: center; }
         .cd-frame figcaption b { display: block; font-family: var(--font-heading); font-size: 1rem; color: var(--cocoa); }
-        .cd-frame figcaption span { display: block; margin-top: 0.25rem; font-size: 0.78rem; color: #6d5c50; }
-        .cd-passport { display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.45rem 1rem 0.45rem 0.7rem; border: 1px solid rgba(212,175,55,0.6); border-radius: 999px; background: #fff; color: #7a5a14; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+        .cd-frame figcaption span { display: block; margin-top: 0.25rem; font-size: 0.94rem; color: #6d5c50; }
+        .cd-passport { display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.45rem 1rem 0.45rem 0.7rem; border: 1px solid rgba(212,175,55,0.6); border-radius: 999px; background: #fff; color: #7a5a14; font-size: 0.94rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
         .cd-portrait { max-width: 400px; margin: 0 auto; padding: 10px; background: var(--cream); border: 1px solid rgba(212,175,55,0.5); border-radius: 18px; box-shadow: 0 26px 50px rgba(42,26,18,0.18); transform: rotate(-2deg); }
         .cd-portrait img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 10px; }
 
@@ -496,9 +496,9 @@ export default function ChefDolly() {
         .cd-medal__sig { display: block; margin-top: 1rem; font-family: var(--font-heading); font-size: 1.35rem; color: var(--gold); letter-spacing: 0.04em; }
         .cd-worlds__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.65rem; }
         .cd-worlds__list li { display: grid; grid-template-columns: auto 1fr; column-gap: 0.95rem; align-items: baseline; padding: 0.95rem 1.15rem; background: rgba(255,255,255,0.05); border: 1px solid rgba(212,175,55,0.28); border-left: 3px solid rgba(212,175,55,0.75); border-radius: 12px; }
-        .cd-worlds__n { grid-row: 1 / 3; font-family: var(--font-heading); font-size: 0.9rem; color: var(--gold); }
+        .cd-worlds__n { grid-row: 1 / 3; font-family: var(--font-heading); font-size: 1rem; color: var(--gold); }
         .cd-worlds__list b { font-family: var(--font-heading); font-size: 1.02rem; color: var(--cream); }
-        .cd-worlds__list li > span:last-child { font-size: 0.88rem; line-height: 1.6; color: rgba(253,250,243,0.72); }
+        .cd-worlds__list li > span:last-child { font-size: 0.99rem; line-height: 1.6; color: rgba(253,250,243,0.72); }
         .cd-worlds__end { margin: 2.75rem auto 0; max-width: 40ch; text-align: center; font-family: var(--font-heading); font-size: clamp(1.05rem, 2.8vw, 1.45rem); line-height: 1.5; color: var(--gold); }
 
         /* ── Gallery wall ─────────────────────────────────────────── */
@@ -507,8 +507,8 @@ export default function ChefDolly() {
         .cd-piece { margin: 0; }
         .cd-piece img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 6px; box-shadow: 0 20px 40px rgba(42,26,18,0.2); }
         .cd-piece figcaption { margin-top: 1rem; padding-left: 0.85rem; border-left: 2px solid rgba(212,175,55,0.8); }
-        .cd-piece figcaption b { display: block; font-size: 0.76rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--cocoa); }
-        .cd-piece figcaption span { display: block; margin-top: 0.3rem; font-size: 0.78rem; color: #6d5c50; font-style: italic; }
+        .cd-piece figcaption b { display: block; font-size: 0.93rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--cocoa); }
+        .cd-piece figcaption span { display: block; margin-top: 0.3rem; font-size: 0.94rem; color: #6d5c50; font-style: italic; }
 
         /* ── Curtain ──────────────────────────────────────────────── */
         .cd-end { background: var(--cream); padding: clamp(3.5rem, 9vw, 6.5rem) 0 clamp(4rem, 10vw, 7rem); text-align: center; }
@@ -522,7 +522,7 @@ export default function ChefDolly() {
         .cd-end__doors { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.9rem; text-align: left; }
         .cd-door { display: block; min-height: 44px; padding: 1.1rem 1.25rem; background: #fff; border: 1px solid rgba(212,175,55,0.45); border-radius: 14px; text-decoration: none; box-shadow: 0 8px 22px rgba(42,26,18,0.07); }
         .cd-door b { display: block; font-family: var(--font-heading); font-size: 1rem; color: var(--cocoa); }
-        .cd-door span { display: block; margin-top: 0.3rem; font-size: 0.85rem; color: #6d5c50; line-height: 1.55; }
+        .cd-door span { display: block; margin-top: 0.3rem; font-size: 0.975rem; color: #6d5c50; line-height: 1.55; }
         .cd-door--gold { background: var(--cocoa); border-color: rgba(212,175,55,0.7); }
         .cd-door--gold b { color: var(--gold); }
         .cd-door--gold span { color: rgba(253,250,243,0.8); }
@@ -546,7 +546,7 @@ export default function ChefDolly() {
           .cd-hero__chip { width: 46%; }
           .cd-hero__chip--a { top: -4%; right: -24%; }
           .cd-hero__chip--b { bottom: 26%; left: -24%; }
-          .cd-hero__plate b { font-size: 0.78rem; }
+          .cd-hero__plate b { font-size: 0.94rem; }
           .cd-hero__bill { padding: 0 1.25rem; }
           .cd-hero__cue { margin-top: 1.75rem; }
           .cd-cross, .cd-worlds__grid { grid-template-columns: 1fr; }
@@ -557,8 +557,8 @@ export default function ChefDolly() {
           .cd-worlds__medal { margin-bottom: 1.5rem; }
           .cd-medal { width: min(70%, 210px); }
           .cd-gallery__wall { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
-          .cd-piece figcaption b { font-size: 0.72rem; letter-spacing: 0.1em; }
-          .cd-piece figcaption span { font-size: 0.75rem; }
+          .cd-piece figcaption b { font-size: 0.91rem; letter-spacing: 0.1em; }
+          .cd-piece figcaption span { font-size: 0.925rem; }
         }
 
         @media (max-width: 420px) {

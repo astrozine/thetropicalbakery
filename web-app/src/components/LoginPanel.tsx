@@ -194,7 +194,7 @@ export default function LoginPanel({
       <p style={{ fontSize: '1rem', color: '#2a1a12', fontWeight: 700, marginBottom: '0.35rem' }}>
         {message ?? t.message}
       </p>
-      <p style={{ fontSize: '0.85rem', color: '#7a6a61', marginBottom: '1.25rem' }}>
+      <p style={{ fontSize: '0.975rem', color: '#7a6a61', marginBottom: '1.25rem' }}>
         {subMessage ?? t.subMessage}
       </p>
 
@@ -236,7 +236,7 @@ export default function LoginPanel({
       {oauthMethods.length > 0 && (hasPhone || hasEmail) && (
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', margin: '1.25rem 0 1rem' }}>
           <span style={{ flex: 1, height: '1px', background: '#e8e1d7' }} />
-          <span style={{ fontSize: '0.75rem', color: '#a89a90', textTransform: 'uppercase', letterSpacing: '1px' }}>{t.or}</span>
+          <span style={{ fontSize: '0.925rem', color: '#a89a90', textTransform: 'uppercase', letterSpacing: '1px' }}>{t.or}</span>
           <span style={{ flex: 1, height: '1px', background: '#e8e1d7' }} />
         </div>
       )}
@@ -256,7 +256,7 @@ export default function LoginPanel({
                 background: activeTab === key ? 'rgba(212,175,55,0.12)' : 'transparent',
                 color: activeTab === key ? '#2a1a12' : '#7a6a61',
                 fontWeight: activeTab === key ? 700 : 500,
-                fontSize: '0.85rem',
+                fontSize: '0.975rem',
                 cursor: 'pointer',
               }}
             >
@@ -286,7 +286,7 @@ export default function LoginPanel({
             </div>
           ) : (
             <>
-              <p style={{ fontSize: '0.85rem', color: '#594a42', marginBottom: '0.6rem' }}>
+              <p style={{ fontSize: '0.975rem', color: '#594a42', marginBottom: '0.6rem' }}>
                 {t.codeSent}{' '}
                 <strong className="notranslate" translate="no">{formatBrazilianPhone(phone)}</strong>.
               </p>
@@ -309,7 +309,7 @@ export default function LoginPanel({
               <button
                 type="button"
                 onClick={() => { setCodeSent(false); setCode(''); setError(''); }}
-                style={{ background: 'none', border: 'none', padding: '0.5rem 0 0', color: '#7a6a61', fontSize: '0.8rem', textDecoration: 'underline', cursor: 'pointer' }}
+                style={{ background: 'none', border: 'none', padding: '0.5rem 0 0', color: '#7a6a61', fontSize: '0.95rem', textDecoration: 'underline', cursor: 'pointer' }}
               >
                 {t.otherNumber}
               </button>
@@ -336,7 +336,7 @@ export default function LoginPanel({
               </button>
             </div>
           ) : (
-            <p style={{ fontSize: '0.9rem', color: '#1e5d54', background: 'rgba(46,68,50,0.08)', padding: '0.85rem 1rem', borderRadius: '8px' }}>
+            <p style={{ fontSize: '1rem', color: '#1e5d54', background: 'rgba(46,68,50,0.08)', padding: '0.85rem 1rem', borderRadius: '8px' }}>
               {t.linkSent}
             </p>
           )}
@@ -344,12 +344,12 @@ export default function LoginPanel({
       )}
 
       {error && (
-        <p style={{ color: '#c0392b', fontSize: '0.85rem', marginTop: '0.75rem', textAlign: 'left' }}>
+        <p style={{ color: '#c0392b', fontSize: '0.975rem', marginTop: '0.75rem', textAlign: 'left' }}>
           {error}
         </p>
       )}
 
-      <p className="login-fineprint" style={{ fontSize: '0.75rem', color: '#a89a90', marginTop: '1rem' }}>
+      <p className="login-fineprint" style={{ fontSize: '0.925rem', color: '#a89a90', marginTop: '1rem' }}>
         {t.agree}{' '}
         <Link href="/privacidade" style={{ color: '#a89a90', textDecoration: 'underline' }}>
           {t.privacy}

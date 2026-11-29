@@ -25,7 +25,7 @@ const DATE_KEY = 'checkout_delivery_date';
 
 const parsePrice = (price: string) => parseFloat(price.replace(/[^\d,]/g, '').replace(',', '.')) || 0;
 
-const labelStyle: React.CSSProperties = { display: 'block', fontSize: '0.85rem', fontWeight: 600, color: 'var(--color-primary)', marginBottom: '0.5rem', textTransform: 'uppercase', letterSpacing: '1px' };
+const labelStyle: React.CSSProperties = { display: 'block', fontSize: '0.975rem', fontWeight: 600, color: 'var(--color-primary)', marginBottom: '0.5rem', textTransform: 'uppercase', letterSpacing: '1px' };
 const inputStyle: React.CSSProperties = { width: '100%', padding: '1rem', border: '1px solid rgba(212,175,55,0.5)', borderRadius: '8px', backgroundColor: 'rgba(255,255,255,0.7)', fontFamily: 'var(--font-body)', outline: 'none' };
 
 type PayMethod = 'pix' | 'card' | 'paypal' | 'stripe';
@@ -381,14 +381,14 @@ export default function CheckoutPage() {
         {/* Progress Steps */}
         <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '1rem', marginBottom: '3rem' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-            <div style={{ width: '2rem', height: '2rem', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 'bold', fontSize: '0.9rem', backgroundColor: step === 1 ? 'var(--color-secondary)' : 'var(--color-primary)', color: '#fff' }}>1</div>
+            <div style={{ width: '2rem', height: '2rem', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 'bold', fontSize: '1rem', backgroundColor: step === 1 ? 'var(--color-secondary)' : 'var(--color-primary)', color: '#fff' }}>1</div>
             <span style={{ fontWeight: 'bold', color: step === 1 ? 'var(--color-secondary)' : 'var(--color-primary)' }}>Dados</span>
           </div>
           <div style={{ height: '2px', width: '4rem', backgroundColor: '#e5e7eb', overflow: 'hidden' }}>
             <div style={{ height: '100%', backgroundColor: 'var(--color-secondary)', transition: 'width 0.5s', width: step === 2 ? '100%' : '0%' }}></div>
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-            <div style={{ width: '2rem', height: '2rem', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 'bold', fontSize: '0.9rem', backgroundColor: step === 2 ? 'var(--color-secondary)' : '#e5e7eb', color: step === 2 ? '#fff' : '#9ca3af' }}>2</div>
+            <div style={{ width: '2rem', height: '2rem', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 'bold', fontSize: '1rem', backgroundColor: step === 2 ? 'var(--color-secondary)' : '#e5e7eb', color: step === 2 ? '#fff' : '#9ca3af' }}>2</div>
             <span style={{ fontWeight: 'bold', color: step === 2 ? 'var(--color-secondary)' : '#9ca3af' }}>Pagamento</span>
           </div>
         </div>
@@ -414,28 +414,28 @@ export default function CheckoutPage() {
                     <div style={{ width: '4rem', height: '4rem', borderRadius: '8px', overflow: 'hidden', border: '1px solid rgba(212,175,55,0.3)', position: 'relative', flexShrink: 0 }}>
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img src={item.image} alt={item.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-                      <span style={{ position: 'absolute', top: '-4px', right: '-4px', backgroundColor: 'var(--color-primary)', color: 'white', fontSize: '0.75rem', width: '1.2rem', height: '1.2rem', display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: '50%', fontWeight: 'bold' }}>{item.quantity}</span>
+                      <span style={{ position: 'absolute', top: '-4px', right: '-4px', backgroundColor: 'var(--color-primary)', color: 'white', fontSize: '0.925rem', width: '1.2rem', height: '1.2rem', display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: '50%', fontWeight: 'bold' }}>{item.quantity}</span>
                     </div>
                     <div style={{ flexGrow: 1 }}>
-                      <p style={{ fontWeight: 600, color: 'var(--color-text)', fontSize: '0.9rem', lineHeight: 1.2, marginBottom: '0.2rem' }}>{item.name}</p>
-                      <p style={{ fontWeight: 'bold', color: 'var(--color-primary)', fontSize: '0.9rem' }}>{formatBRL(parsePrice(item.price) * item.quantity)}</p>
+                      <p style={{ fontWeight: 600, color: 'var(--color-text)', fontSize: '1rem', lineHeight: 1.2, marginBottom: '0.2rem' }}>{item.name}</p>
+                      <p style={{ fontWeight: 'bold', color: 'var(--color-primary)', fontSize: '1rem' }}>{formatBRL(parsePrice(item.price) * item.quantity)}</p>
                     </div>
                   </div>
                 ))}
               </div>
 
               <div style={{ marginTop: '1.5rem', paddingTop: '1.5rem', borderTop: '1px solid rgba(212,175,55,0.3)', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.9rem', color: '#555' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '1rem', color: '#555' }}>
                   <span>Subtotal</span>
                   <span>{formatBRL(shownSubtotal)}</span>
                 </div>
                 {shownDiscount > 0 && (
-                  <div style={{ display: 'flex', justifyContent: 'space-between', gap: '1rem', fontSize: '0.9rem', color: '#1e6b3c', fontWeight: 600 }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', gap: '1rem', fontSize: '1rem', color: '#1e6b3c', fontWeight: 600 }}>
                     <span>🎁 {BOOK_PERK.line}</span>
                     <span>-{formatBRL(shownDiscount)}</span>
                   </div>
                 )}
-                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.9rem', color: '#555' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '1rem', color: '#555' }}>
                   <span>{shownIsPickup ? 'Retirada' : 'Entrega'}</span>
                   <span style={{ color: 'var(--color-secondary)', fontWeight: 'bold' }}>
                     {shownIsPickup ? 'Retirada (grátis)' : shownIsBox ? (shownFee === 0 ? 'Grátis' : formatBRL(shownFee)) : 'A combinar'}
@@ -481,7 +481,7 @@ export default function CheckoutPage() {
                       <label style={labelStyle}>Como você quer receber?</label>
                       <FulfillmentPicker value={fulfillment} onChange={v => { setFulfillment(v); setError(''); }} />
                       {isPickup && (
-                        <p style={{ fontSize: '0.82rem', color: '#7a6a61', marginTop: '0.6rem', lineHeight: 1.6 }}>
+                        <p style={{ fontSize: '0.96rem', color: '#7a6a61', marginTop: '0.6rem', lineHeight: 1.6 }}>
                           Por segurança, o endereço não fica público: depois que confirmarmos o seu Pix, ele aparece em <strong>Minha Conta</strong>, junto com o dia da retirada. Por isso a retirada pede que você esteja com a conta ativa (acima).
                         </p>
                       )}
@@ -508,7 +508,7 @@ export default function CheckoutPage() {
 
                   <div>
                     <label style={labelStyle}>Restrições Alimentares</label>
-                    <p style={{ fontSize: '0.85rem', color: '#7a6a61', lineHeight: 1.65, margin: '-0.25rem 0 0.85rem' }}>
+                    <p style={{ fontSize: '0.975rem', color: '#7a6a61', lineHeight: 1.65, margin: '-0.25rem 0 0.85rem' }}>
                       Quanto mais você contar, melhor a gente cuida de você: conferimos cada doce contra a sua lista
                       e só te avisamos das novidades que combinam com o seu jeito de comer.
                     </p>
@@ -531,7 +531,7 @@ export default function CheckoutPage() {
                         <label style={labelStyle}>{isPickup ? 'Quando você quer retirar sua caixa?' : 'Quando você quer receber sua caixa?'}</label>
                         <DeliveryCalendar value={formData.date} onChange={setDate} windows={boxWindows} fulfillment={fulfillment}
                           title={isPickup ? 'Dia da retirada' : 'Dia da entrega'} />
-                        <p style={{ fontSize: '0.82rem', color: '#7a6a61', marginTop: '0.6rem', lineHeight: 1.6 }}>
+                        <p style={{ fontSize: '0.96rem', color: '#7a6a61', marginTop: '0.6rem', lineHeight: 1.6 }}>
                           🧊 Vai guardar para depois? No freezer os doces ficam ótimos por até {FREEZER_WEEKS} semanas.{' '}
                           <Link href={CARE_PATH} target="_blank" style={{ color: '#a8843f', fontWeight: 600 }}>Como guardar</Link>
                         </p>
@@ -546,12 +546,12 @@ export default function CheckoutPage() {
                           onChange={e => setDate(e.target.value)}
                           style={inputStyle}
                         />
-                        <p style={{ fontSize: '0.8rem', color: '#7a6a61', marginTop: '0.5rem', lineHeight: 1.6 }}>
+                        <p style={{ fontSize: '0.95rem', color: '#7a6a61', marginTop: '0.5rem', lineHeight: 1.6 }}>
                           Encomendas do Menu de Eventos precisam de pelo menos 3 dias. Confirmamos a data e os detalhes com você pelo WhatsApp.
                         </p>
                       </>
                     )}
-                    {error && <p style={{ color: '#c0392b', fontSize: '0.9rem', marginTop: '0.75rem' }}>{error}</p>}
+                    {error && <p style={{ color: '#c0392b', fontSize: '1rem', marginTop: '0.75rem' }}>{error}</p>}
                   </div>
                 </div>
 
@@ -577,7 +577,7 @@ export default function CheckoutPage() {
                             >
                               <span style={{ fontSize: '1.4rem' }} aria-hidden>{emoji}</span>{' '}
                               <strong>{title}</strong>
-                              <span style={{ display: 'block', fontSize: '0.8rem', color: '#7a6a61', marginTop: '0.2rem' }}>{hint}</span>
+                              <span style={{ display: 'block', fontSize: '0.95rem', color: '#7a6a61', marginTop: '0.2rem' }}>{hint}</span>
                             </button>
                           );
                         })}
@@ -590,7 +590,7 @@ export default function CheckoutPage() {
                         ? (payMethod === 'pix' ? 'Gerando seu Pix...' : 'Abrindo o pagamento...')
                         : payMethod === 'card' ? 'Pagar com cartão ➔' : payMethod === 'paypal' ? 'Pagar com PayPal ➔' : payMethod === 'stripe' ? 'Pagar com cartão internacional ➔' : 'Continuar para Pagamento ➔'}
                     </button>
-                    <p style={{ fontSize: '0.75rem', color: '#888', marginTop: '1rem' }}>
+                    <p style={{ fontSize: '0.925rem', color: '#888', marginTop: '1rem' }}>
                       🔒 {payMethod === 'pix' ? 'Pagamento 100% seguro via Pix' : payMethod === 'card' ? 'Pagamento seguro pelo Mercado Pago — não guardamos os dados do seu cartão' : payMethod === 'stripe' ? 'Pagamento seguro pela Stripe, cobrado em reais (seu banco converte) — não guardamos os dados do seu cartão' : 'Pagamento seguro pelo PayPal — não guardamos os dados do seu cartão'}
                     </p>
                   </div>
@@ -609,7 +609,7 @@ export default function CheckoutPage() {
                   <div style={{ margin: '0 auto 2rem', maxWidth: '440px', padding: '1rem 1.25rem', borderRadius: '16px', background: 'linear-gradient(135deg, #2a1a12 0%, #5a3d2e 100%)', color: '#faf5ec', textAlign: 'left', display: 'flex', gap: '1rem', alignItems: 'center' }}>
                     <span style={{ fontSize: '2rem' }} aria-hidden>🎉</span>
                     <div>
-                      <p style={{ fontSize: '0.75rem', letterSpacing: '0.14em', textTransform: 'uppercase', color: '#ffd166', fontWeight: 700 }}>{placed.isPickup ? 'Sua caixa fica pronta para retirada' : 'Sua caixa chega'}</p>
+                      <p style={{ fontSize: '0.925rem', letterSpacing: '0.14em', textTransform: 'uppercase', color: '#ffd166', fontWeight: 700 }}>{placed.isPickup ? 'Sua caixa fica pronta para retirada' : 'Sua caixa chega'}</p>
                       <p style={{ fontFamily: 'var(--font-heading)', fontSize: '1.15rem' }}>
                         {new Date(placed.date + 'T00:00:00').toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' })}
                       </p>
@@ -618,7 +618,7 @@ export default function CheckoutPage() {
                 )}
 
                 {placed?.isPickup && (
-                  <p style={{ margin: '-0.75rem auto 2rem', maxWidth: '440px', fontSize: '0.9rem', lineHeight: 1.7, color: '#594a42' }}>
+                  <p style={{ margin: '-0.75rem auto 2rem', maxWidth: '440px', fontSize: '1rem', lineHeight: 1.7, color: '#594a42' }}>
                     🔒 O endereço para retirada aparece em <Link href="/minha-conta" style={{ color: '#a8843f', fontWeight: 700, textDecoration: 'underline' }}>Minha Conta</Link> assim que confirmarmos o seu Pix.
                   </p>
                 )}
@@ -628,19 +628,19 @@ export default function CheckoutPage() {
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={pixQR} alt="QR Code Pix" style={{ width: '220px', height: '220px', objectFit: 'contain' }} />
                   </div>
-                  <p style={{ fontSize: '0.85rem', fontWeight: 500, color: '#666' }}>Abra o app do seu banco e escaneie o QR Code acima</p>
+                  <p style={{ fontSize: '0.975rem', fontWeight: 500, color: '#666' }}>Abra o app do seu banco e escaneie o QR Code acima</p>
                 </div>
 
                 <div style={{ maxWidth: '400px', margin: '0 auto', marginBottom: '1.5rem' }}>
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.5rem' }}>
-                    <span style={{ fontSize: '0.85rem', fontWeight: 'bold', color: 'var(--color-primary)' }}>Pix Copia e Cola</span>
+                    <span style={{ fontSize: '0.975rem', fontWeight: 'bold', color: 'var(--color-primary)' }}>Pix Copia e Cola</span>
                   </div>
                   <div style={{ display: 'flex', alignItems: 'center', backgroundColor: 'rgba(255,255,255,0.8)', border: '1px solid rgba(212,175,55,0.5)', borderRadius: '8px', padding: '0.5rem', position: 'relative' }}>
-                    <div style={{ whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', color: '#666', fontSize: '0.85rem', paddingLeft: '0.5rem', paddingRight: '1rem', width: '100%' }}>{pixPayload}</div>
+                    <div style={{ whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', color: '#666', fontSize: '0.975rem', paddingLeft: '0.5rem', paddingRight: '1rem', width: '100%' }}>{pixPayload}</div>
                     <button
                       onClick={copyPix}
                       className="btn"
-                      style={{ padding: '0.75rem 1rem', minWidth: '130px', fontSize: '0.8rem', borderRadius: '6px', backgroundColor: copied ? '#1e5d54' : 'var(--color-primary)', color: 'white' }}
+                      style={{ padding: '0.75rem 1rem', minWidth: '130px', fontSize: '0.95rem', borderRadius: '6px', backgroundColor: copied ? '#1e5d54' : 'var(--color-primary)', color: 'white' }}
                     >
                       {copied ? '✅ Copiado!' : 'Copiar Código'}
                     </button>
@@ -652,7 +652,7 @@ export default function CheckoutPage() {
                 </a>
 
                 <div style={{ marginTop: '2rem', paddingTop: '1.5rem', borderTop: '1px solid rgba(212,175,55,0.3)' }}>
-                  <p style={{ fontSize: '0.85rem', color: 'var(--color-text)', backgroundColor: 'rgba(212,175,55,0.1)', padding: '1rem', borderRadius: '8px', border: '1px solid rgba(212,175,55,0.2)' }}>
+                  <p style={{ fontSize: '0.975rem', color: 'var(--color-text)', backgroundColor: 'rgba(212,175,55,0.1)', padding: '1rem', borderRadius: '8px', border: '1px solid rgba(212,175,55,0.2)' }}>
                     💡 <strong>Atenção:</strong> Seu pedido só começará a ser produzido após a confirmação do pagamento pelo banco.
                   </p>
                 </div>

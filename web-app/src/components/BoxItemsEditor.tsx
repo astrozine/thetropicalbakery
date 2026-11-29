@@ -20,11 +20,11 @@ function MenuLink({ item, onChange }: { item: BoxItem; onChange: (i: BoxItem) =>
   if (item.treat_id) {
     return (
       <div style={{ background: '#f0faf4', border: '1px solid #b7e1c6', borderRadius: '10px', padding: '0.85rem 1rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
-        <span style={{ color: '#1e6b3c', fontSize: '0.88rem', lineHeight: 1.5 }}>
+        <span style={{ color: '#1e6b3c', fontSize: '0.99rem', lineHeight: 1.5 }}>
           🔗 <strong>Este doce está no Menu de Eventos.</strong> Ao salvar a caixa, foto, descrição, ingredientes e alérgenos são atualizados nos dois lugares.
         </span>
         <button type="button" onClick={() => onChange({ ...item, treat_id: null })}
-          style={{ border: '1px solid #b7e1c6', background: '#fff', color: '#1e6b3c', borderRadius: '6px', padding: '0.35rem 0.8rem', fontSize: '0.8rem', cursor: 'pointer' }}>
+          style={{ border: '1px solid #b7e1c6', background: '#fff', color: '#1e6b3c', borderRadius: '6px', padding: '0.35rem 0.8rem', fontSize: '0.95rem', cursor: 'pointer' }}>
           Desvincular
         </button>
       </div>
@@ -32,28 +32,28 @@ function MenuLink({ item, onChange }: { item: BoxItem; onChange: (i: BoxItem) =>
   }
   return (
     <div style={{ border: '1px dashed #dfe4ea', borderRadius: '10px', padding: '0.85rem 1rem' }}>
-      <label style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', cursor: 'pointer', fontWeight: 'bold', color: '#2c3e50', fontSize: '0.92rem' }}>
+      <label style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', cursor: 'pointer', fontWeight: 'bold', color: '#2c3e50', fontSize: '1rem' }}>
         <input type="checkbox" checked={!!item.add_to_menu} onChange={e => onChange({ ...item, add_to_menu: e.target.checked, menu_price: item.menu_price ?? 0, menu_min_batch: item.menu_min_batch ?? 10, menu_batch_multiplier: item.menu_batch_multiplier ?? 10 })}
           style={{ width: '18px', height: '18px' }} />
         Também adicionar este doce ao Menu de Eventos
       </label>
       {item.add_to_menu && !(item.menu_price && item.menu_price > 0) && (
-        <p style={{ fontSize: '0.8rem', color: '#8a5a00', margin: '0.6rem 0 0', lineHeight: 1.5 }}>
+        <p style={{ fontSize: '0.95rem', color: '#8a5a00', margin: '0.6rem 0 0', lineHeight: 1.5 }}>
           Sem preço, ele entra no Menu de Eventos <strong>escondido</strong> (&quot;Fora do menu&quot;). Coloque o preço aqui ou lá para ele aparecer.
         </p>
       )}
       {item.add_to_menu && (
         <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap', marginTop: '0.8rem' }}>
           <div style={{ flex: '1 1 120px' }}>
-            <label style={{ ...labelStyle, fontSize: '0.8rem' }}>Preço unitário (R$)</label>
+            <label style={{ ...labelStyle, fontSize: '0.95rem' }}>Preço unitário (R$)</label>
             <input type="number" step="0.01" min="0" value={item.menu_price || ''} onChange={e => onChange({ ...item, menu_price: parseFloat(e.target.value) || 0 })} style={fieldStyle} />
           </div>
           <div style={{ flex: '1 1 120px' }}>
-            <label style={{ ...labelStyle, fontSize: '0.8rem' }}>Pedido mínimo (un.)</label>
+            <label style={{ ...labelStyle, fontSize: '0.95rem' }}>Pedido mínimo (un.)</label>
             <input type="number" min="1" value={item.menu_min_batch || ''} onChange={e => onChange({ ...item, menu_min_batch: parseInt(e.target.value) || 1 })} style={fieldStyle} />
           </div>
           <div style={{ flex: '1 1 120px' }}>
-            <label style={{ ...labelStyle, fontSize: '0.8rem' }}>Aumenta de quanto em quanto</label>
+            <label style={{ ...labelStyle, fontSize: '0.95rem' }}>Aumenta de quanto em quanto</label>
             <input type="number" min="1" value={item.menu_batch_multiplier || ''} onChange={e => onChange({ ...item, menu_batch_multiplier: parseInt(e.target.value) || 1 })} style={fieldStyle} />
           </div>
         </div>
@@ -83,7 +83,7 @@ function ItemEditor({ item, onChange }: { item: BoxItem; onChange: (i: BoxItem) 
       <div>
         <label style={labelStyle}>Nome do doce ✨</label>
         <input type="text" value={item.name} onChange={e => onChange({ ...item, name: e.target.value })} placeholder="Um apelido divertido. Ex: Sol de Abacaxi, Zebra Cítrica" style={fieldStyle} />
-        <p style={{ fontSize: '0.78rem', color: '#95a5a6', marginTop: '0.3rem' }}>Aparece numa caixinha dourada no site, em cima da descrição.</p>
+        <p style={{ fontSize: '0.94rem', color: '#95a5a6', marginTop: '0.3rem' }}>Aparece numa caixinha dourada no site, em cima da descrição.</p>
       </div>
       <EmojiField emoji={item.emoji} onChange={emoji => onChange({ ...item, emoji })} />
       <div>
@@ -122,9 +122,9 @@ function MenuPicker({ inBox, onPick, onClose }: { inBox: Set<string>; onPick: (t
         <button type="button" onClick={onClose} style={{ marginLeft: 'auto', border: 'none', background: '#ecf0f1', borderRadius: '6px', padding: '0.35rem 0.9rem', cursor: 'pointer' }}>Fechar</button>
       </div>
       <input type="text" value={query} onChange={e => setQuery(e.target.value)} placeholder="Buscar pelo nome…" style={{ ...fieldStyle, marginBottom: '0.8rem' }} />
-      {error && <p style={{ color: '#c0392b', fontSize: '0.9rem' }}>{error}</p>}
-      {!treats && !error && <p style={{ color: '#7f8c8d', fontSize: '0.9rem' }}>Carregando…</p>}
-      {treats && shown.length === 0 && <p style={{ color: '#7f8c8d', fontSize: '0.9rem' }}>Nenhum doce encontrado.</p>}
+      {error && <p style={{ color: '#c0392b', fontSize: '1rem' }}>{error}</p>}
+      {!treats && !error && <p style={{ color: '#7f8c8d', fontSize: '1rem' }}>Carregando…</p>}
+      {treats && shown.length === 0 && <p style={{ color: '#7f8c8d', fontSize: '1rem' }}>Nenhum doce encontrado.</p>}
       <div style={{ display: 'grid', gap: '0.5rem', maxHeight: '340px', overflowY: 'auto' }}>
         {shown.map(t => {
           const added = inBox.has(t.id);
@@ -142,11 +142,11 @@ function MenuPicker({ inBox, onPick, onClose }: { inBox: Set<string>; onPick: (t
                 : <span style={{ width: '48px', height: '48px', borderRadius: '8px', background: '#f5efe2', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.4rem', flexShrink: 0 }}>{t.emoji || '🍫'}</span>}
               <span style={{ flex: 1, minWidth: 0 }}>
                 <strong style={{ color: '#2c3e50', display: 'block' }}>{t.name}</strong>
-                <span style={{ fontSize: '0.78rem', color: '#95a5a6' }}>
+                <span style={{ fontSize: '0.94rem', color: '#95a5a6' }}>
                   {t.is_available ? 'No menu agora' : 'Fora do menu (anterior)'} · {(t.ingredients || []).length} ingredientes · {(t.contains || []).length} alérgenos
                 </span>
               </span>
-              <span style={{ color: added ? '#27ae60' : '#c9a257', fontWeight: 'bold', fontSize: '0.85rem' }}>{added ? 'Na caixa ✓' : '+ Adicionar'}</span>
+              <span style={{ color: added ? '#27ae60' : '#c9a257', fontWeight: 'bold', fontSize: '0.975rem' }}>{added ? 'Na caixa ✓' : '+ Adicionar'}</span>
             </button>
           );
         })}
@@ -188,7 +188,7 @@ export default function BoxItemsEditor({ items, onChange }: Props) {
     <div>
       {items.length > 0 && (
         // What the customer sees at the order form with this many treats (src/lib/boxPicks.ts).
-        <p style={{ fontSize: '0.85rem', color: '#5d6d7e', background: '#fff8e6', border: '1px solid #f0dca0', borderRadius: '10px', padding: '0.6rem 0.9rem', marginBottom: '0.75rem', lineHeight: 1.5 }}>
+        <p style={{ fontSize: '0.975rem', color: '#5d6d7e', background: '#fff8e6', border: '1px solid #f0dca0', borderRadius: '10px', padding: '0.6rem 0.9rem', marginBottom: '0.75rem', lineHeight: 1.5 }}>
           Com {items.length} {items.length === 1 ? 'doce' : 'doces'}: {TREAT_COUNTS.map(n => `caixa de ${n} = ${planCaption(boxPlan(items.length, n))}`).join(' · ')}.
           {boxPlan(items.length, 4).picks > 0 && ' Para a caixa de 4 ser a completa, coloque 4 doces.'}
         </p>
@@ -207,7 +207,7 @@ export default function BoxItemsEditor({ items, onChange }: Props) {
                     : <span style={{ width: '44px', height: '44px', borderRadius: '8px', background: '#f5efe2', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.4rem', flexShrink: 0 }}>{item.emoji}</span>}
                   <span style={{ minWidth: 0 }}>
                     <strong style={{ color: '#2c3e50' }}>{idx + 1}. {item.name || 'Doce sem nome'}{item.treat_id ? ' 🔗' : ''}</strong>
-                    <span style={{ display: 'block', fontSize: '0.78rem', color: '#95a5a6' }}>
+                    <span style={{ display: 'block', fontSize: '0.94rem', color: '#95a5a6' }}>
                       {item.ingredients.length} ingredientes · {item.contains.length} alérgenos{item.treat_id ? ' · no Menu de Eventos' : ''}
                     </span>
                   </span>

@@ -23,7 +23,7 @@ export default function SunbakedLetters({ tone = 'light' }: { tone?: 'light' | '
         boxShadow: dark ? '0 16px 40px rgba(0,0,0,0.25)' : '0 8px 24px rgba(42,26,18,0.08)',
       }}
     >
-      <p style={{ fontSize: '0.8rem', letterSpacing: '0.2em', textTransform: 'uppercase', fontWeight: 700, color: dark ? '#ffd166' : '#a8843f', marginBottom: '0.6rem' }}>
+      <p style={{ fontSize: '0.95rem', letterSpacing: '0.2em', textTransform: 'uppercase', fontWeight: 700, color: dark ? '#ffd166' : '#a8843f', marginBottom: '0.6rem' }}>
         Para ir mais fundo
       </p>
       <h3 style={{ fontFamily: 'var(--font-heading)', fontSize: 'clamp(1.5rem, 4vw, 2.1rem)', color: dark ? '#faf5ec' : '#2a1a12', lineHeight: 1.15, marginBottom: '0.75rem' }}>
@@ -36,7 +36,7 @@ export default function SunbakedLetters({ tone = 'light' }: { tone?: 'light' | '
       </p>
       <a
         {...linkProps}
-        style={{ display: 'inline-block', background: '#c9a257', color: '#2a1a12', padding: '0.85rem 1.8rem', borderRadius: '999px', fontWeight: 700, fontSize: '0.95rem' }}
+        style={{ display: 'inline-block', background: '#c9a257', color: '#2a1a12', padding: '0.85rem 1.8rem', borderRadius: '999px', fontWeight: 700, fontSize: '1rem' }}
       >
         Conhecer no Substack ↗
       </a>
@@ -54,7 +54,7 @@ const NOTE_COPY = {
 export function SunbakedLettersNote({ dark = false, locale = 'pt' }: { dark?: boolean; locale?: 'pt' | 'en' | 'es' }) {
   const t = NOTE_COPY[locale] ?? NOTE_COPY.pt;
   return (
-    <p style={{ fontSize: '0.88rem', lineHeight: 1.7, color: dark ? 'rgba(253,250,243,0.8)' : '#7a6a61', marginTop: '1.5rem' }}>
+    <p style={{ fontSize: '0.99rem', lineHeight: 1.7, color: dark ? 'rgba(253,250,243,0.8)' : '#7a6a61', marginTop: '1.5rem' }}>
       {t.lead}{' '}
       <a {...linkProps} style={{ color: dark ? '#ffd166' : '#a8843f', fontWeight: 700, textDecoration: 'underline' }}>
         Sunbaked Letters ↗

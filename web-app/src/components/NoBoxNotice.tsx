@@ -46,11 +46,11 @@ const HERO_CSS = `
 .nbn-a{left:2%;top:0;width:56%;aspect-ratio:3/4;transform:rotate(-4deg);z-index:1}
 .nbn-b{right:2%;bottom:14%;width:44%;aspect-ratio:3/4;transform:rotate(5deg);z-index:2}
 .nbn-tag{position:absolute;left:-6%;bottom:-7%;width:44%;min-width:96px;background:#d9b382;background-image:linear-gradient(160deg,#e3c194,#c99f68);color:#2a1a12;text-align:center;padding:1.1rem .4rem .6rem;clip-path:polygon(14% 0,86% 0,100% 16%,100% 100%,0 100%,0 16%);transform:rotate(-6deg);box-shadow:0 6px 14px rgba(0,0,0,.35);display:flex;flex-direction:column;gap:.1rem}
-.nbn-tag small{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;font-weight:700}
+.nbn-tag small{font-size:0.925rem;letter-spacing:.08em;text-transform:uppercase;font-weight:700}
 .nbn-tag strong{font-family:var(--font-heading);font-size:1.35rem;line-height:1.1}
 .nbn-hole{position:absolute;top:.35rem;left:50%;width:9px;height:9px;margin-left:-4.5px;border-radius:50%;background:#2a1a12;opacity:.75}
-.nbn-ribbon{position:absolute;top:12px;right:-8px;background:#c9a257;color:#2a1a12;font-weight:800;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;padding:.3rem .8rem;border-radius:4px 0 0 4px;box-shadow:0 4px 10px rgba(0,0,0,.35)}
-.nbn-pill{position:absolute;left:50%;bottom:-2%;transform:translateX(-50%);z-index:3;white-space:nowrap;background:rgba(43,29,22,.92);color:#c9a257;border:1px solid rgba(212,175,55,.6);border-radius:999px;padding:.4rem .95rem;font-size:.78rem;font-weight:700}
+.nbn-ribbon{position:absolute;top:12px;right:-8px;background:#c9a257;color:#2a1a12;font-weight:800;font-size:0.925rem;letter-spacing:.14em;text-transform:uppercase;padding:.3rem .8rem;border-radius:4px 0 0 4px;box-shadow:0 4px 10px rgba(0,0,0,.35)}
+.nbn-pill{position:absolute;left:50%;bottom:-2%;transform:translateX(-50%);z-index:3;white-space:nowrap;background:rgba(43,29,22,.92);color:#c9a257;border:1px solid rgba(212,175,55,.6);border-radius:999px;padding:.4rem .95rem;font-size:0.94rem;font-weight:700}
 @media (min-width:900px){
   .nbn-grid{grid-template-columns:1.05fr .95fr}
   .nbn-copy{text-align:left;margin:0;max-width:none}
@@ -76,7 +76,7 @@ export default function NoBoxNotice({ variant = 'page', photos = [] }: { variant
   if (variant === 'card') {
     return (
       <div style={{ padding: 'clamp(1.5rem, 5vw, 3rem) clamp(1rem, 4vw, 2rem)', background: 'white', borderRadius: '24px', boxShadow: '0 10px 30px rgba(42, 26, 18, 0.05)', textAlign: 'center' }}>
-        <span style={{ display: 'inline-block', color: '#a8843f', letterSpacing: '0.18em', textTransform: 'uppercase', fontSize: '0.75rem', fontWeight: 700, marginBottom: '0.75rem' }}>
+        <span style={{ display: 'inline-block', color: '#a8843f', letterSpacing: '0.18em', textTransform: 'uppercase', fontSize: '0.925rem', fontWeight: 700, marginBottom: '0.75rem' }}>
           Caixa de Degustação
         </span>
         <h2 data-sign-top="⏳" style={{ fontFamily: 'var(--font-heading)', color: '#2a1a12', fontSize: 'clamp(1.4rem, 5vw, 2rem)', lineHeight: 1.2, margin: '0 auto 0.9rem', maxWidth: '560px' }}>
@@ -100,7 +100,7 @@ export default function NoBoxNotice({ variant = 'page', photos = [] }: { variant
         <div className="nbn-grid">
           <WaitingBoxes photos={photos} />
           <div className="nbn-copy">
-          <span style={{ display: 'inline-block', border: '1px solid rgba(212,175,55,0.6)', color: '#c9a257', padding: '0.35rem 1rem', borderRadius: '999px', fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.16em', marginBottom: '1.25rem' }}>
+          <span style={{ display: 'inline-block', border: '1px solid rgba(212,175,55,0.6)', color: '#c9a257', padding: '0.35rem 1rem', borderRadius: '999px', fontSize: '0.925rem', textTransform: 'uppercase', letterSpacing: '0.16em', marginBottom: '1.25rem' }}>
             Caixa de Degustação
           </span>
 
@@ -118,16 +118,16 @@ export default function NoBoxNotice({ variant = 'page', photos = [] }: { variant
             <p style={{ color: '#c9a257', fontWeight: 800, fontSize: '1.05rem', marginBottom: '0.4rem', textAlign: 'center' }}>
               🥇 Quer ser a primeira pessoa da fila?
             </p>
-            <p style={{ color: 'rgba(253,250,243,0.9)', fontSize: '0.95rem', lineHeight: 1.7, textAlign: 'center', marginBottom: '1.25rem' }}>
+            <p style={{ color: 'rgba(253,250,243,0.9)', fontSize: '1rem', lineHeight: 1.7, textAlign: 'center', marginBottom: '1.25rem' }}>
               Como ainda não há nada marcado, você pode entrar na fila de espera. Quando a próxima caixa for aberta, avisamos você antes de todo mundo.
             </p>
             <WaitlistCapture plain heading={WAIT_HEADING} subheading="Deixe seu nome e WhatsApp. Não enviamos nada além do aviso da próxima edição." />
           </div>
 
-          <p style={{ color: 'rgba(253,250,243,0.75)', fontSize: '0.92rem', lineHeight: 1.7, margin: '1.5rem 0 0.9rem' }}>
+          <p style={{ color: 'rgba(253,250,243,0.75)', fontSize: '1rem', lineHeight: 1.7, margin: '1.5rem 0 0.9rem' }}>
             Prefere não depender de lote? Assinantes recebem uma caixa toda semana, com prioridade nas edições limitadas.
           </p>
-          <Link href="/assinatura" style={{ display: 'inline-block', background: 'transparent', color: '#c9a257', border: '1px solid #c9a257', padding: '0.85rem 1.8rem', borderRadius: '10px', textDecoration: 'none', fontWeight: 700, fontSize: '0.98rem' }}>
+          <Link href="/assinatura" style={{ display: 'inline-block', background: 'transparent', color: '#c9a257', border: '1px solid #c9a257', padding: '0.85rem 1.8rem', borderRadius: '10px', textDecoration: 'none', fontWeight: 700, fontSize: '1rem' }}>
             Ver a assinatura semanal
           </Link>
 

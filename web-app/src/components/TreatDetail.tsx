@@ -137,7 +137,7 @@ export default function TreatDetail({ item, picked = false, onTogglePick, onAdd,
           </h3>
 
           {raw && (
-            <p style={{ background: '#eef5e8', color: '#3f5e2c', borderRadius: '10px', padding: '0.6rem 0.85rem', fontSize: '0.9rem', lineHeight: 1.5, marginBottom: '1rem' }}>
+            <p style={{ background: '#eef5e8', color: '#3f5e2c', borderRadius: '10px', padding: '0.6rem 0.85rem', fontSize: '1rem', lineHeight: 1.5, marginBottom: '1rem' }}>
               <strong>{RAW.emoji} {RAW.label}:</strong> {RAW.hint}.
             </p>
           )}
@@ -153,7 +153,7 @@ export default function TreatDetail({ item, picked = false, onTogglePick, onAdd,
           )}
 
           {(item.min_batch_size && item.min_batch_size > 1) ? (
-            <div style={{ fontSize: '0.9rem', color: '#7f8c8d', background: '#f8f9fa', padding: '1rem', borderRadius: '8px', marginBottom: '1.5rem' }}>
+            <div style={{ fontSize: '1rem', color: '#7f8c8d', background: '#f8f9fa', padding: '1rem', borderRadius: '8px', marginBottom: '1.5rem' }}>
               <div style={{ marginBottom: '0.5rem' }}><strong>Pedido mínimo:</strong> {item.min_batch_size} unidades</div>
               <div><strong>Tamanho do lote:</strong> múltiplos de {item.batch_multiplier}</div>
             </div>
@@ -165,7 +165,7 @@ export default function TreatDetail({ item, picked = false, onTogglePick, onAdd,
                 type="button"
                 onClick={onTogglePick}
                 aria-pressed={picked}
-                style={{ width: '100%', minHeight: '48px', marginBottom: '1rem', borderRadius: '12px', cursor: 'pointer', fontWeight: 700, fontSize: '0.95rem', fontFamily: 'inherit',
+                style={{ width: '100%', minHeight: '48px', marginBottom: '1rem', borderRadius: '12px', cursor: 'pointer', fontWeight: 700, fontSize: '1rem', fontFamily: 'inherit',
                   border: '2px solid #c9a257', background: picked ? '#c9a257' : 'rgba(212,175,55,0.08)', color: picked ? '#2a1a12' : '#8a6d1f' }}
               >
                 {picked ? '✓ Na sua escolha rápida (toque para tirar)' : '+ Incluir na escolha rápida'}
@@ -174,7 +174,7 @@ export default function TreatDetail({ item, picked = false, onTogglePick, onAdd,
 
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '1rem' }}>
               <div style={{ display: 'flex', flexDirection: 'column' }}>
-                <span style={{ fontSize: '0.85rem', color: '#7a6a61' }}>Preço unitário</span>
+                <span style={{ fontSize: '0.975rem', color: '#7a6a61' }}>Preço unitário</span>
                 <span style={{ fontWeight: 'bold', color: '#2a1a12', fontSize: '1.3rem' }}>R$ {item.price}</span>
               </div>
               <button

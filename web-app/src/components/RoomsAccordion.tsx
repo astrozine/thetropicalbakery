@@ -72,7 +72,7 @@ function Gallery({ photos, alt, t }: { photos: string[]; alt: string; t: Copy })
                 {dir === 'prev' ? '‹' : '›'}
               </button>
             ))}
-            <span style={{ position: 'absolute', bottom: '12px', right: '14px', background: 'rgba(42,26,18,0.75)', color: '#faf5ec', fontSize: '0.75rem', padding: '0.25rem 0.7rem', borderRadius: '20px' }}>
+            <span style={{ position: 'absolute', bottom: '12px', right: '14px', background: 'rgba(42,26,18,0.75)', color: '#faf5ec', fontSize: '0.925rem', padding: '0.25rem 0.7rem', borderRadius: '20px' }}>
               {i + 1} / {photos.length}
             </span>
           </>
@@ -108,22 +108,22 @@ const ROOM_CSS = `
 .room-thumb img{width:100%;height:100%;object-fit:cover;display:block}
 .room-cap,.room-count{display:none}
 .room-text{flex:1;min-width:0;display:block}
-.room-cap-inline{display:inline-block;background:rgba(212,175,55,0.16);color:#8a6d1f;font-size:0.8rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;padding:0.2rem 0.65rem;border-radius:20px;margin-bottom:0.4rem}
+.room-cap-inline{display:inline-block;background:rgba(212,175,55,0.16);color:#8a6d1f;font-size:0.95rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;padding:0.2rem 0.65rem;border-radius:20px;margin-bottom:0.4rem}
 .room-title{display:block;font-family:var(--font-heading,inherit);font-weight:700;font-size:clamp(1.05rem,2.4vw,1.4rem);color:#2a1a12;line-height:1.2}
-.room-tag{display:block;color:#7a6a61;font-size:0.9rem;margin-top:0.3rem;line-height:1.5}
+.room-tag{display:block;color:#7a6a61;font-size:1rem;margin-top:0.3rem;line-height:1.5}
 .room-plus{flex:0 0 auto;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.3rem;transition:transform .25s}
 @media (max-width:640px){
   .room-head{display:grid;grid-template-columns:1fr auto;gap:0.85rem 0.75rem;padding:0 0 1rem;align-items:start}
   .room-thumb{grid-column:1 / -1;width:100%;height:auto;aspect-ratio:16/10;border-radius:0}
   .room-open .room-thumb{display:none}
   .room-open .room-head{padding-top:1rem}
-  .room-cap{display:block;position:absolute;left:12px;bottom:12px;background:rgba(253,250,243,0.95);color:#6f5614;font-size:0.75rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;padding:0.3rem 0.75rem;border-radius:20px;box-shadow:0 2px 8px rgba(0,0,0,0.2)}
-  .room-count{display:block;position:absolute;right:12px;bottom:12px;background:rgba(42,26,18,0.75);color:#faf5ec;font-size:0.75rem;padding:0.25rem 0.65rem;border-radius:20px}
+  .room-cap{display:block;position:absolute;left:12px;bottom:12px;background:rgba(253,250,243,0.95);color:#6f5614;font-size:0.925rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;padding:0.3rem 0.75rem;border-radius:20px;box-shadow:0 2px 8px rgba(0,0,0,0.2)}
+  .room-count{display:block;position:absolute;right:12px;bottom:12px;background:rgba(42,26,18,0.75);color:#faf5ec;font-size:0.925rem;padding:0.25rem 0.65rem;border-radius:20px}
   .room-cap-inline{display:none}
   .room-open .room-cap-inline{display:inline-block}
   .room-text{padding-left:1.1rem}
   .room-title{font-size:1.1rem}
-  .room-tag{font-size:0.95rem;margin-top:0.4rem}
+  .room-tag{font-size:1rem;margin-top:0.4rem}
   .room-plus{margin-right:1.1rem;margin-top:0.1rem;width:44px;height:44px}
   .room-body{padding:0.25rem 1rem 1.25rem !important}
   .room-actions .btn{flex:1 1 100%;text-align:center;justify-content:center}
@@ -138,7 +138,7 @@ const ROOM_CSS = `
   .room-head{position:relative}
   .room-text{grid-column:1 / -1;position:absolute;left:0;right:64px;bottom:1.1rem;padding-left:1.1rem;z-index:1}
   .room-title{color:#fff;font-size:1.55rem;line-height:1.1;text-shadow:0 2px 12px rgba(0,0,0,0.35)}
-  .room-tag{color:rgba(255,255,255,0.9);font-size:0.95rem;margin-top:0.35rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .room-tag{color:rgba(255,255,255,0.9);font-size:1rem;margin-top:0.35rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   .room-plus{position:absolute;right:1rem;bottom:1.1rem;z-index:1;background:rgba(253,250,243,0.95) !important;margin:0}
   .room-head{padding:0}
   .room-open .room-head{padding:1rem 1.1rem 0}
@@ -204,21 +204,21 @@ export default function RoomsAccordion({ onInquire, locale = 'pt' }: Props) {
                   <p style={{ color: '#594a42', lineHeight: 1.85, marginBottom: '1.25rem' }}>{room.description}</p>
                   <ul style={{ listStyle: 'none', padding: 0, margin: '0 0 1.25rem' }}>
                     {room.highlights.map(h => (
-                      <li key={h} style={{ display: 'flex', gap: '0.6rem', color: '#2a1a12', marginBottom: '0.5rem', fontSize: '0.95rem' }}>
+                      <li key={h} style={{ display: 'flex', gap: '0.6rem', color: '#2a1a12', marginBottom: '0.5rem', fontSize: '1rem' }}>
                         <span style={{ color: '#c9a257' }}>✦</span>{h}
                       </li>
                     ))}
                   </ul>
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem', marginBottom: '1.5rem' }}>
                     {room.amenities.map(a => (
-                      <span key={a} style={{ background: '#f5efe2', color: '#594a42', fontSize: '0.78rem', padding: '0.3rem 0.75rem', borderRadius: '20px' }}>{a}</span>
+                      <span key={a} style={{ background: '#f5efe2', color: '#594a42', fontSize: '0.94rem', padding: '0.3rem 0.75rem', borderRadius: '20px' }}>{a}</span>
                     ))}
                   </div>
                   <div className="room-actions" style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
-                    <button type="button" onClick={() => onInquire(room.name)} className="btn btn-primary" style={{ padding: '0.85rem 1.6rem', fontSize: '0.95rem' }}>
+                    <button type="button" onClick={() => onInquire(room.name)} className="btn btn-primary" style={{ padding: '0.85rem 1.6rem', fontSize: '1rem' }}>
                       {t.plan}
                     </button>
-                    <a href={room.airbnbUrl} target="_blank" rel="noopener noreferrer" className="btn btn-secondary" style={{ padding: '0.85rem 1.6rem', fontSize: '0.95rem' }}>
+                    <a href={room.airbnbUrl} target="_blank" rel="noopener noreferrer" className="btn btn-secondary" style={{ padding: '0.85rem 1.6rem', fontSize: '1rem' }}>
                       {t.airbnb}
                     </a>
                   </div>

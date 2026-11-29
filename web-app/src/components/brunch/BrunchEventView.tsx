@@ -59,7 +59,7 @@ export default function BrunchEventView({ slug }: { slug: string }) {
         <div className="bn-hero__shade" />
         <div className="bn-wrap bn-ev-hero__grid">
           <div>
-            <Link href="/brunch" style={{ color: 'rgba(255,255,255,0.8)', fontSize: '0.9rem' }}>← Todos os brunches</Link>
+            <Link href="/brunch" style={{ color: 'rgba(255,255,255,0.8)', fontSize: '1rem' }}>← Todos os brunches</Link>
             <p className="bn-hero__eyebrow" style={{ marginTop: '1rem', marginBottom: 0 }}>Brunch Tropical</p>
             <h1 className="bn-ev-hero__title">{event.title}</h1>
             {(event.subtitle || event.theme) && <p className="bn-ev-hero__sub">{event.subtitle || event.theme}</p>}

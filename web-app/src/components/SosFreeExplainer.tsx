@@ -32,7 +32,7 @@ export default function SosFreeExplainer({ tone = 'light', open = false, style }
         <p className="sosx__credit">{SOS_EXPLAINER.credit}</p>
       </div>
       <style>{`
-        .sosx { max-width: 40rem; font-size: 0.88rem; line-height: 1.6; text-align: left; }
+        .sosx { max-width: 40rem; font-size: 0.99rem; line-height: 1.6; text-align: left; }
         .sosx summary {
           display: inline-flex; align-items: center; gap: 0.4rem; min-height: 44px; cursor: pointer; list-style: none;
           font-weight: 700; color: #6b7f3a;
@@ -40,14 +40,14 @@ export default function SosFreeExplainer({ tone = 'light', open = false, style }
         .sosx__q { text-decoration: underline; text-decoration-style: dotted; text-underline-offset: 3px; }
         .sosx summary::-webkit-details-marker { display: none; }
         .sosx summary:focus-visible { outline: 2px solid #c9a257; outline-offset: 2px; border-radius: 4px; }
-        .sosx__caret { font-size: 0.75rem; transition: transform .18s; display: inline-block; }
+        .sosx__caret { font-size: 0.925rem; transition: transform .18s; display: inline-block; }
         .sosx[open] .sosx__caret { transform: rotate(180deg); }
         .sosx__body { display: grid; gap: 0.55rem; margin-top: 0.3rem; padding: 0.9rem 1rem; border-radius: 12px;
           background: #f4f6ec; border: 1px solid #d5ddbd; color: #3f4a2a; text-align: left; }
         .sosx__body p { margin: 0; }
         .sosx__exception { padding: 0.5rem 0.7rem; border-radius: 8px; background: #fbeee2; color: #6e3a10; }
         .sosx__occasion { font-weight: 700; }
-        .sosx__credit { font-size: 0.78rem; opacity: 0.8; }
+        .sosx__credit { font-size: 0.94rem; opacity: 0.8; }
         .sosx[data-tone="dark"] summary { color: #c9dba0; }
         .sosx[data-tone="dark"] .sosx__body { background: rgba(253,250,243,0.08); border-color: rgba(201,219,160,0.35); color: #f3e9d6; }
         .sosx[data-tone="dark"] .sosx__exception { background: rgba(160,97,43,0.3); color: #fbe3cc; }

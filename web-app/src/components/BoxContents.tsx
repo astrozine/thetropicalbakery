@@ -6,7 +6,7 @@ import TreatInfo, { AllergenChips, KitchenFacts } from '@/components/TreatInfo';
 import { optimizedSrc } from '@/lib/thumbs';
 
 const chip = (tone: 'contains' | 'may'): React.CSSProperties => ({
-  display: 'inline-flex', alignItems: 'center', gap: '0.3rem', padding: '0.28rem 0.7rem', borderRadius: '20px', fontSize: '0.8rem', fontWeight: 600,
+  display: 'inline-flex', alignItems: 'center', gap: '0.3rem', padding: '0.28rem 0.7rem', borderRadius: '20px', fontSize: '0.95rem', fontWeight: 600,
   ...(tone === 'contains'
     ? { background: '#fdecea', color: '#b03a2e', border: '1px solid #f5b7b1' }
     : { background: '#fff4e0', color: '#8a5a00', border: '1px solid #f0d09a' }),
@@ -28,7 +28,7 @@ export default function BoxContents({ items }: { items: BoxItem[] }) {
     <section style={{ padding: 'clamp(2rem, 7vw, 5rem) 1rem 0' }}>
       <div style={{ maxWidth: '900px', margin: '0 auto' }}>
         <div style={{ textAlign: 'center', marginBottom: '2rem' }}>
-          <span style={{ color: '#a8843f', letterSpacing: '3px', textTransform: 'uppercase', fontSize: '0.8rem', fontWeight: 700, display: 'block', marginBottom: '0.9rem' }}>
+          <span style={{ color: '#a8843f', letterSpacing: '3px', textTransform: 'uppercase', fontSize: '0.95rem', fontWeight: 700, display: 'block', marginBottom: '0.9rem' }}>
             Nesta edição
           </span>
           <h2 data-sign="🍫" style={{ fontFamily: 'var(--font-heading)', fontSize: 'clamp(1.8rem, 4.5vw, 3rem)', color: '#2a1a12', lineHeight: 1.15, marginBottom: '0.9rem' }}>
@@ -55,7 +55,7 @@ export default function BoxContents({ items }: { items: BoxItem[] }) {
                     {item.emoji || '🍫'}
                   </span>
                   <span style={{ flex: 1, minWidth: 0 }}>
-                    <span style={{ display: 'block', fontSize: '0.75rem', letterSpacing: '0.14em', textTransform: 'uppercase', color: '#a8843f', fontWeight: 700 }}>Doce {idx + 1}</span>
+                    <span style={{ display: 'block', fontSize: '0.925rem', letterSpacing: '0.14em', textTransform: 'uppercase', color: '#a8843f', fontWeight: 700 }}>Doce {idx + 1}</span>
                     <span style={{ display: 'block', fontFamily: 'var(--font-heading)', fontSize: 'clamp(1.05rem, 2.8vw, 1.5rem)', color: '#2a1a12', lineHeight: 1.2 }}>{item.name}</span>
                   </span>
                   {normalizeAllergens(item.contains).length > 0 && !isOpen && (
@@ -89,20 +89,20 @@ export default function BoxContents({ items }: { items: BoxItem[] }) {
           <p style={{ fontFamily: 'var(--font-heading)', fontSize: '1.15rem', color: '#2a1a12', marginBottom: '1rem' }}>Alérgenos da caixa inteira</p>
           <div style={{ display: 'grid', gap: '1rem' }}>
             <div>
-              <p style={{ fontSize: '0.75rem', letterSpacing: '0.14em', textTransform: 'uppercase', color: '#b03a2e', fontWeight: 700, marginBottom: '0.5rem' }}>⚠️ Contém</p>
+              <p style={{ fontSize: '0.925rem', letterSpacing: '0.14em', textTransform: 'uppercase', color: '#b03a2e', fontWeight: 700, marginBottom: '0.5rem' }}>⚠️ Contém</p>
               {summary.contains.length > 0
                 ? <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem' }}><AllergenChips ids={summary.contains.map(a => a.id)} tone="contains" /></div>
-                : <p style={{ color: '#7a6a61', fontSize: '0.9rem' }}>Nenhum doce leva {ALLERGEN_LIST_NEM}.</p>}
+                : <p style={{ color: '#7a6a61', fontSize: '1rem' }}>Nenhum doce leva {ALLERGEN_LIST_NEM}.</p>}
             </div>
             {summary.mayContain.length > 0 && (
               <div>
-                <p style={{ fontSize: '0.75rem', letterSpacing: '0.14em', textTransform: 'uppercase', color: '#8a5a00', fontWeight: 700, marginBottom: '0.5rem' }}>🔸 Pode conter (contaminação cruzada)</p>
+                <p style={{ fontSize: '0.925rem', letterSpacing: '0.14em', textTransform: 'uppercase', color: '#8a5a00', fontWeight: 700, marginBottom: '0.5rem' }}>🔸 Pode conter (contaminação cruzada)</p>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem' }}><AllergenChips ids={summary.mayContain.map(a => a.id)} tone="may" /></div>
               </div>
             )}
           </div>
           <KitchenFacts style={{ marginTop: '1.25rem', paddingTop: '1.1rem', borderTop: '1px dashed #e0d6c8' }} />
-          <p style={{ color: '#7a6a61', fontSize: '0.8rem', lineHeight: 1.7, marginTop: '0.9rem' }}>
+          <p style={{ color: '#7a6a61', fontSize: '0.95rem', lineHeight: 1.7, marginTop: '0.9rem' }}>
             Tudo é feito na mesma cozinha, então traços de outros ingredientes podem existir mesmo quando não estão na receita.
             Se você tem alergia grave, fale com a gente no WhatsApp antes de pedir.
           </p>

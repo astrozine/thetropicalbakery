@@ -18,7 +18,7 @@ const card: React.CSSProperties = {
   padding: 'clamp(1.25rem, 3vw, 2rem)', boxShadow: '0 8px 24px rgba(42,26,18,0.05)',
 };
 const label: React.CSSProperties = {
-  display: 'block', fontSize: '0.75rem', letterSpacing: '0.14em', textTransform: 'uppercase',
+  display: 'block', fontSize: '0.925rem', letterSpacing: '0.14em', textTransform: 'uppercase',
   color: '#a8843f', fontWeight: 700, marginBottom: '0.4rem',
 };
 
@@ -163,7 +163,7 @@ export default function WorkerPortalPage() {
                   <span aria-hidden style={{ fontSize: '1.6rem' }}>📅</span>
                   <div style={{ flex: 1, minWidth: '180px' }}>
                     <p style={{ color: '#2a1a12', fontWeight: 700, textTransform: 'capitalize' }}>{fmtDay(s.shift_date)}</p>
-                    <p style={{ color: '#7a6a61', fontSize: '0.9rem' }}>
+                    <p style={{ color: '#7a6a61', fontSize: '1rem' }}>
                       {s.start_time && s.end_time ? `${hhmm(s.start_time)} às ${hhmm(s.end_time)}` : 'horário a combinar'}
                       {s.task ? ` · ${s.task}` : ''}
                     </p>
@@ -222,12 +222,12 @@ export default function WorkerPortalPage() {
                     <span style={{ color: '#2a1a12', minWidth: '110px' }}>
                       {new Date(s.shift_date + 'T00:00:00').toLocaleDateString('pt-BR', { day: '2-digit', month: 'short' })}
                     </span>
-                    <span style={{ color: '#7a6a61', fontSize: '0.9rem', flex: 1, minWidth: '140px' }}>
+                    <span style={{ color: '#7a6a61', fontSize: '1rem', flex: 1, minWidth: '140px' }}>
                       {s.start_time && s.end_time ? `${hhmm(s.start_time)}–${hhmm(s.end_time)}` : '—'}{s.task ? ` · ${s.task}` : ''}
                     </span>
-                    <span style={{ background: st.bg, color: st.color, fontSize: '0.75rem', fontWeight: 700, padding: '0.2rem 0.65rem', borderRadius: '20px' }}>{st.label}</span>
+                    <span style={{ background: st.bg, color: st.color, fontSize: '0.925rem', fontWeight: 700, padding: '0.2rem 0.65rem', borderRadius: '20px' }}>{st.label}</span>
                     {s.status === 'feito' && (
-                      <span style={{ fontSize: '0.75rem', fontWeight: 700, color: s.paid ? '#0b6b3a' : '#e2792a' }}>
+                      <span style={{ fontSize: '0.925rem', fontWeight: 700, color: s.paid ? '#0b6b3a' : '#e2792a' }}>
                         {s.paid ? 'pago' : 'a pagar'}
                       </span>
                     )}
@@ -237,7 +237,7 @@ export default function WorkerPortalPage() {
             </div>
           )}
 
-          <p style={{ color: '#a89a90', fontSize: '0.8rem', lineHeight: 1.7, marginTop: '1.5rem' }}>
+          <p style={{ color: '#a89a90', fontSize: '0.95rem', lineHeight: 1.7, marginTop: '1.5rem' }}>
             Os valores aqui são o que combinamos por hora ou por mês, antes de descontos. Qualquer diferença, fale com a Dolly —
             vale sempre o que está no seu contrato.
           </p>
@@ -252,7 +252,7 @@ export default function WorkerPortalPage() {
         </div>
 
         <p style={{ textAlign: 'center', marginTop: '2rem' }}>
-          <Link href="/" style={{ color: '#7a6a61', fontSize: '0.9rem' }}>← Voltar para o site</Link>
+          <Link href="/" style={{ color: '#7a6a61', fontSize: '1rem' }}>← Voltar para o site</Link>
         </p>
       </div>
     </main>
