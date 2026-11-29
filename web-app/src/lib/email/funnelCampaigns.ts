@@ -14,6 +14,7 @@ import { EBOOK, BOOK_OFFERS, TOTAL_TREATS } from '@/lib/ebook';
 import { EBOOK_COPY, LANG_PATH } from '@/lib/ebookCopy';
 import { FUNNEL, freePdf } from '@/lib/funnel';
 import { BONUS_CALL_COPY } from '@/lib/bonusCall';
+import { igLine } from './instagram';
 
 const isPt = (v: CampaignValues) => v.lang === 'pt';
 export type FunnelLang = 'pt' | 'en' | 'nl';
@@ -68,7 +69,7 @@ const STEPS: Campaign[] = [
               'Molhe as mãos para enrolar as bolinhas: a massa não gruda e elas ficam lisinhas.',
               'Nas Barrinhas Banoffee, corte com uma faca quente (passe na água fervendo e seque). As camadas ficam perfeitas.',
             ]) +
-            paragraphs('Sem framboesa liofilizada? Passe as bolinhas no coco ralado ou em castanhas picadas. Fica lindo também.\n\nFez? Me marca no Instagram, @_thetropicalbakery_. Eu vejo todas!\n\nUm aviso: criança se apaixona rápido por um doce novo, e enjoa dele na mesma velocidade. Daqui a dois dias eu te conto o que fazer com isso.'),
+            paragraphs('Sem framboesa liofilizada? Passe as bolinhas no coco ralado ou em castanhas picadas. Fica lindo também.\n\nUm presentinho: me manda a palavra BLISS por mensagem no Instagram (@_thetropicalbakery_) e eu te mando uma receita bônus que não está no PDF.\n\nUm aviso: criança se apaixona rápido por um doce novo, e enjoa dele na mesma velocidade. Daqui a dois dias eu te conto o que fazer com isso.'),
           cta: { label: 'Abrir minhas receitas', href: `${SITE_URL}${freePdf('pt')}` },
           note: 'Com carinho, Dolly',
         }
@@ -83,7 +84,7 @@ const STEPS: Campaign[] = [
               'Wet your hands to roll the balls: the dough won’t stick and they come out smooth.',
               'For the Banoffee Bars, cut with a hot knife (dip it in boiling water, wipe dry). Perfect layers every time.',
             ]) +
-            paragraphs('No freeze-dried raspberry? Roll the balls in shredded coconut or chopped nuts. Just as pretty.\n\nMade them? Tag me on Instagram, @_thetropicalbakery_. I look at every single one!\n\nOne heads-up: kids fall for a new treat fast, and get bored of it just as fast. In two days I’ll tell you what to do about that.'),
+            paragraphs('No freeze-dried raspberry? Roll the balls in shredded coconut or chopped nuts. Just as pretty.\n\nA little gift: DM me the word BLISS on Instagram (@_thetropicalbakery_) and I’ll send you a bonus recipe that isn’t in the PDF.\n\nOne heads-up: kids fall for a new treat fast, and get bored of it just as fast. In two days I’ll tell you what to do about that.'),
           cta: { label: 'Open my recipes', href: `${SITE_URL}${freePdf('en')}` },
           note: 'With love, Dolly',
         },
@@ -278,7 +279,7 @@ const NL_STEPS: Record<string, Pick<Campaign, 'subject' | 'build'>> = {
           'Maak je handen nat bij het rollen: het deeg plakt niet en de balletjes worden mooi glad.',
           'Snijd de Banoffee Repen met een heet mes (even in kokend water, dan droogvegen). Perfecte laagjes, elke keer.',
         ]) +
-        paragraphs('Geen gevriesdroogde framboos? Rol de balletjes door geraspte kokos of gehakte noten. Net zo mooi.\n\nGemaakt? Tag me op Instagram, @_thetropicalbakery_. Ik bekijk ze allemaal!\n\nNog even dit: kinderen worden snel verliefd op een nieuwe traktatie, en zijn er net zo snel op uitgekeken. Over twee dagen vertel ik je wat je daaraan doet.'),
+        paragraphs('Geen gevriesdroogde framboos? Rol de balletjes door geraspte kokos of gehakte noten. Net zo mooi.\n\nEen klein cadeautje: stuur me het woord BLISS via Instagram (@_thetropicalbakery_) en ik stuur je een bonusrecept dat niet in de pdf staat.\n\nNog even dit: kinderen worden snel verliefd op een nieuwe traktatie, en zijn er net zo snel op uitgekeken. Over twee dagen vertel ik je wat je daaraan doet.'),
       cta: { label: 'Open mijn recepten', href: `${SITE_URL}${freePdf('nl')}` },
       note: 'Liefs, Dolly',
     }),
@@ -372,13 +373,18 @@ export const FUNNEL_CAMPAIGNS: Campaign[] = STEPS.map(c => {
   return {
     ...c,
     subject: v => pick(v).subject(v),
-    build: v => ({
-      ...pick(v).build(v),
+    build: v => {
+      const built = pick(v).build(v);
+      return {
+      ...built,
+      // Every step ends with the "Follow Dolly" line (day 1 already asks for the BLISS DM in the text).
+      afterCta: (built.afterCta || '') + (c.id === 'receitas-d1' ? '' : igLine(lang(v))),
       look: {
         hero: `se-hero-${lang(v)}.jpg`, heroHeight: 420, accent: '#ff4f0a',
         heroAlt: HERO_WORDS[lang(v)].alt,
         kicker: HERO_WORDS[lang(v)].kicker,
       },
-    }),
+      };
+    },
   };
 });
