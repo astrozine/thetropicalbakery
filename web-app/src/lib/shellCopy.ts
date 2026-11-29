@@ -9,6 +9,7 @@
  * Keys are the Portuguese text as it appears in the shell; `shellText(pt, lang)` returns the hand-written version, or
  * the Portuguese when a line has none yet.
  */
+import { noEmoji } from '@/lib/noEmoji';
 import { LANG_PATH } from '@/lib/ebookCopy';
 import { FUNNEL } from '@/lib/funnel';
 import { COACHING_PATH } from '@/lib/coachingCopy';
@@ -27,6 +28,8 @@ const T: Record<string, Row> = {
   'Conta': { en: 'Account', es: 'Cuenta', nl: 'Account', de: 'Konto' },
 
   // Menu groups and links
+  'Entrar': { en: 'Log in', es: 'Entrar', nl: 'Inloggen', de: 'Anmelden' },
+  'Entrar ou criar conta': { en: 'Log in or sign up', es: 'Entrar o crear cuenta', nl: 'Inloggen of account maken', de: 'Anmelden oder registrieren' },
   'Receitas': { en: 'Recipes', es: 'Recetas', nl: 'Recepten', de: 'Rezepte' },
   'Retiro': { en: 'Retreat', es: 'Retiro', nl: 'Retreat', de: 'Retreat' },
   'Coaching': { en: 'Coaching', es: 'Coaching', nl: 'Coaching', de: 'Coaching' },
@@ -122,8 +125,7 @@ const T: Record<string, Row> = {
 };
 
 export function shellText(pt: string, lang: ShellLang): string {
-  if (lang === 'pt') return pt;
-  return T[pt]?.[lang] ?? pt;
+  return noEmoji(lang === 'pt' ? pt : (T[pt]?.[lang] ?? pt));
 }
 
 const SE_PATHS = Object.entries(LANG_PATH) as [ShellLang, string][];

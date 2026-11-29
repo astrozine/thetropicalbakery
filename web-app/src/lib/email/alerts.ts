@@ -5,6 +5,8 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import { supabaseAdmin } from '@/lib/payments/server';
 import { SITE_URL, esc, type BuiltEmail, type LayoutOptions } from './layout';
 import { deliver } from './send';
+import { FREE_RECIPES_KEY, sendFreeRecipes } from './funnelMail';
+import { isEbookLang } from '@/lib/ebookCopy';
 
 /**
  * "Someone just booked": an e-mail to Andrew and Dolly for every new thing a visitor leaves on the site
@@ -37,7 +39,9 @@ interface Alert {
   whatsapp?: string | null;
   email?: string | null;
   /** The e-mail the site should have sent this person for this row, so the alert can say whether it went out. */
-  expects?: { label: string; previewUrl?: string };
+  expects?: { label: string; previewUrl?: string; messageKey?: string };
+  /** Sends that expected e-mail now if it never went out (the alert fixes it before it reports). */
+  resend?: (db: SupabaseClient) => Promise<unknown>;
 }
 
 type Row = Record<string, any>;
@@ -144,7 +148,11 @@ const SOURCES: { table: string; build: (r: Row) => Alert }[] = [
         expects: {
           label: `the 2 free recipes e-mail, in ${LANG_NAME[lang]}`,
           previewUrl: `${SITE_URL}/api/email/preview/free-recipes?lang=${lang}&name=${encodeURIComponent((r.first_name || '').trim().split(' ')[0].slice(0, 30))}`,
+          messageKey: FREE_RECIPES_KEY,
         },
+        resend: (db: SupabaseClient) => sendFreeRecipes(db, {
+          email: String(r.email || ''), firstName: (r.first_name || '').trim().split(' ')[0], lang: isEbookLang(r.lang) ? r.lang : 'en',
+        }),
       };
     },
   },
@@ -175,6 +183,13 @@ async function mailsTo(db: SupabaseClient, email: string | null | undefined, sin
   return error ? null : (data as SentMail[]);
 }
 
+/** The expected e-mail sent to this address at any time (the send is once per address, so a repeat sign-up gets nothing new). */
+async function earlierSend(db: SupabaseClient, email: string, messageKey: string): Promise<SentMail | null> {
+  const { data, error } = await db.from('email_sends').select('subject,status,provider_id,sent_at')
+    .ilike('email', email.trim().toLowerCase()).eq('message_key', messageKey).limit(1);
+  return error || !data?.length ? null : (data[0] as SentMail);
+}
+
 const FONT = `'Outfit',Helvetica,Arial,sans-serif`;
 const time = (iso: string) => new Date(iso).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'America/Sao_Paulo' });
 
@@ -184,10 +199,10 @@ function receivedBlock(a: Alert, mails: SentMail[] | null): string {
   const ok = (m: SentMail) => m.status !== 'failed';
   const good = (mails || []).filter(ok);
   const box = (bg: string, line: string, inner: string) =>
-    `<div style="margin:6px 0 18px;padding:14px 16px;border-radius:12px;background:${bg};border:1px solid ${line};font-family:${FONT};font-size:15px;line-height:1.55;color:#3c2a21;">${inner}</div>`;
-  const title = (t: string) => `<p style="margin:0 0 6px;font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:bold;color:#3c2a21;">${t}</p>`;
+    `<div style="margin:6px 0 18px;padding:14px 16px;border-radius:12px;background:${bg};border:1px solid ${line};font-family:${FONT};font-size:15px;line-height:1.55;color:#2a1a12;">${inner}</div>`;
+  const title = (t: string) => `<p style="margin:0 0 6px;font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:bold;color:#2a1a12;">${t}</p>`;
   const preview = a.expects?.previewUrl
-    ? `<p style="margin:8px 0 0;"><a href="${a.expects.previewUrl}" style="color:#a6832b;font-weight:bold;">See the e-mail they got &rarr;</a></p>`
+    ? `<p style="margin:8px 0 0;"><a href="${a.expects.previewUrl}" style="color:#a8843f;font-weight:bold;">See the e-mail they got &rarr;</a></p>`
     : '';
   if (good.length) {
     return box('#eefbf1', '#bfe8cb',
@@ -209,7 +224,7 @@ function body(a: Alert, mails: SentMail[] | null) {
   if (a.whatsapp) contact.push(`WhatsApp: <a href="${waLink(a.whatsapp)}">${esc(a.whatsapp)}</a>`);
   if (a.email) contact.push(`E-mail: <a href="mailto:${esc(a.email)}">${esc(a.email)}</a>`);
   return (
-    `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="width:100%;margin:0 0 16px;font-family:${FONT};font-size:16px;line-height:1.5;color:#3c2a21;">` +
+    `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="width:100%;margin:0 0 16px;font-family:${FONT};font-size:16px;line-height:1.5;color:#2a1a12;">` +
     rows.map(([k, v]) => `<tr><td style="padding:4px 12px 4px 0;font-weight:700;white-space:nowrap;vertical-align:top;">${esc(k)}</td><td style="padding:4px 0;">${esc(String(v))}</td></tr>`).join('') +
     `</table>` +
     (contact.length ? `<p style="margin:0 0 12px;font-family:${FONT};font-size:16px;">${contact.join('<br>')}</p>` : '') +
@@ -259,7 +274,17 @@ export async function sendNewArrivalAlerts(db: SupabaseClient, windowMinutes = W
       for (const row of data as Row[]) {
         result.checked += 1;
         const a = source.build(row);
-        const mails = await mailsTo(db, a.email, row.created_at || since).catch(() => null);
+        let mails = await mailsTo(db, a.email, row.created_at || since).catch(() => null);
+        if (mails && !mails.length && a.email && a.expects?.messageKey) {
+          // Nothing since they arrived. Either they signed up before and already have it (one copy per address),
+          // or the send failed: then send it now, before telling the team.
+          const earlier = await earlierSend(db, a.email, a.expects.messageKey).catch(() => null);
+          if (earlier) mails = [{ ...earlier, subject: `${earlier.subject || 'The e-mail'} (they signed up before, so they already had it)` }];
+          else if (a.resend) {
+            await a.resend(db).catch(err => console.error('alert resend failed', err));
+            mails = await mailsTo(db, a.email, row.created_at || since).catch(() => null);
+          }
+        }
         for (const email of to) {
           const outcome = await deliver(db, {
             email, token: '', messageKey: `alerta:${source.table}:${row.id}`, subject: a.subject,

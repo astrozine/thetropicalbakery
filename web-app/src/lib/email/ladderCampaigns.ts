@@ -11,6 +11,7 @@
  * Pure string building (no server imports), so the admin can preview them.
  */
 
+import { igLine } from './instagram';
 import { SITE_URL, kicker, paragraphs, bulletList } from './layout';
 import type { Campaign, CampaignValues } from './campaigns';
 import { letterHero, letterStory } from './letterMail';
@@ -59,6 +60,7 @@ const LETTER: Campaign = {
     body:
       letterStory(v.story, v.photos, isPt(v) ? 'Da cozinha da Dolly' : 'From Dolly’s kitchen') +
       ((v.tip || '').trim() ? kicker(v.tipTitle || (isPt(v) ? 'A dica da semana' : 'This week’s tip')) + paragraphs(v.tip) : ''),
+    afterCta: igLine(lang(v)),
     cta: v.ctaLabel ? { label: v.ctaLabel, href: track(v.ctaPath || '/', `carta-${slug(v.title)}`) } : undefined,
     note: sign(v),
   }),

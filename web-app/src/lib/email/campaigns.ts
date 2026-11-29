@@ -30,6 +30,8 @@ export interface CampaignContent {
   heading: string;
   body: string;
   cta?: { label: string; href: string };
+  /** More HTML under the button (e.g. the "Follow Dolly on Instagram" line). */
+  afterCta?: string;
   note?: string;
   /** Up to three big-number tiles, e.g. "100 m · da casa até a areia". */
   facts?: EmailFact[];
@@ -66,6 +68,8 @@ export interface Campaign {
   lang?: (v: CampaignValues) => EmailLang;
   /** `reason` in English, for sends whose lang is 'en'. */
   reasonEn?: string;
+  /** `reason` in another language (e.g. nl), for sends in that language. Falls back to reasonEn, then reason. */
+  reasonIntl?: Partial<Record<EmailLang, string>>;
   fields: CampaignField[];
   subject: (v: CampaignValues) => string;
   /** Unique per send. The same key is never delivered twice to one address. */

@@ -3,11 +3,10 @@
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { supabase } from '@/lib/supabase';
-import SunbakedLetters from '@/components/SunbakedLetters';
 import CrmRegistrationModal from '@/components/CrmRegistrationModal';
 import { optimizedSrc } from '@/lib/thumbs';
 import { COURSE_CONTENT, MAGIC_TRICKS, PRICE_FAQ, PathId, courseBySlug } from '@/lib/courseContent';
-import { WORKSHOP_PRICE_SHORT, WORKSHOP_START, WORKSHOP_WHEN_LONG } from '@/lib/workshopDates';
+import { WORKSHOP_PRICE_SHORT, WORKSHOP_START, WORKSHOP_WHEN_LONG, workshopBreakLine } from '@/lib/workshopDates';
 import {
   CompactCTA, CompactHero, CompactMagic, FaqFolds, PathsFold, PriceCard, PromiseStrip, RainFold, RetreatFold,
 } from '@/components/courses/CourseCompact';
@@ -127,17 +126,14 @@ export default function CursosPage() {
       </section>
 
       <div id="fale">
+        {/* One way out (Taze & Tape review, Nov 29): the page ends on booking, not on "talk to Dolly" + the newsletter. */}
         <CompactCTA
-          title="Ainda em dúvida?"
-          text="Conte o que você procura. A Dolly responde e ajuda a escolher."
-          cta="Falar com a Dolly"
-          onCta={() => book('Consultoria Personalizada')}
+          title="Escolha o seu dia"
+          text={`Todos os dias às ${WORKSHOP_START}, ${WORKSHOP_PRICE_SHORT}. ${workshopBreakLine()}`.trim()}
+          cta="Agendar minha aula"
+          onCta={() => book('Cursos')}
         />
       </div>
-
-      <section className="cx-news">
-        <SunbakedLetters />
-      </section>
 
       <CrmRegistrationModal
         isOpen={!!enquiry}

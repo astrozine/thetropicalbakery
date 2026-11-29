@@ -8,15 +8,18 @@ import { useCart } from '@/context/CartContext';
 import AccountMenu from '@/components/AccountMenu';
 import { INSTAGRAM_HANDLE, InstagramIcon } from '@/components/InstagramLink';
 import { DOLLY_INSTAGRAM_HANDLE, DOLLY_INSTAGRAM_URL, FAMILY_INSTAGRAM_HANDLE, FAMILY_INSTAGRAM_URL, STORE_INSTAGRAM_URL } from '@/lib/siteContact';
-import { SUB_STYLE } from '@/components/ClubeInvite';
+import { SUB_STYLE, ClubeModal, PersonIcon } from '@/components/ClubeInvite';
+import { useAuth } from '@/context/AuthContext';
 import { courseIsShown, useShownCourses } from '@/lib/useShownCourses';
 import { isEbookLang, LANG_PATH } from '@/lib/ebookCopy';
 import { clearGoogleTranslate } from '@/lib/googleTranslate';
 import { usePageLang } from '@/lib/usePageLang';
-import { shellHref, shellText } from '@/lib/shellCopy';
+import { useTranslateLang } from '@/lib/useTranslateLang';
+import { shellHref, shellText, type ShellLang } from '@/lib/shellCopy';
 import { FUNNEL } from '@/lib/funnel';
 import { COACHING_PATH, COACHING_PRICES, isCoachingLang } from '@/lib/coachingCopy';
 import IconTile from '@/components/IconTile';
+import MobileMenu from '@/components/MobileMenu';
 
 // Desktop menu (xl and up): one line at 1280px, roomier on bigger screens.
 const GAP = 'clamp(0.7rem, 1.1vw, 1.5rem)';
@@ -69,21 +72,41 @@ const MENU_LANGS = ['pt', 'en', 'es', 'it', 'fr', 'de', 'nl'];
 // The "plan your trip" button: forest green with a gold edge, so it reads as the way in for travellers
 // without competing with the gold "highlight" link beside it.
 const FEATURE_STYLE: React.CSSProperties = {
-  background: 'linear-gradient(135deg, #2e4432 0%, #3d5a40 100%)', color: '#fdfaf3', border: '1px solid #d4af37',
+  background: 'linear-gradient(135deg, #1e5d54 0%, #3d5a40 100%)', color: '#faf5ec', border: '1px solid #c9a257',
   boxShadow: '0 6px 16px rgba(46,68,50,0.25)', fontWeight: 'bold', display: 'flex', flexDirection: 'column', lineHeight: 1.2,
 };
 
 // The one call-to-action in the bar: a dark pill with gold letters (the account button beside it is the gold one).
 const CTA_STYLE: React.CSSProperties = {
-  background: '#3c2a21', color: '#f3d77a', border: '1px solid #d4af37', borderRadius: '999px', fontWeight: 'bold', textDecoration: 'none',
-  textTransform: 'uppercase', letterSpacing: '0.5px', whiteSpace: 'nowrap', boxShadow: '0 4px 12px rgba(60,42,33,0.25)',
+  background: '#2a1a12', color: '#f3d77a', border: '1px solid #c9a257', borderRadius: '999px', fontWeight: 'bold', textDecoration: 'none',
+  textTransform: 'uppercase', letterSpacing: '0.5px', whiteSpace: 'nowrap', boxShadow: '0 4px 12px rgba(42,26,18,0.25)',
 };
+
+/** Line icons in place of the old emoji (2026-11-28 redesign). */
+// The number of items in the shopping bag: a small gold dot that sits on the bag's corner without covering it (2026-11-28;
+// was a red bubble that hid the icon).
+const BAG_BADGE: React.CSSProperties = {
+  position: 'absolute', top: '2px', right: '-6px', minWidth: '17px', height: '17px', padding: '0 4px',
+  display: 'inline-flex', alignItems: 'center', justifyContent: 'center', boxSizing: 'border-box',
+  background: '#c9a257', color: '#2a1a12', border: '1.5px solid #faf5ec', borderRadius: '999px',
+  fontSize: '0.62rem', fontWeight: 700, lineHeight: 1, fontVariantNumeric: 'tabular-nums', pointerEvents: 'none',
+};
+
+function BagIcon({ size = 22 }: { size?: number }) {
+  return (<svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2L5 8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>);
+}
+const LANG_FLAG: Record<string, string> = { pt: '🇧🇷', en: '🇬🇧', es: '🇪🇸', nl: '🇳🇱', de: '🇩🇪', fr: '🇫🇷', it: '🇮🇹' };
+
+function GlobeIcon({ size = 16 }: { size?: number }) {
+  return (<svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg>);
+}
 
 /** A menu entry: a page on the site, or (external) somewhere else, opened in a new tab so the shop stays open. */
 function NavItem({ link, style, onClick, tile = 30, children }: { link: NavLink; style: React.CSSProperties; onClick?: () => void; tile?: number; children: React.ReactNode }) {
   const row = (
     <span style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-      <IconTile size={tile}>{link.external ? <InstagramIcon size={tile * 0.55} /> : link.icon}</IconTile>
+      {/* No emoji tiles since the 2026-11-28 redesign: only Instagram keeps its (drawn) icon. */}
+      {link.external && <IconTile size={tile}><InstagramIcon size={tile * 0.55} /></IconTile>}
       <span style={{ display: 'flex', flexDirection: 'column', lineHeight: 1.2 }}>{children}</span>
     </span>
   );
@@ -97,7 +120,16 @@ export default function Navigation() {
   // Pages written by hand in another language get the menu in that language too (lib/shellCopy.ts).
   const pageL = usePageLang();
   const tl = (pt: string) => shellText(pt, pageL);
+  // Labels Google Translate gets wrong ("Entrar" became "To enter"): when it is translating into a language we wrote the
+  // shell in, show our own words and keep Google off them (Andrew, 2026-11-28).
+  const trL = useTranslateLang();
+  const ownL: ShellLang = pageL !== 'pt' ? pageL : ((['en', 'es', 'nl', 'de'] as string[]).includes(trL) ? trL as ShellLang : 'pt');
+  const ownProps = ownL !== 'pt' || trL === 'pt' ? { className: 'notranslate', translate: 'no' as const } : {};
+  const [phoneLangOpen, setPhoneLangOpen] = useState(false);
   const { totalItems, setIsCartOpen } = useCart();
+  const { user } = useAuth();
+  const [loginOpen, setLoginOpen] = useState(false);
+  const closeLogin = React.useCallback(() => setLoginOpen(false), []);
 
   // Lock body scroll when menu is open
   useEffect(() => {
@@ -270,7 +302,7 @@ export default function Navigation() {
   const retreatLangs = [
     { name: '🇧🇷 Português', path: '/retreats' },
     { name: '🇦🇷 Español', path: '/es/retiros' },
-    { name: '✈️ English', path: '/en/retreats' },
+    { name: 'English', path: '/en/retreats' },
   ];
 
   /**
@@ -299,30 +331,38 @@ export default function Navigation() {
   // text underneath. Every app solves this the same way: tuck the bar away when
   // the reader scrolls down, bring it straight back when they scroll up.
   const [tucked, setTucked] = useState(false);
+  // Past the top, the phone header turns into one slim solid bar instead of two big pills floating over the text.
+  const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
     let last = window.scrollY;
     let frame = 0;
+    let settle: ReturnType<typeof setTimeout> | undefined;
     const onScroll = () => {
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => {
         const y = window.scrollY;
-        const down = y > last;
-        // Never hide near the top, and ignore tiny jitters.
-        if (Math.abs(y - last) > 6) setTucked(down && y > 160);
-        last = y;
+        // Slim bar on/off with a wide gap: switching changes the header's height, which moves the page, which used
+        // to flip it straight back (the flicker Andrew saw on 2026-11-28).
+        setScrolled(prev => (prev ? y > 20 : y > 140));
+        if (Math.abs(y - last) > 6) {
+          // Hide while scrolling down; float back in as soon as the scrolling stops (Andrew, 2026-11-28).
+          setTucked(y > last && y > 160);
+          clearTimeout(settle);
+          settle = setTimeout(() => setTucked(false), 350);
+          last = y;
+        }
       });
     };
     window.addEventListener('scroll', onScroll, { passive: true });
-    return () => { cancelAnimationFrame(frame); window.removeEventListener('scroll', onScroll); };
+    return () => { cancelAnimationFrame(frame); clearTimeout(settle); window.removeEventListener('scroll', onScroll); };
   }, []);
-  const [mobileLangOpen, setMobileLangOpen] = useState(false);
 
   return (
     <>
       {/* Announcement Banner */}
       <div className="announce-bar" style={{ 
-        background: '#3c2a21', 
-        color: '#d4af37', 
+        background: '#2a1a12', 
+        color: '#c9a257', 
         textAlign: 'center', 
         fontWeight: 600, 
         letterSpacing: '1px', 
@@ -340,7 +380,7 @@ export default function Navigation() {
         <span>{tl('🌴 Entregas exclusivas: Itamambuca, Ubatuba e Região. Paraty: pedidos a partir de R$ 600! 🌴')}</span>
       </div>
 
-      <nav className="mobile-header-nav" data-tucked={tucked && !isOpen ? 'true' : 'false'} style={{
+      <nav className="mobile-header-nav" data-tucked={tucked && !isOpen && !phoneLangOpen ? 'true' : 'false'} data-scrolled={scrolled ? 'true' : 'false'} style={{
         position: 'sticky',
         top: 0,
         width: '100%',
@@ -357,7 +397,9 @@ export default function Navigation() {
       }}>
         {/* flexShrink 0: next to the long one-line desktop menu the logo used to be squeezed to nothing. */}
         <Link href="/" aria-label="Início" title="Início" className="glass-pill logo-pill" style={{ display: 'flex', alignItems: 'center', textDecoration: 'none', maxWidth: '70vw', flexShrink: 0 }}>
-          <img src="/logo-gold-sm.webp" alt="The Tropical Bakery Logo" width={240} height={215} style={{ height: '62px', width: 'auto', maxWidth: '100%', objectFit: 'contain' }} />
+          <img className="logo-full" src="/logo-pineapple-sm.webp" alt="The Tropical Bakery Logo" width={121} height={180} style={{ height: '68px', width: 'auto', maxWidth: '100%', objectFit: 'contain', filter: 'drop-shadow(0 4px 8px rgba(42,26,18,0.18))' }} />
+          {/* Phones, once scrolled: the smaller text-only badge instead of the pineapple (Andrew, 2026-11-28). */}
+          <img className="logo-text-sm" src="/logo-gold-sm.webp" alt="" aria-hidden width={240} height={215} />
         </Link>
 
         {/* Desktop: logo | the menu, centred on the page | account and cart. */}
@@ -388,7 +430,7 @@ export default function Navigation() {
                   onClick={() => setOpenGroup(group.id)}
                   style={{
                     background: 'none', border: 'none', padding: 0, cursor: 'pointer',
-                    color: active ? '#d4af37' : '#3c2a21',
+                    color: active ? '#c9a257' : '#2a1a12',
                     fontWeight: active ? 'bold' : 'normal',
                     textTransform: 'uppercase', letterSpacing: '0.5px', fontSize: TOP_SIZE, whiteSpace: 'nowrap',
                     fontFamily: 'inherit', display: 'flex', alignItems: 'center', gap: '0.5rem',
@@ -399,21 +441,21 @@ export default function Navigation() {
                 {open && (
                   <div style={{
                     position: 'absolute', top: '100%', left: 0, background: 'rgba(253,250,243,0.95)', backdropFilter: 'blur(10px)',
-                    minWidth: '230px', padding: '1rem 0', borderRadius: '8px', boxShadow: '0 10px 30px rgba(60,42,33,0.1)',
+                    minWidth: '230px', padding: '1rem 0', borderRadius: '8px', boxShadow: '0 10px 30px rgba(42,26,18,0.1)',
                     display: 'flex', flexDirection: 'column', gap: '0.5rem',
                   }}>
                     {groupIntro(group.intro, { padding: '0 1.5rem 0.4rem', maxWidth: '260px', fontSize: '0.8rem', lineHeight: 1.4, color: '#8a7a6d', whiteSpace: 'normal' })}
                     {group.links.map((link) => (
                       <NavItem key={link.path} link={link} onClick={() => setOpenGroup(null)} style={{
                         padding: '0.5rem 1.5rem',
-                        color: link.highlight ? '#3c2a21' : pathname === link.path ? '#d4af37' : '#594a42',
+                        color: link.highlight ? '#2a1a12' : pathname === link.path ? '#c9a257' : '#594a42',
                         textDecoration: 'none',
                         fontWeight: link.highlight || pathname === link.path ? 'bold' : 'normal',
                         fontSize: '0.9rem',
                         textTransform: 'uppercase',
                         whiteSpace: 'nowrap',
                         ...(link.highlight ? {
-                          background: '#d4af37', borderRadius: '6px', margin: '0 0.75rem', padding: '0.5rem 0.75rem',
+                          background: '#c9a257', borderRadius: '6px', margin: '0 0.75rem', padding: '0.5rem 0.75rem',
                           display: 'flex', flexDirection: 'column', lineHeight: 1.2,
                         } : {}),
                         ...(link.feature ? { ...FEATURE_STYLE, borderRadius: '8px', margin: '0 0.75rem 0.25rem', padding: '0.7rem 0.9rem' } : {}),
@@ -438,25 +480,25 @@ export default function Navigation() {
             onMouseEnter={() => setIsRetreatsDropdownOpen(true)}
             onMouseLeave={() => setIsRetreatsDropdownOpen(false)}
           >
-            <span title={langLabel} aria-label={langLabel} style={{ color: '#3c2a21', textTransform: 'uppercase', letterSpacing: '0.5px', fontSize: TOP_SIZE, whiteSpace: 'nowrap', display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
-              🌐 ▾
+            <span title={langLabel} aria-label={langLabel} style={{ color: '#2a1a12', textTransform: 'uppercase', letterSpacing: '0.5px', fontSize: TOP_SIZE, whiteSpace: 'nowrap', display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
+              <GlobeIcon /> ▾
             </span>
             {isRetreatsDropdownOpen && (
-              <div style={{ position: 'absolute', top: '100%', left: 0, background: 'rgba(253,250,243,0.95)', backdropFilter: 'blur(10px)', minWidth: '200px', padding: '1rem 0', borderRadius: '8px', boxShadow: '0 10px 30px rgba(60,42,33,0.1)', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+              <div style={{ position: 'absolute', top: '100%', left: 0, background: 'rgba(253,250,243,0.95)', backdropFilter: 'blur(10px)', minWidth: '200px', padding: '1rem 0', borderRadius: '8px', boxShadow: '0 10px 30px rgba(42,26,18,0.1)', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
                 {[
-                  { code: 'pt', name: 'Português' },
-                  { code: 'en', name: 'English' },
-                  { code: 'es', name: 'Español' },
-                  { code: 'it', name: 'Italiano' },
-                  { code: 'fr', name: 'Français' },
-                  { code: 'de', name: 'Deutsch' },
-                  { code: 'nl', name: 'Nederlands' }
+                  { code: 'pt', flag: '🇧🇷', name: 'Português' },
+                  { code: 'en', flag: '🇬🇧', name: 'English' },
+                  { code: 'es', flag: '🇪🇸', name: 'Español' },
+                  { code: 'it', flag: '🇮🇹', name: 'Italiano' },
+                  { code: 'fr', flag: '🇫🇷', name: 'Français' },
+                  { code: 'de', flag: '🇩🇪', name: 'Deutsch' },
+                  { code: 'nl', flag: '🇳🇱', name: 'Nederlands' }
                 ].map((lang) => (
                   <button 
                     key={lang.code} 
                     onClick={() => { changeLanguage(lang.code); setIsRetreatsDropdownOpen(false); }}
                     style={{ padding: '0.5rem 1.5rem', color: '#594a42', background: 'none', border: 'none', textAlign: 'left', cursor: 'pointer', fontSize: '0.9rem', textTransform: 'uppercase' }}>
-                    {lang.name}
+                    <span aria-hidden style={{ marginRight: '0.5rem' }}>{lang.flag}</span>{lang.name}
                   </button>
                 ))}
               </div>
@@ -476,10 +518,10 @@ export default function Navigation() {
             onClick={() => setIsCartOpen(true)}
             style={{ marginLeft: GAP, background: 'none', border: 'none', cursor: 'pointer', position: 'relative', display: 'flex', alignItems: 'center' }}
           >
-            <span style={{ fontSize: '1.5rem' }}>🛒</span>
+            <span style={{ display: 'flex', color: '#2a1a12' }}><BagIcon size={24} /></span>
             {totalItems > 0 && (
-              <span style={{ position: 'absolute', top: '-5px', right: '-10px', background: '#e74c3c', color: 'white', fontSize: '0.75rem', fontWeight: 'bold', padding: '2px 6px', borderRadius: '50%' }}>
-                {totalItems}
+              <span aria-label={`${totalItems} na sacola`} style={BAG_BADGE}>
+                {totalItems > 99 ? '99+' : totalItems}
               </span>
             )}
           </button>
@@ -488,6 +530,48 @@ export default function Navigation() {
 
         {/* Mobile Menu Toggle & Cart */}
         <div className="xl:hidden glass-pill actions-pill flex items-center gap-4">
+          {/* Log in / my account, always in sight on phones (Andrew, 2026-11-27). */}
+          {user ? (
+            <Link href="/minha-conta" aria-label={tl('Conta')} style={{ color: '#2a1a12', minWidth: '44px', minHeight: '44px', display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}>
+              <PersonIcon size={24} />
+            </Link>
+          ) : (
+            <button type="button" onClick={() => setLoginOpen(true)} aria-label={tl('Entrar')} style={{
+              background: 'none', border: 'none', cursor: 'pointer', color: '#2a1a12', minHeight: '44px', padding: 0,
+              display: 'inline-flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '1px',
+            }}>
+              <PersonIcon size={22} />
+              <span className="nav-login-label" {...ownProps} style={{ fontSize: '0.62rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.5px', whiteSpace: 'nowrap' }}>{shellText('Entrar', ownL)}</span>
+            </button>
+          )}
+          <ClubeModal open={loginOpen} onClose={closeLogin} />
+          {/* The language switch, in sight on phones instead of at the bottom of the menu (Andrew, 2026-11-28). */}
+          <div className="notranslate" translate="no" style={{ position: 'relative' }}>
+            <button type="button" onClick={() => setPhoneLangOpen(o => !o)} aria-label={langLabel} aria-expanded={phoneLangOpen}
+              style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#2a1a12', minWidth: '44px', minHeight: '44px', padding: 0, display: 'inline-flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '1px' }}>
+              <GlobeIcon size={20} />
+              <span style={{ fontSize: '0.62rem', fontWeight: 700, letterSpacing: '0.5px', whiteSpace: 'nowrap' }}>{LANG_FLAG[pageL !== 'pt' ? pageL : trL] ?? ''} {(pageL !== 'pt' ? pageL : trL).toUpperCase()}</span>
+            </button>
+            {phoneLangOpen && (
+              <>
+                <div onClick={() => setPhoneLangOpen(false)} style={{ position: 'fixed', inset: 0, zIndex: 1 }} />
+                <div role="menu" style={{ position: 'absolute', top: 'calc(100% + 10px)', right: '-60px', zIndex: 2, background: '#fdfaf3', borderRadius: '16px', boxShadow: '0 14px 40px rgba(42,26,18,0.22)', border: '1px solid rgba(201,162,87,0.35)', padding: '0.4rem', minWidth: '176px', display: 'grid' }}>
+                  {[
+                    { code: 'pt', flag: '🇧🇷', name: 'Português' }, { code: 'en', flag: '🇬🇧', name: 'English' }, { code: 'es', flag: '🇪🇸', name: 'Español' },
+                    { code: 'nl', flag: '🇳🇱', name: 'Nederlands' }, { code: 'de', flag: '🇩🇪', name: 'Deutsch' }, { code: 'fr', flag: '🇫🇷', name: 'Français' }, { code: 'it', flag: '🇮🇹', name: 'Italiano' },
+                  ].map(l => {
+                    const on = (pageL !== 'pt' ? pageL : trL) === l.code;
+                    return (
+                      <button key={l.code} role="menuitem" type="button" onClick={() => { setPhoneLangOpen(false); changeLanguage(l.code); }}
+                        style={{ textAlign: 'left', background: on ? 'rgba(201,162,87,0.16)' : 'none', border: 'none', borderRadius: '10px', cursor: 'pointer', padding: '0.7rem 0.9rem', fontSize: '1rem', color: '#2a1a12', fontWeight: on ? 700 : 400 }}>
+                        <span aria-hidden style={{ marginRight: '0.5rem' }}>{l.flag}</span>{l.name}
+                      </button>
+                    );
+                  })}
+                </div>
+              </>
+            )}
+          </div>
           {/* 44x44 is the smallest a thumb hits reliably (Apple HIG); the glyph stays 1.5rem. */}
           <button
             onClick={() => setIsCartOpen(true)}
@@ -497,7 +581,7 @@ export default function Navigation() {
               border: 'none',
               fontSize: '1.5rem',
               cursor: 'pointer',
-              color: '#3c2a21',
+              color: '#2a1a12',
               position: 'relative',
               minWidth: '44px',
               minHeight: '44px',
@@ -506,20 +590,10 @@ export default function Navigation() {
               justifyContent: 'center',
             }}
           >
-            🛒
+            <BagIcon size={22} />
             {totalItems > 0 && (
-              <span style={{
-                position: 'absolute',
-                top: '-5px',
-                right: '-10px',
-                background: '#d4af37',
-                color: '#fff',
-                borderRadius: '50%',
-                padding: '2px 6px',
-                fontSize: '0.75rem',
-                fontWeight: 'bold'
-              }}>
-                {totalItems}
+              <span aria-label={`${totalItems} na sacola`} style={BAG_BADGE}>
+                {totalItems > 99 ? '99+' : totalItems}
               </span>
             )}
           </button>
@@ -529,7 +603,7 @@ export default function Navigation() {
             aria-label={isOpen ? 'Fechar o menu' : 'Abrir o menu'}
             aria-expanded={isOpen}
             style={{
-              background: 'none', border: 'none', fontSize: '1.5rem', cursor: 'pointer', color: '#3c2a21',
+              background: 'none', border: 'none', fontSize: '1.5rem', cursor: 'pointer', color: '#2a1a12',
               minWidth: '44px', minHeight: '44px', display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
             }}
           >
@@ -538,149 +612,17 @@ export default function Navigation() {
         </div>
       </div>
     </nav>
-      {/* ============ MOBILE FULL-SCREEN MENU ============ */}
-      {isOpen && (
-        <div style={{
-          position: 'fixed',
-          top: 0,
-          left: 0,
-          right: 0,
-          bottom: 0,
-          width: '100vw',
-          height: '100vh',
-          background: '#fdfaf3',
-          zIndex: 99999,
-          display: 'flex',
-          flexDirection: 'column',
-        }}>
-          {/* Menu Header with close button */}
-          <div style={{
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'center',
-            padding: '1rem 1.5rem',
-            borderBottom: '1px solid rgba(212,175,55,0.2)',
-            flexShrink: 0,
-          }}>
-            <Link href="/" onClick={closeMenu} style={{ textDecoration: 'none' }}>
-              <img src="/logo-gold.webp" alt="Logo" style={{ height: '52px' }} />
-            </Link>
-            <button 
-              onClick={closeMenu}
-              style={{
-                background: 'none',
-                border: 'none',
-                fontSize: '2rem',
-                cursor: 'pointer',
-                color: '#3c2a21',
-                padding: '0.5rem',
-                lineHeight: 1,
-              }}
-            >
-              ✕
-            </button>
-          </div>
-
-          {/* Scrollable menu body */}
-          <div style={{
-            flex: 1,
-            overflowY: 'auto',
-            WebkitOverflowScrolling: 'touch',
-            padding: '1rem 1.5rem 6rem 1.5rem',
-          }}>
-            <Link href={cta.path} onClick={closeMenu} style={{ ...CTA_STYLE, display: 'block', textAlign: 'center', margin: '0.5rem 0 0.75rem', padding: '0.9rem 1rem', fontSize: '1rem' }}>{cta.name}</Link>
-            {/* The delivery area: off the phone header (it got in the way), shown here instead. */}
-            <p style={{
-              margin: '0.5rem 0 0.25rem', padding: '0.7rem 0.9rem', borderRadius: '12px',
-              background: '#3c2a21', color: '#d4af37', fontSize: '0.85rem', lineHeight: 1.4, fontWeight: 600, textAlign: 'center',
-            }}>
-              {tl('🌴 Entregamos em Itamambuca, Ubatuba e região. Paraty: pedidos a partir de R$ 600.')}
-            </p>
-            {/* The paid offers, open by default so each is one tap away; Chef Dolly (and partners) folded. */}
-            {groups.map((group) => (
-              <div key={group.id}>
-                <button
-                  onClick={() => setMobileGroupsOpen(s => ({ ...s, [group.id]: !s[group.id] }))}
-                  style={{
-                    width: '100%', display: 'flex', justifyContent: 'space-between', padding: '1.5rem 0 0.5rem 0',
-                    fontWeight: 'bold', color: '#3c2a21', fontSize: '0.85rem', textTransform: 'uppercase',
-                    letterSpacing: '2px', opacity: 0.8, background: 'none', border: 'none', cursor: 'pointer', textAlign: 'left',
-                  }}>
-                  {group.name} <span>{mobileGroupsOpen[group.id] ? '▲' : '▼'}</span>
-                </button>
-                {mobileGroupsOpen[group.id] && groupIntro(group.intro, { display: 'block', padding: '0.2rem 0 0.4rem', fontSize: '0.9rem', lineHeight: 1.4, color: '#8a7a6d' })}
-                {mobileGroupsOpen[group.id] && group.links.map((link) => (
-                  <NavItem
-                    key={link.path}
-                    link={link}
-                    onClick={closeMenu}
-                    tile={34}
-                    style={{
-                      display: 'block',
-                      padding: '0.8rem 0 0.8rem 1rem',
-                      textDecoration: 'none',
-                      color: link.highlight ? '#3c2a21' : pathname === link.path ? '#d4af37' : '#594a42',
-                      fontWeight: link.highlight || pathname === link.path ? 'bold' : '400',
-                      fontSize: '1.1rem',
-                      borderBottom: link.highlight || link.feature ? 'none' : '1px solid rgba(0,0,0,0.04)',
-                      animation: 'fadeIn 0.2s ease-out',
-                      ...(link.highlight ? { background: '#d4af37', borderRadius: '8px', margin: '0.3rem 0', padding: '0.8rem 1rem' } : {}),
-                      ...(link.feature ? { ...FEATURE_STYLE, borderRadius: '8px', margin: '0.3rem 0', padding: '0.9rem 1rem' } : {}),
-                    }}
-                  >
-                    {linkText(link, { display: 'block', fontSize: '0.8rem', fontWeight: 500, opacity: 0.85 })}
-                  </NavItem>
-                ))}
-              </div>
-            ))}
-
-
-            {/* Language Section Header — kept untranslated, same reason as desktop */}
-            <button
-              className="notranslate"
-              translate="no"
-              onClick={() => setMobileLangOpen(!mobileLangOpen)}
-              style={{
-                width: '100%',
-                display: 'flex',
-                justifyContent: 'space-between',
-                padding: '1.5rem 0 0.5rem 0', 
-                fontWeight: 'bold', 
-                color: '#3c2a21', 
-                fontSize: '0.85rem',
-                textTransform: 'uppercase',
-                letterSpacing: '2px',
-                opacity: 0.8,
-                background: 'none',
-                border: 'none',
-                cursor: 'pointer',
-                textAlign: 'left'
-              }}>
-              🌐 {langLabel.toUpperCase()} <span>{mobileLangOpen ? '▲' : '▼'}</span>
-            </button>
-            {mobileLangOpen && [
-              { code: 'pt', name: 'Português' },
-              { code: 'en', name: 'English' },
-              { code: 'es', name: 'Español' },
-              { code: 'it', name: 'Italiano' },
-              { code: 'fr', name: 'Français' },
-              { code: 'de', name: 'Deutsch' },
-              { code: 'nl', name: 'Nederlands' }
-            ].map((lang) => (
-              <button
-                key={lang.code}
-                className="notranslate"
-                translate="no"
-                onClick={() => { changeLanguage(lang.code); closeMenu(); }}
-                style={{ display: 'block', width: '100%', textAlign: 'left', background: 'none', border: 'none', cursor: 'pointer', padding: '0.8rem 0 0.8rem 1rem', color: '#594a42', fontSize: '1.1rem', borderBottom: '1px solid rgba(0,0,0,0.04)', animation: 'fadeIn 0.2s ease-out' }}>
-                {lang.name}
-              </button>
-            ))}
-
-            <AccountMenu variant="mobile" />
-          </div>
-        </div>
-      )}
+      {/* ============ PHONE MENU (components/MobileMenu.tsx) ============ */}
+      <MobileMenu
+        open={isOpen}
+        onClose={closeMenu}
+        lang={ownL}
+        pageLang={pageL}
+        currentLang={pageL !== 'pt' ? pageL : trL}
+        own={ownL !== 'pt' || trL === 'pt'}
+        onLanguage={changeLanguage}
+        onSignIn={() => setLoginOpen(true)}
+      />
     </>
   );
 }

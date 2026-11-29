@@ -3,7 +3,7 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import { SITE_URL, button, esc, paragraphs, type BuiltEmail, type LayoutOptions } from './layout';
 import { deliver } from './send';
 import { BOOK_OFFERS } from '@/lib/ebook';
-import { LANG_PATH, fill, type EbookLang } from '@/lib/ebookCopy';
+import { LANG_PATH, fill, isEbookLang, type EbookLang } from '@/lib/ebookCopy';
 import { FUNNEL, freePdf } from '@/lib/funnel';
 
 /**
@@ -109,10 +109,10 @@ const COPY: Record<EbookLang, MailCopy> = {
 
 // The book's own colours (sweetEscape.css), so the e-mail looks like the page they signed up on.
 const ORANGE = '#ff4f0a';
-const COCOA = '#3c2a21';
+const COCOA = '#2a1a12';
 const PAPER = '#fdf7ec';
 const FONT = `'Outfit',Helvetica,Arial,sans-serif`;
-const HEAD = `'Unbounded','Outfit',Helvetica,Arial,sans-serif`;
+const HEAD = `'Fraunces',Georgia,'Times New Roman',serif`;
 const RECIPE_LOOK = [{ img: 'se-red.jpg', hex: '#e8364f' }, { img: 'se-caramel.jpg', hex: '#c9853c' }];
 
 /** The two free recipes side by side, like the cards on the landing page: photo, colour bar, FREE tag, name. */
@@ -147,7 +147,7 @@ function bookBlock(c: MailCopy, lang: EbookLang, base: string, href: string, pri
         <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
           <td width="34%" valign="middle" style="padding:0 14px 0 0;">
             <a href="${href}" style="text-decoration:none;"><img src="${base}/email/se-cover-${lang}.jpg" width="160" alt="Sweet Escape"
-              style="display:block;width:100%;max-width:160px;height:auto;border:0;border-radius:4px 8px 8px 4px;box-shadow:0 10px 22px rgba(60,42,33,0.25);"></a>
+              style="display:block;width:100%;max-width:160px;height:auto;border:0;border-radius:4px 8px 8px 4px;box-shadow:0 10px 22px rgba(42,26,18,0.25);"></a>
           </td>
           <td valign="middle">
             <p style="font-family:${HEAD};font-weight:700;font-size:18px;line-height:1.2;color:${COCOA};margin:0 0 8px;">${esc(c.moreTitle)}</p>
@@ -186,15 +186,55 @@ export function freeRecipesEmail(o: { firstName: string; lang: EbookLang }, base
   return { messageKey: `${FUNNEL.source}:pdf`, subject: COPY[o.lang].subject, layout: freeRecipesLayout(o, base) };
 }
 
-export async function sendFreeRecipes(db: SupabaseClient, o: { email: string; firstName: string; lang: EbookLang }) {
+export const FREE_RECIPES_KEY = `${FUNNEL.source}:pdf`;
+
+/**
+ * The 2-recipes PDF e-mail, once per address. A refused send (Resend down for a moment) is tried once more
+ * right away; anything still missing is picked up by `resendMissingFreeRecipes` from the scheduler and the
+ * team alert, so a sign-up never silently goes without their recipes (Judy, 2026-11-28).
+ */
+export async function sendFreeRecipes(db: SupabaseClient, o: { email: string; firstName: string; lang: EbookLang }): Promise<'sent' | 'failed' | 'claimed' | 'skipped'> {
   const email = o.email.trim().toLowerCase();
-  if (!email.includes('@')) return;
+  if (!email.includes('@')) return 'skipped';
+  const once = () => deliver(db, {
+    email, token: '', messageKey: FREE_RECIPES_KEY, subject: COPY[o.lang].subject, topic: 'pedido', template: 'receitas-d0', transactional: true,
+    layout: freeRecipesLayout(o),
+  });
   try {
-    await deliver(db, {
-      email, token: '', messageKey: `${FUNNEL.source}:pdf`, subject: COPY[o.lang].subject, topic: 'pedido', template: 'receitas-d0', transactional: true,
-      layout: freeRecipesLayout(o),
-    });
+    let outcome = await once();
+    if (outcome === 'failed') {
+      await new Promise(r => setTimeout(r, 1500));
+      outcome = await once();
+    }
+    if (outcome === 'failed') console.error('free recipes e-mail failed twice for', email);
+    return outcome;
   } catch (err) {
     console.error('free recipes e-mail failed for', email, err);
+    return 'failed';
   }
+}
+
+/**
+ * Safety net: every free-recipes sign-up of the last `days` days whose address has no recipes e-mail on record
+ * gets it now. Safe to run any number of times (the send claims the address first). Returns who was sent.
+ */
+export async function resendMissingFreeRecipes(db: SupabaseClient, days = 7, max = 25): Promise<{ sent: string[]; failed: string[] }> {
+  const out = { sent: [] as string[], failed: [] as string[] };
+  const since = new Date(Date.now() - days * 86_400_000).toISOString();
+  const { data: leads, error } = await db.from('funnel_leads').select('email, first_name, lang, created_at')
+    .gte('created_at', since).order('created_at', { ascending: true }).limit(500);
+  if (error || !leads?.length) return out;
+  const { data: sends } = await db.from('email_sends').select('email').eq('message_key', FREE_RECIPES_KEY).limit(10000);
+  const have = new Set((sends || []).map(r => String(r.email || '').trim().toLowerCase()));
+  const seen = new Set<string>();
+  for (const l of leads as { email: string | null; first_name: string | null; lang: string | null }[]) {
+    const email = String(l.email || '').trim().toLowerCase();
+    if (!email.includes('@') || have.has(email) || seen.has(email)) continue;
+    seen.add(email);
+    if (out.sent.length + out.failed.length >= max) break;
+    const lang: EbookLang = isEbookLang(l.lang) ? l.lang : 'en';
+    const r = await sendFreeRecipes(db, { email, firstName: (l.first_name || '').trim().split(' ')[0], lang });
+    if (r === 'sent') out.sent.push(email); else if (r === 'failed') out.failed.push(email);
+  }
+  return out;
 }
