@@ -132,6 +132,11 @@ export default function FreeRecipesThanks() {
           {email && <p>{rich(fill(t.text, { email }))}</p>}
           <a className="se-btn se-btn--primary se-btn--big" href={freePdf(lang)} target="_blank" rel="noopener" download>{t.download}</a>
           <p className="fr-thanks__spam">{t.spam}</p>
+          {/* Dolly's Instagram: where she follows up and grows her following (Andrew, 2026-11-29). */}
+          <p className="fr-thanks__follow">
+            {t.follow}{' '}
+            <a href="https://www.instagram.com/_thetropicalbakery_/" target="_blank" rel="noopener" style={{ fontWeight: 800, color: 'inherit', whiteSpace: 'nowrap' }}>📸 {t.followCta}</a>
+          </p>
         </div>
 
         {/* 2 · the book: bought (status) or the one-time offer */}

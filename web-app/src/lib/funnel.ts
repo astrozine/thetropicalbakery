@@ -71,7 +71,7 @@ export interface FunnelCopy {
   /** The "2 of the 7" strip in the hero: the whole book as seven photos, the two free ones lit up. */
   strip: { label: string; worth: string; free: string };
   form: {
-    title: string; name: string; email: string; where: string; segments: Record<Segment, string>;
+    title: string; name: string; email: string; instagram: string; where: string; segments: Record<Segment, string>;
     submit: string; submitBump: string; busy: string; fine: string; errName: string; errEmail: string; errWhere: string; errGeneric: string;
   };
   bump: { tag: string; title: string; text: string; pay: string };
@@ -81,7 +81,7 @@ export interface FunnelCopy {
   dolly: { kicker: string; title: string; text: string; sign: string };
   final: { title: string; cta: string };
   thanks: {
-    checking: string; title: string; text: string; download: string; spam: string;
+    checking: string; title: string; text: string; download: string; spam: string; follow: string; followCta: string;
     unknownTitle: string; unknownText: string; back: string;
     bookTitle: string; bookWait: string; bookPaid: string; bookDownload: string;
     otoKicker: string; otoTitle: string; otoText: string; otoMissing: string; otoPromise: string; otoPerk: string; otoCta: string; otoNo: string; otoDeclined: string;
@@ -114,6 +114,7 @@ const EN: FunnelCopy = {
     title: 'Where should I send your 2 free recipes?',
     name: 'First name',
     email: 'E-mail',
+    instagram: 'Instagram (optional)',
     where: 'Where are you?',
     segments: { local: 'Ubatuba / Paraty area', visiting: 'Visiting soon', away: 'Somewhere else' },
     submit: 'Send me the 2 recipes',
@@ -153,6 +154,8 @@ const EN: FunnelCopy = {
     text: 'I also sent them to **{email}**. No need to wait, download them right here:',
     download: 'Download my 2 recipes (PDF)',
     spam: 'No e-mail? Look in Promotions or Spam and move it to your inbox, so my next notes reach you.',
+    follow: 'Come say hi on Instagram: Dolly shares a new treat there every week.',
+    followCta: 'Follow @_thetropicalbakery_',
     unknownTitle: 'We couldn’t find your sign-up',
     unknownText: 'The link may be incomplete. Sign up again: it takes ten seconds.',
     back: 'Get the free recipes',
@@ -219,6 +222,7 @@ const PT: FunnelCopy = {
     title: 'Para onde eu mando?',
     name: 'Seu nome',
     email: 'E-mail',
+    instagram: 'Instagram (opcional)',
     where: 'Onde você está?',
     segments: { local: 'Ubatuba / Paraty e região', visiting: 'Vou visitar em breve', away: 'Em outro lugar' },
     submit: 'Quero as 2 receitas',
@@ -258,6 +262,8 @@ const PT: FunnelCopy = {
     text: 'Também mandei para **{email}**. Não precisa esperar, baixe aqui mesmo:',
     download: 'Baixar minhas 2 receitas (PDF)',
     spam: 'Não chegou? Olhe em Promoções ou Spam e mova para a caixa de entrada, assim minhas próximas cartas chegam.',
+    follow: 'Vem dizer oi no Instagram: a Dolly mostra um doce novo toda semana.',
+    followCta: 'Seguir @_thetropicalbakery_',
     unknownTitle: 'Não encontramos seu cadastro',
     unknownText: 'O link pode estar incompleto. Cadastre-se de novo: leva dez segundos.',
     back: 'Quero as receitas grátis',
@@ -324,6 +330,7 @@ const ES: FunnelCopy = {
     title: '¿Adónde te las envío?',
     name: 'Tu nombre',
     email: 'E-mail',
+    instagram: 'Instagram (opcional)',
     where: '¿Dónde estás?',
     segments: { local: 'Ubatuba / Paraty y alrededores', visiting: 'Voy a visitar pronto', away: 'En otro lugar' },
     submit: 'Quiero las 2 recetas',
@@ -363,6 +370,8 @@ const ES: FunnelCopy = {
     text: 'También te las envié a **{email}**. No hace falta esperar, descárgalas aquí mismo:',
     download: 'Descargar mis 2 recetas (PDF)',
     spam: '¿No llegó? Mira en Promociones o Spam y muévelo a tu bandeja de entrada, para que te lleguen mis próximas cartas.',
+    follow: 'Ven a saludar en Instagram: Dolly comparte un dulce nuevo cada semana.',
+    followCta: 'Seguir a @_thetropicalbakery_',
     unknownTitle: 'No encontramos tu registro',
     unknownText: 'Puede que el enlace esté incompleto. Regístrate de nuevo: tarda diez segundos.',
     back: 'Quiero las recetas gratis',
@@ -429,6 +438,7 @@ const NL: FunnelCopy = {
     title: 'Waar mag ik ze heen sturen?',
     name: 'Voornaam',
     email: 'E-mail',
+    instagram: 'Instagram (optioneel)',
     where: 'Waar ben je?',
     segments: { local: 'Ubatuba / Paraty en omgeving', visiting: 'Ik kom binnenkort langs', away: 'Ergens anders' },
     submit: 'Stuur me de 2 recepten',
@@ -468,6 +478,8 @@ const NL: FunnelCopy = {
     text: 'Ik heb ze ook naar **{email}** gestuurd. Niet wachten, download ze hier meteen:',
     download: 'Download mijn 2 recepten (pdf)',
     spam: 'Geen e-mail? Kijk bij Promoties of Spam en zet hem in je inbox, dan komen mijn volgende briefjes aan.',
+    follow: 'Zeg hallo op Instagram: Dolly deelt er elke week een nieuwe traktatie.',
+    followCta: 'Volg @_thetropicalbakery_',
     unknownTitle: 'We konden je aanmelding niet vinden',
     unknownText: 'De link is misschien onvolledig. Meld je opnieuw aan: het kost tien seconden.',
     back: 'Geef me de gratis recepten',
@@ -535,6 +547,7 @@ const DE: FunnelCopy = {
     title: 'Wohin darf ich sie schicken?',
     name: 'Vorname',
     email: 'E-Mail',
+    instagram: 'Instagram (optional)',
     where: 'Wo bist du?',
     segments: { local: 'Ubatuba / Paraty und Umgebung', visiting: 'Ich komme bald zu Besuch', away: 'Woanders' },
     submit: 'Schick mir die 2 Rezepte',
@@ -574,6 +587,8 @@ const DE: FunnelCopy = {
     text: 'Ich habe sie auch an **{email}** geschickt. Du musst nicht warten, lade sie gleich hier herunter:',
     download: 'Meine 2 Rezepte herunterladen (PDF)',
     spam: 'Keine E-Mail? Schau unter Werbung oder Spam nach und verschieb sie in deinen Posteingang, damit meine nächsten Zeilen ankommen.',
+    follow: 'Sag Hallo auf Instagram: Dolly zeigt dort jede Woche eine neue Leckerei.',
+    followCta: 'Folge @_thetropicalbakery_',
     unknownTitle: 'Wir finden deine Anmeldung nicht',
     unknownText: 'Der Link ist vielleicht unvollständig. Melde dich noch einmal an: Das dauert zehn Sekunden.',
     back: 'Gratis-Rezepte holen',

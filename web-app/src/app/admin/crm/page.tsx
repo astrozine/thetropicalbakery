@@ -81,6 +81,8 @@ interface RecipesInfo {
   boughtBook: boolean;
   /** Two-letter country of the sign-up (migration 57), null for older ones. */
   country: string | null;
+  /** Instagram handle they left (migration 59), without the @. */
+  instagram: string | null;
   /** Our e-mails to them (recipes PDF + the follow-ups) and when they opened them (migration 58 + Resend webhook). */
   sent: number;
   opened: number;
@@ -99,6 +101,7 @@ interface FunnelLeadRow {
   utm_campaign: string | null;
   utm_content: string | null;
   country?: string | null;
+  instagram?: string | null;
 }
 
 const LANG_LABEL: Record<string, string> = { en: '🇬🇧 Inglês', pt: '🇧🇷 Português', es: '🇪🇸 Espanhol', nl: '🇳🇱 Holandês', de: '🇩🇪 Alemão' };
@@ -310,7 +313,7 @@ export default function CRMAdmin() {
       for (const l of [...leads].reverse()) {
         const k = emailKey(l.email);
         const ad = [l.utm_source, l.utm_campaign, l.utm_content].filter(Boolean).join(' · ') || null;
-        const info: RecipesInfo = { at: l.created_at, lang: l.lang, ad, delivered: pdf.has(k) ? pdf.get(k)! : null, boughtBook: bookBuyers.has(k), country: l.country || null,
+        const info: RecipesInfo = { at: l.created_at, lang: l.lang, ad, delivered: pdf.has(k) ? pdf.get(k)! : null, boughtBook: bookBuyers.has(k), country: l.country || null, instagram: l.instagram || null,
           sent: opens.get(k)?.sent || 0, opened: opens.get(k)?.opened || 0, firstOpen: opens.get(k)?.first || null,
           lastOpen: opens.get(k)?.last || null, clicked: opens.get(k)?.clicked || false };
         const known = byEmail.get(k);
@@ -363,7 +366,7 @@ export default function CRMAdmin() {
     if (sortBy === 'country-opened') list = [...list].sort((a, b) => byCountry(a, b) || byOpen(a, b));
     if (!q) return list;
     return list.filter(c =>
-      [c.name, c.email, c.address, c.whatsapp, c.dietNotes, c.adminNotes, c.recipes?.ad, ...c.dietary, ...c.allergies]
+      [c.name, c.email, c.recipes?.instagram, c.address, c.whatsapp, c.dietNotes, c.adminNotes, c.recipes?.ad, ...c.dietary, ...c.allergies]
         .filter(Boolean)
         .some(v => String(v).toLowerCase().includes(q)),
     );
@@ -602,6 +605,9 @@ export default function CRMAdmin() {
                       <div><a href={`mailto:${c.email}`} style={{ display: 'inline-block', background: '#fff3c4', color: '#7a4f00', border: '1px solid #f0c94a', borderRadius: '999px', padding: '0.1rem 0.7rem', fontWeight: 800, textDecoration: 'none', overflowWrap: 'anywhere' }}>✉️ {c.email}</a></div>
                     ) : (
                       <div>✉️ {c.email || '—'}</div>
+                    )}
+                    {c.recipes?.instagram && (
+                      <div><a href={`https://www.instagram.com/${c.recipes.instagram}/`} target="_blank" rel="noopener noreferrer" style={{ display: 'inline-block', marginTop: '0.25rem', background: '#fde7f3', color: '#a0185f', border: '1px solid #f3b4d6', borderRadius: '999px', padding: '0.1rem 0.7rem', fontWeight: 800, textDecoration: 'none' }}>📸 @{c.recipes.instagram}</a></div>
                     )}
                     <div>📍 {c.address || 'Endereço não informado'}</div>
                     {c.recipes && (
