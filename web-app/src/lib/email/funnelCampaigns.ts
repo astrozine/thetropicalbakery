@@ -1,10 +1,10 @@
 /**
  * The free-recipes e-mail sequence (lib/funnel.ts SEQUENCE), one campaign per step. Sent only by the automation
  * 'receitas-sequencia' to the people whose sign-up is that many days old (groupOnly: never to the whole list), in
- * English or Portuguese (Spanish and Dutch sign-ups read the English one). Each step reaches a person once:
- * the messageKey has no date in it.
+ * Portuguese, Dutch or English (Spanish and German sign-ups read the English one). Each step reaches a person once:
+ * the messageKey has no date in it. The Dutch words live in NL_STEPS below, next to the step they translate.
  *
- * Values every step gets: lang ('en' | 'pt'). The selling steps also get `offer` (a signed welcome-price token) and
+ * Values every step gets: lang ('en' | 'pt' | 'nl'). The selling steps also get `offer` (a signed welcome-price token) and
  * `until` (when it runs out, already written out in that language).
  */
 
@@ -16,7 +16,8 @@ import { FUNNEL, freePdf } from '@/lib/funnel';
 import { BONUS_CALL_COPY } from '@/lib/bonusCall';
 
 const isPt = (v: CampaignValues) => v.lang === 'pt';
-const lang = (v: CampaignValues) => (isPt(v) ? 'pt' : 'en') as 'pt' | 'en';
+export type FunnelLang = 'pt' | 'en' | 'nl';
+const lang = (v: CampaignValues): FunnelLang => (isPt(v) ? 'pt' : v.lang === 'nl' ? 'nl' : 'en');
 /** The free call with Dolly that comes with the book, when the automation says it is on (v.call = '1'). */
 const callLine = (v: CampaignValues) => (v.call === '1' ? paragraphs(BONUS_CALL_COPY[lang(v)].line) : '');
 const track = (path: string, step: string) => `${SITE_URL}${path}${path.includes('?') ? '&' : '?'}utm_source=email&utm_medium=funil&utm_campaign=${step}`;
@@ -38,8 +39,9 @@ const base = {
   lang,
   reason: 'Você recebe este e-mail porque baixou as receitas grátis da Dolly.',
   reasonEn: 'You get this e-mail because you downloaded Dolly’s free recipes.',
+  reasonIntl: { nl: 'Je krijgt deze e-mail omdat je de gratis recepten van Dolly hebt gedownload.' },
   fields: [
-    { name: 'lang', label: 'Idioma (en ou pt)', type: 'text' as const, required: true },
+    { name: 'lang', label: 'Idioma (en, pt ou nl)', type: 'text' as const, required: true },
     { name: 'offer', label: 'Link do preço de boas-vindas (preenchido pela automação)', type: 'text' as const },
     { name: 'until', label: 'Até quando vale (preenchido pela automação)', type: 'text' as const },
   ],
@@ -261,15 +263,122 @@ const STEPS: Campaign[] = [
   },
 ];
 
+/** The Dutch version of each step, by step id. Same offers, links and promises as the English one. */
+const NL_STEPS: Record<string, Pick<Campaign, 'subject' | 'build'>> = {
+  'receitas-d1': {
+    subject: () => '3 trucjes zodat je Bliss Balls meteen lukken',
+    build: () => ({
+      preheader: 'Zachte dadels, natte handen en een heet mes. Meer is het niet.',
+      heading: 'Zin om te beginnen?',
+      body:
+        paragraphs('Gisteren kreeg je mijn twee recepten. Nog niets gemaakt? Begin met de Bliss Balls: geen oven, 20 minuten, en kinderen vinden het heerlijk om ze te rollen.') +
+        kicker('Drie trucjes uit mijn keuken', '💡') +
+        bulletList([
+          'Zachte dadels zijn het geheim. Zijn ze droog? Laat ze 10 minuten weken in warm water en giet ze goed af.',
+          'Maak je handen nat bij het rollen: het deeg plakt niet en de balletjes worden mooi glad.',
+          'Snijd de Banoffee Repen met een heet mes (even in kokend water, dan droogvegen). Perfecte laagjes, elke keer.',
+        ]) +
+        paragraphs('Geen gevriesdroogde framboos? Rol de balletjes door geraspte kokos of gehakte noten. Net zo mooi.\n\nGemaakt? Tag me op Instagram, @_thetropicalbakery_. Ik bekijk ze allemaal!\n\nNog even dit: kinderen worden snel verliefd op een nieuwe traktatie, en zijn er net zo snel op uitgekeken. Over twee dagen vertel ik je wat je daaraan doet.'),
+      cta: { label: 'Open mijn recepten', href: `${SITE_URL}${freePdf('nl')}` },
+      note: 'Liefs, Dolly',
+    }),
+  },
+  'receitas-d3': {
+    subject: () => 'En als ze uitgekeken zijn op de Bliss Balls?',
+    build: v => ({
+      preheader: 'Twee recepten gaan zo’n week mee. Dan komt “alweer dit?”.',
+      heading: 'Kinderen raken verveeld. Snel.',
+      body:
+        paragraphs('Je kent het wel. De eerste lading is een hit. De tweede gaat nog. Bij de derde krijg je dat gezicht: “alweer dit?”\n\nEn er is nog iets: niemand kan beloven dat de favoriet van jouw kind bij de twee traktaties zit die ik je stuurde. Elk kind is anders. De een is gek op chocolade, de ander eet alleen wat in de hand past, de derde wil alles wat op ijs lijkt.\n\nDaarom heeft Sweet Escape er 7. Zeven verschillende smaken, vormen en texturen, zodat je doorgaat tot je die ene vindt waar ze opnieuw om vragen.') +
+        kicker('5 extra kansen op hun favoriet', '🎯') +
+        bulletList(missing(v)) +
+        paragraphs(`En omdat het boek bij elk ingrediënt uitlegt waarom het erin zit, kun je elk recept aanpassen aan waar ze deze week gek op zijn.\n\nHet complete boek kost ${full(v)}, direct als pdf. Vindt niemand thuis een favoriet? Dan krijg je je geld terug (7 dagen garantie).`) + callLine(v),
+      cta: { label: 'Vind hun favoriet', href: bookPage(v, 'receitas-d3') },
+      note: 'Liefs, Dolly',
+    }),
+  },
+  'receitas-d5': {
+    subject: v => `Voor de verveling toeslaat: alle 7 recepten voor ${welcome(v)}`,
+    build: v => ({
+      preheader: `Alleen voor wie de gratis recepten downloadde, tot ${v.until}.`,
+      heading: `Alle 7 recepten voor ${welcome(v)}`,
+      body:
+        paragraphs(`Inmiddels hebben de Bliss Balls en de Banoffee Repen hun moment gehad. Wacht niet op dat “alweer dit?”-gezicht.\n\nDit is een welkomstprijs, alleen voor wie de gratis recepten downloadde: ${welcome(v)} in plaats van ${full(v)}. Geldig tot ${v.until}. Daarna geldt weer de gewone prijs.`) +
+        bulletList([
+          '5 nieuwe traktaties, 5 nieuwe kansen op hun favoriet',
+          'Muffins, ijssandwiches, chocoladeschildpadjes, een paarse cheesecake en ananasblokjes',
+          'Bij elk ingrediënt het waarom, zodat je je eigen versies kunt maken',
+          `${EBOOK.pages} pagina’s, direct als pdf`,
+          '7 dagen garantie: vindt niemand het lekker, dan krijg je je geld terug',
+        ]) + callLine(v),
+      cta: { label: `Ja, alle 7 voor ${welcome(v)}`, href: offerLink(v, 'receitas-d5') },
+      note: `Welkomstprijs geldig tot ${v.until}.`,
+    }),
+  },
+  'receitas-d7': {
+    subject: v => `Laatste dag: alle 7 recepten voor ${welcome(v)}`,
+    build: v => ({
+      preheader: 'Met twee recepten kom je geen maand snacktijd door.',
+      heading: 'Laatste dag',
+      body: paragraphs(`Even kort: de welkomstprijs voor Sweet Escape (${welcome(v)} in plaats van ${full(v)}) loopt af op ${v.until}.\n\nMet twee recepten kom je geen maand snacktijd door. En welke hun favoriet wordt, weet je pas als ze proeven. Met zeven heb je een echte kans.\n\nEn vindt niemand thuis er een lekker, dan geldt de 7 dagen garantie nog steeds.`) + callLine(v),
+      cta: { label: `Ja, alle 7 voor ${welcome(v)}`, href: offerLink(v, 'receitas-d7') },
+      note: 'Liefs, Dolly',
+    }),
+  },
+  'receitas-local': {
+    subject: () => 'Je bent vlakbij: kom je met me koken?',
+    build: () => ({
+      preheader: 'Een middag zoetigheid in mijn keuken in Itamambuca, traktaties voor je feest en een gratis gesprek.',
+      heading: 'Kom met me koken',
+      body:
+        paragraphs('Je vertelde dat je in de buurt van Ubatuba of Paraty bent. Dus naast de recepten zijn er nog meer manieren om elkaar te zien:') +
+        bulletList([
+          'Een workshop zoetigheid in mijn keuken in Itamambuca: elke dag om 14.00 uur, drie uur lang. Je maakt, proeft en neemt de recepten mee naar huis.',
+          'Evenementenmenu: bliss balls en repen per schaal voor je feest (thetropicalbakery.com/menu).',
+          'Voedingscoaching: een gratis gesprek van 30 minuten, online (thetropicalbakery.com/coaching/en).',
+        ]),
+      cta: { label: 'Boek mijn workshop', href: track('/cursos', 'receitas-local') },
+      note: 'Liefs, Dolly',
+    }),
+  },
+  'receitas-visita': {
+    subject: () => 'Als je ooit naar Brazilië komt, kook dan met me mee',
+    build: () => ({
+      preheader: 'Een middag in mijn keuken in Itamambuca, een retreat aan het strand of een gesprek online.',
+      heading: 'Kom kennismaken',
+      body:
+        paragraphs('Deze recepten zijn geboren in mijn keuken in Itamambuca, een paar stappen van het strand in Ubatuba, Brazilië. Kom je ooit deze kant op, of wil je vanaf thuis verder met mij, dan kan dat op drie manieren:') +
+        bulletList([
+          'Een workshop zoetigheid: een middag in mijn keuken, elke dag om 14.00 uur. Je maakt, proeft en neemt de recepten mee naar huis.',
+          'Een retreat: dagen strand, watervallen en echt eten met ons (thetropicalbakery.com/retreats).',
+          'Voedingscoaching: een gratis gesprek van 30 minuten, online, waar je ook bent (thetropicalbakery.com/coaching/en).',
+        ]),
+      cta: { label: 'Bekijk de workshops', href: track('/cursos', 'receitas-visita') },
+      note: 'Liefs, Dolly',
+    }),
+  },
+};
+
+const HERO_WORDS: Record<FunnelLang, { alt: string; kicker: string }> = {
+  pt: { alt: 'Sweet Escape: 2 receitas grátis de 7', kicker: 'Sweet Escape · da cozinha da Dolly' },
+  en: { alt: 'Sweet Escape: 2 free recipes out of 7', kicker: 'Sweet Escape · from Dolly’s kitchen' },
+  nl: { alt: 'Sweet Escape: 2 gratis recepten van de 7', kicker: 'Sweet Escape · uit Dolly’s keuken' },
+};
+
 /** Every step wears the book's look (the page they signed up on), not the bakery's tropical banner. */
-export const FUNNEL_CAMPAIGNS: Campaign[] = STEPS.map(c => ({
-  ...c,
-  build: v => ({
-    ...c.build(v),
-    look: {
-      hero: `se-hero-${lang(v)}.jpg`, heroHeight: 420, accent: '#ff4f0a',
-      heroAlt: isPt(v) ? 'Sweet Escape: 2 receitas grátis de 7' : 'Sweet Escape: 2 free recipes out of 7',
-      kicker: isPt(v) ? 'Sweet Escape · da cozinha da Dolly' : 'Sweet Escape · from Dolly’s kitchen',
-    },
-  }),
-}));
+export const FUNNEL_CAMPAIGNS: Campaign[] = STEPS.map(c => {
+  const nl = NL_STEPS[c.id];
+  const pick = (v: CampaignValues) => (lang(v) === 'nl' && nl ? nl : c);
+  return {
+    ...c,
+    subject: v => pick(v).subject(v),
+    build: v => ({
+      ...pick(v).build(v),
+      look: {
+        hero: `se-hero-${lang(v)}.jpg`, heroHeight: 420, accent: '#ff4f0a',
+        heroAlt: HERO_WORDS[lang(v)].alt,
+        kicker: HERO_WORDS[lang(v)].kicker,
+      },
+    }),
+  };
+});

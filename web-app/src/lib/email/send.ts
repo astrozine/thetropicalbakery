@@ -232,7 +232,7 @@ export async function sendCampaign(db: SupabaseClient, req: SendRequest): Promis
       icon: campaign.emoji,
       lang,
       body: (firstName ? greeting(firstName, lang) : '') + personal + content.body,
-      ...(topic.transactional ? {} : { prefsUrl, unsubscribeUrl, reason: lang === 'en' && campaign.reasonEn ? campaign.reasonEn : campaign.reason }),
+      ...(topic.transactional ? {} : { prefsUrl, unsubscribeUrl, reason: campaign.reasonIntl?.[lang] ?? (lang !== 'pt' && campaign.reasonEn ? campaign.reasonEn : campaign.reason) }),
     };
 
     const outcome = await deliver(db, {

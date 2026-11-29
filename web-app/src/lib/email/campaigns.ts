@@ -66,6 +66,8 @@ export interface Campaign {
   lang?: (v: CampaignValues) => EmailLang;
   /** `reason` in English, for sends whose lang is 'en'. */
   reasonEn?: string;
+  /** `reason` in another language (e.g. nl), for sends in that language. Falls back to reasonEn, then reason. */
+  reasonIntl?: Partial<Record<EmailLang, string>>;
   fields: CampaignField[];
   subject: (v: CampaignValues) => string;
   /** Unique per send. The same key is never delivered twice to one address. */

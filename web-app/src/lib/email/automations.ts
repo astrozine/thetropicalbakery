@@ -346,8 +346,10 @@ export async function planFor(db: SupabaseClient, def: AutomationDef, row: Autom
       const callOn = await bonusCallOn(db);
       // The end of a Brasília day, `n` days from today: when a welcome price stops working.
       const endOf = (n: number) => new Date(`${addDaysISO(today, n)}T23:59:59-03:00`);
-      const spell = (d: Date, lang: 'pt' | 'en') =>
-        d.toLocaleDateString(lang === 'pt' ? 'pt-BR' : 'en-US', { timeZone: 'America/Sao_Paulo', weekday: 'long', day: 'numeric', month: 'long' });
+      const spell = (d: Date, lang: 'pt' | 'en' | 'nl') =>
+        d.toLocaleDateString(lang === 'pt' ? 'pt-BR' : lang === 'nl' ? 'nl-NL' : 'en-US', { timeZone: 'America/Sao_Paulo', weekday: 'long', day: 'numeric', month: 'long' });
+      // Portuguese and Dutch sign-ups get their own language; everyone else (en, es, de) reads English.
+      const seqLang = (l: string) => (l === 'pt' ? 'pt' : l === 'nl' ? 'nl' : 'en');
 
       const requests: SendRequest[] = [];
       const notes: string[] = [];
@@ -360,8 +362,8 @@ export async function planFor(db: SupabaseClient, def: AutomationDef, row: Autom
           if (step.farOnly && isNearby(l.segment)) return false;
           return !(step.sells && buyers.has(l.email.toLowerCase()));
         });
-        for (const lang of ['pt', 'en'] as const) {
-          const emails = due.filter(l => (l.lang === 'pt' ? 'pt' : 'en') === lang).map(l => l.email);
+        for (const lang of ['pt', 'en', 'nl'] as const) {
+          const emails = due.filter(l => seqLang(l.lang) === lang).map(l => l.email);
           if (!emails.length) continue;
           const values: Record<string, string> = { lang };
           // The free call with Dolly that comes with the book (lib/bonusCall.ts), unless it is switched off.
