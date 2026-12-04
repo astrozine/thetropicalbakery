@@ -239,9 +239,6 @@ export default function CourseFlow({ slug }: { slug: string }) {
         {screen === 'como' && (
           <div className="ca-center ca-left">
             <h1 className="ca-q">Como é a aula</h1>
-            <div className="ca-strip">
-              {c.gallery.slice(0, 4).map(src => <img key={src} src={optimizedSrc(src, 384)} alt="Doces feitos na aula" loading="lazy" />)}
-            </div>
             <ol className="ca-steplist">
               {c.journey.map(s => <li key={s.title}><strong>{s.title}.</strong> {s.text}</li>)}
             </ol>

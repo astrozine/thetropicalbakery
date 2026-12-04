@@ -91,8 +91,6 @@
 .ca-check { width: 72px; height: 72px; margin-bottom: .9rem; border-radius: 50%; background: #2a1a12; color: #f0cf6a; font-size: 2.2rem; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 3px #faf5ec, 0 0 0 5px #c9a257; }
 
 /* how it goes */
-.ca-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .4rem; margin-bottom: 1rem; }
-.ca-strip img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 9999px 9999px 6px 6px; display: block; }
 .ca-steplist { list-style: none; margin: 0 0 .6rem; padding: 0; display: grid; gap: .6rem; counter-reset: ca; }
 .ca-steplist li { counter-increment: ca; position: relative; padding-left: 2.4rem; font-size: 1.03rem; line-height: 1.42; color: #4a3a32; }
 .ca-steplist li::before { content: counter(ca); position: absolute; left: 0; top: 0; width: 1.8rem; height: 1.8rem; border-radius: 50%; background: #2a1a12; color: #f0cf6a; font-weight: 700; display: flex; align-items: center; justify-content: center; }
