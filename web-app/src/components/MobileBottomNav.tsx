@@ -64,7 +64,7 @@ export default function MobileBottomNav() {
   ]).map(i => ({ ...i, name: shellText(i.name, ownL), path: shellHref(i.path, lang) }));
 
   return (
-    <div style={{
+    <div className="mobile-bottom-nav" style={{
       position: 'fixed',
       bottom: 0,
       left: 0,

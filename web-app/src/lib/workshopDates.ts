@@ -8,7 +8,7 @@
  * The booking form (CrmRegistrationModal) reads everything from here, including the note it shows.
  */
 export const WORKSHOP_BREAK: { lastDayBefore: string; firstDayAfter: string } | null = {
-  lastDayBefore: '2026-12-22',
+  lastDayBefore: '2026-12-18',
   firstDayAfter: '2027-02-18',
 };
 
