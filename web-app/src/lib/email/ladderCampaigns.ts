@@ -41,6 +41,54 @@ const LETTER_WORDS: Record<LetterLang, { alt: string; tipTitle: string; sign: st
 };
 const letterLang = (v: CampaignValues): LetterLang => letterSourceLang(v);
 
+/**
+ * Every letter ends with the next step (Andrew, 2026-12-04): the full book, and a free call with Dolly for anyone who
+ * finds it hard to change how they eat. Each in the reader's language, to that language's page.
+ */
+const LETTER_LADDER: Record<LetterLang, { kicker: string; book: string; bookButton: string; bookPath: string; call: string; callLink: string; callPath: string }> = {
+  en: {
+    kicker: 'More from my kitchen',
+    book: 'Love treats like these? My book Sweet Escape has my favourite recipes, step by step, made with whole foods.',
+    bookButton: 'See my book, Sweet Escape', bookPath: '/sweet-escape',
+    call: 'Finding it hard to change the way you eat, or to fit it into your life? You don’t have to do it alone. Book a free 30-minute call with me and we’ll find what works for you.',
+    callLink: 'Book a free call with Dolly', callPath: '/coaching/en',
+  },
+  pt: {
+    kicker: 'Mais da minha cozinha',
+    book: 'Gosta de doces assim? No meu livro Sweet Escape estão as minhas receitas preferidas, passo a passo, feitas com comida de verdade.',
+    bookButton: 'Ver o meu livro, Sweet Escape', bookPath: '/sweet-escape/pt',
+    call: 'Está difícil mudar a sua alimentação, ou encaixar isso na sua rotina? Você não precisa fazer isso sem ajuda. Marque uma conversa grátis de 30 minutos comigo e a gente descobre o que funciona para você.',
+    callLink: 'Marcar uma conversa grátis com a Dolly', callPath: '/coaching',
+  },
+  nl: {
+    kicker: 'Meer uit mijn keuken',
+    book: 'Hou je van zulke lekkernijen? In mijn boek Sweet Escape staan mijn favoriete recepten, stap voor stap, met pure ingrediënten.',
+    bookButton: 'Bekijk mijn boek, Sweet Escape', bookPath: '/sweet-escape/nl',
+    call: 'Vind je het moeilijk om anders te gaan eten, of om het in je leven in te passen? Je hoeft het niet alleen te doen. Plan een gratis gesprek van 30 minuten met mij, en samen zoeken we wat voor jou werkt.',
+    callLink: 'Plan een gratis gesprek met Dolly', callPath: '/coaching/nl',
+  },
+  de: {
+    kicker: 'Mehr aus meiner Küche',
+    book: 'Du magst solche Leckereien? In meinem Buch Sweet Escape findest du meine Lieblingsrezepte, Schritt für Schritt, aus vollwertigen Zutaten.',
+    bookButton: 'Mein Buch Sweet Escape ansehen', bookPath: '/sweet-escape/de',
+    call: 'Fällt es dir schwer, deine Ernährung umzustellen oder in deinen Alltag einzubauen? Du musst das nicht allein schaffen. Buch ein kostenloses 30-Minuten-Gespräch mit mir (gern auf Deutsch), und wir finden gemeinsam, was für dich funktioniert.',
+    callLink: 'Kostenloses Gespräch mit Dolly buchen (Seite auf Englisch)', callPath: '/coaching/en',
+  },
+  es: {
+    kicker: 'Más de mi cocina',
+    book: '¿Te gustan dulces así? En mi libro Sweet Escape están mis recetas favoritas, paso a paso, con ingredientes integrales.',
+    bookButton: 'Ver mi libro, Sweet Escape', bookPath: '/sweet-escape/es',
+    call: '¿Te cuesta cambiar tu forma de comer, o encajarla en tu vida? No tienes que hacerlo sin ayuda. Reserva una llamada gratis de 30 minutos conmigo y encontramos lo que funciona para ti.',
+    callLink: 'Reservar una llamada gratis con Dolly', callPath: '/coaching/es',
+  },
+};
+
+/** The letter's own button, unless it is the old free-recipes one (everyone on the list already has those). */
+const isFreeRecipesPath = (p: string) => !p || /^\/(receitas|free-recipes)(\/|$)/.test(p.trim());
+
+const callLine = (href: string, label: string) =>
+  `<p style="font-family:'Outfit',Helvetica,Arial,sans-serif;font-size:17px;line-height:1.6;margin:4px 0 18px;"><a href="${href}" style="color:#86651a;font-weight:700;text-decoration:underline;">${label} →</a></p>`;
+
 const LETTER: Campaign = {
   id: 'carta-domingo',
   theme: 'novidades',
@@ -60,8 +108,8 @@ const LETTER: Campaign = {
     { name: 'photos', label: 'Fotos (links, um por linha; vêm sozinhos quando a Dolly manda a carta)', type: 'textarea' },
     { name: 'tipTitle', label: 'Título da dica ou receita (opcional)', type: 'text', placeholder: 'A dica da semana' },
     { name: 'tip', label: 'A dica ou receita (opcional)', type: 'textarea', placeholder: 'Banana bem madura adoça sozinha: quanto mais pintadinha, menos você precisa de tâmara.' },
-    { name: 'ctaLabel', label: 'Texto do botão (opcional)', type: 'text', placeholder: 'Ver as receitas grátis' },
-    { name: 'ctaPath', label: 'Página do botão', type: 'text', placeholder: '/receitas' },
+    { name: 'ctaLabel', label: 'Texto do botão (opcional; vazio = o livro Sweet Escape)', type: 'text', placeholder: 'Ver o meu livro, Sweet Escape' },
+    { name: 'ctaPath', label: 'Página do botão (vazio = o livro na língua de cada pessoa)', type: 'text', placeholder: '/sweet-escape/pt' },
     { name: 'translations', label: 'Traduções (feitas pelo botão “Traduzir”; não precisa mexer)', type: 'textarea', help: 'Vazio = cada pessoa de outra língua recebe a versão em inglês.' },
   ],
   subject: v => v.title || titleFrom(v.story),
@@ -69,15 +117,20 @@ const LETTER: Campaign = {
   messageKey: v => `carta-domingo:${letterLang(v)}:${slug(v.title || titleFrom(v.story))}`,
   build: v => {
     const w = LETTER_WORDS[letterLang(v)];
+    const up = LETTER_LADDER[letterLang(v)];
+    const step = `carta-${slug(v.title)}`;
     return {
       preheader: (v.story || v.title || '').slice(0, 90),
       heading: v.title || titleFrom(v.story),
       heroPhoto: letterHero(v.photos, w.alt),
       body:
         letterStory(v.story, v.photos, w.alt) +
-        ((v.tip || '').trim() ? kicker(v.tipTitle || w.tipTitle) + paragraphs(v.tip) : ''),
+        ((v.tip || '').trim() ? kicker(v.tipTitle || w.tipTitle) + paragraphs(v.tip) : '') +
+        kicker(up.kicker) + paragraphs(up.call) + callLine(track(up.callPath, step), up.callLink) + paragraphs(up.book),
       afterCta: igLine(letterLang(v)),
-      cta: v.ctaLabel ? { label: v.ctaLabel, href: track(v.ctaPath || '/', `carta-${slug(v.title)}`) } : undefined,
+      cta: v.ctaLabel && !isFreeRecipesPath(v.ctaPath)
+        ? { label: v.ctaLabel, href: track(v.ctaPath, step) }
+        : { label: up.bookButton, href: track(up.bookPath, step) },
       note: w.sign,
     };
   },
