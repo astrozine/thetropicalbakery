@@ -1,9 +1,9 @@
 /**
  * The e-mails that walk people up the value ladder after their first step (plan of 2026-11-25):
  *
- * - `carta-domingo`, "Dolly's Sunday letter": one short letter a week to the whole list, in Portuguese or English.
- *   The admin sends it by hand from Admin › E-mails, written from Dolly's latest Instagram post. `byLocale` keeps
- *   Portuguese letters for Portuguese contacts and English letters for everyone else.
+ * - `carta-domingo`, "Dolly's Sunday letter": one short letter a week to the whole list. Dolly writes it in English or
+ *   Portuguese (/carta/escrever); the admin translates it into the other list languages with one button and each
+ *   contact gets their own language in the same send (`versions`, see letterVersions.ts).
  * - `livro-d1`, `livro-d3`, `livro-d7`: three e-mails for Sweet Escape buyers, 1, 3 and 7 days after the book is
  *   paid. Sent only by the automation `livro-sequencia` (groupOnly). Values: lang, book (the download link),
  *   call ('1' when the free call is on and they haven't claimed it yet), callUrl (their claim link).
@@ -16,6 +16,7 @@ import { SITE_URL, kicker, paragraphs, bulletList } from './layout';
 import type { Campaign, CampaignValues } from './campaigns';
 import { letterHero, letterStory } from './letterMail';
 import { LETTER_WRITER, prettySunday, titleFrom } from '@/lib/letter';
+import { letterSourceLang, letterVersions, type LetterLang } from './letterVersions';
 
 const isPt = (v: CampaignValues) => v.lang === 'pt';
 const lang = (v: CampaignValues) => (isPt(v) ? 'pt' : 'en') as 'pt' | 'en';
@@ -30,19 +31,30 @@ const coachingPath = (v: CampaignValues) => (isPt(v) ? '/coaching' : '/coaching/
 
 // ------------------------------------------------------------ Dolly's Sunday letter
 
+/** The letter's own words in each language (the letter itself is translated, see letterVersions.ts). */
+const LETTER_WORDS: Record<LetterLang, { alt: string; tipTitle: string; sign: string; reason: string }> = {
+  pt: { alt: 'Da cozinha da Dolly', tipTitle: 'A dica da semana', sign: 'Um beijo, Dolly', reason: 'Você recebe este e-mail porque está na lista da The Tropical Bakery.' },
+  en: { alt: 'From Dolly’s kitchen', tipTitle: 'This week’s tip', sign: 'With love, Dolly', reason: 'You get this e-mail because you’re on The Tropical Bakery’s list.' },
+  nl: { alt: 'Uit Dolly’s keuken', tipTitle: 'De tip van de week', sign: 'Liefs, Dolly', reason: 'Je krijgt deze e-mail omdat je op de lijst van The Tropical Bakery staat.' },
+  de: { alt: 'Aus Dollys Küche', tipTitle: 'Der Tipp der Woche', sign: 'Alles Liebe, Dolly', reason: 'Du bekommst diese E-Mail, weil du auf der Liste von The Tropical Bakery stehst.' },
+  es: { alt: 'De la cocina de Dolly', tipTitle: 'El consejo de la semana', sign: 'Un beso, Dolly', reason: 'Recibes este e-mail porque estás en la lista de The Tropical Bakery.' },
+};
+const letterLang = (v: CampaignValues): LetterLang => letterSourceLang(v);
+
 const LETTER: Campaign = {
   id: 'carta-domingo',
   theme: 'novidades',
   name: 'Carta de domingo da Dolly',
   emoji: '💌',
   topic: 'novidades',
-  byLocale: true,
-  lang,
-  description: 'A carta semanal para toda a lista, em português OU inglês (cada idioma vai só para quem fala). Uma história da cozinha, uma dica ou receita e um link.',
-  reason: 'Você recebe este e-mail porque está na lista da The Tropical Bakery.',
-  reasonEn: 'You get this e-mail because you’re on The Tropical Bakery’s list.',
+  lang: letterLang,
+  versions: letterVersions,
+  description: 'A carta semanal para toda a lista. A Dolly escreve em inglês ou português; o site traduz para as outras línguas e cada pessoa recebe na sua (pt, en, nl, de, es).',
+  reason: LETTER_WORDS.pt.reason,
+  reasonEn: LETTER_WORDS.en.reason,
+  reasonIntl: { nl: LETTER_WORDS.nl.reason, de: LETTER_WORDS.de.reason, es: LETTER_WORDS.es.reason },
   fields: [
-    { name: 'lang', label: 'Idioma: pt (vai para quem fala português) ou en (para todo o resto)', type: 'text', required: true, placeholder: 'pt' },
+    { name: 'lang', label: 'Idioma em que a Dolly escreveu: en ou pt (as outras línguas são traduzidas)', type: 'text', required: true, placeholder: 'en' },
     { name: 'title', label: 'Título (vira o assunto)', type: 'text', required: true, placeholder: 'O bolo que quase deu errado' },
     { name: 'story', label: 'A história (linhas em branco separam parágrafos)', type: 'textarea', required: true, placeholder: 'Domingo de chuva em Itamambuca, e a banana passou do ponto. Em vez de jogar fora, virou o bolo mais pedido da semana.' },
     { name: 'photos', label: 'Fotos (links, um por linha; vêm sozinhos quando a Dolly manda a carta)', type: 'textarea' },
@@ -50,20 +62,25 @@ const LETTER: Campaign = {
     { name: 'tip', label: 'A dica ou receita (opcional)', type: 'textarea', placeholder: 'Banana bem madura adoça sozinha: quanto mais pintadinha, menos você precisa de tâmara.' },
     { name: 'ctaLabel', label: 'Texto do botão (opcional)', type: 'text', placeholder: 'Ver as receitas grátis' },
     { name: 'ctaPath', label: 'Página do botão', type: 'text', placeholder: '/receitas' },
+    { name: 'translations', label: 'Traduções (feitas pelo botão “Traduzir”; não precisa mexer)', type: 'textarea', help: 'Vazio = cada pessoa de outra língua recebe a versão em inglês.' },
   ],
   subject: v => v.title || titleFrom(v.story),
-  messageKey: v => `carta-domingo:${lang(v)}:${slug(v.title || titleFrom(v.story))}`,
-  build: v => ({
-    preheader: (v.story || v.title || '').slice(0, 90),
-    heading: v.title || titleFrom(v.story),
-    heroPhoto: letterHero(v.photos, isPt(v) ? 'Da cozinha da Dolly' : 'From Dolly’s kitchen'),
-    body:
-      letterStory(v.story, v.photos, isPt(v) ? 'Da cozinha da Dolly' : 'From Dolly’s kitchen') +
-      ((v.tip || '').trim() ? kicker(v.tipTitle || (isPt(v) ? 'A dica da semana' : 'This week’s tip')) + paragraphs(v.tip) : ''),
-    afterCta: igLine(lang(v)),
-    cta: v.ctaLabel ? { label: v.ctaLabel, href: track(v.ctaPath || '/', `carta-${slug(v.title)}`) } : undefined,
-    note: sign(v),
-  }),
+  // One key per letter, whatever the language: nobody ever gets the same Sunday letter twice.
+  messageKey: v => `carta-domingo:${letterLang(v)}:${slug(v.title || titleFrom(v.story))}`,
+  build: v => {
+    const w = LETTER_WORDS[letterLang(v)];
+    return {
+      preheader: (v.story || v.title || '').slice(0, 90),
+      heading: v.title || titleFrom(v.story),
+      heroPhoto: letterHero(v.photos, w.alt),
+      body:
+        letterStory(v.story, v.photos, w.alt) +
+        ((v.tip || '').trim() ? kicker(v.tipTitle || w.tipTitle) + paragraphs(v.tip) : ''),
+      afterCta: igLine(letterLang(v)),
+      cta: v.ctaLabel ? { label: v.ctaLabel, href: track(v.ctaPath || '/', `carta-${slug(v.title)}`) } : undefined,
+      note: w.sign,
+    };
+  },
 };
 
 // ------------------------------------------------------------ the Thursday prompt to Dolly

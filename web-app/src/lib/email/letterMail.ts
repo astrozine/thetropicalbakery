@@ -82,12 +82,12 @@ export function letterReceivedEmail(s: LetterSubmission): BuiltEmail {
       lang: 'en',
       heroPhoto: letterHero(s.photos),
       body:
-        paragraphs(`For ${prettySunday(s.sunday)}, written in ${s.lang === 'pt' ? 'Portuguese' : 'English'}. It goes to the people on the list who read ${s.lang === 'pt' ? 'Portuguese' : 'English'}.`) +
+        paragraphs(`For ${prettySunday(s.sunday)}, written in ${s.lang === 'pt' ? 'Portuguese' : 'English'}. It goes to everyone on the list, each in their own language: the button opens it already translated into ${s.lang === 'pt' ? 'English' : 'Portuguese'}, Dutch, German and Spanish, with a preview of each.`) +
         kicker(title) +
         letterStory(s.story, s.photos) +
         (s.tip ? kicker('Her tip') + paragraphs(s.tip) : ''),
       cta: { label: 'Open it ready to send', href: adminLetterLink(s.id) },
-      note: 'Nothing is sent until you press Enviar in Admin › E-mails. You can change any word first.',
+      note: 'Nothing is sent until you press Enviar (or schedule it) in Admin › E-mails. You can change any word first.',
     },
   };
 }

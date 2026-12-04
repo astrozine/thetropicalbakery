@@ -1,9 +1,10 @@
 import 'server-only';
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { campaignById, type Campaign, type CampaignValues } from './campaigns';
-import { FROM_ADDRESS, SITE_URL, greeting, plainTextFallback, renderEmail, type LayoutOptions } from './layout';
+import { campaignById, type Campaign, type CampaignContent, type CampaignValues } from './campaigns';
+import { FROM_ADDRESS, SITE_URL, greeting, plainTextFallback, renderEmail, type EmailLang, type LayoutOptions } from './layout';
 import { canReceive, topicById } from '@/lib/emailTopics';
 import { dietLine, matchDiet } from '@/lib/dietary';
+import { versionFor } from './letterVersions';
 
 /**
  * The one place an e-mail actually leaves the building.
@@ -63,6 +64,8 @@ export interface SendRequest {
   onlyEmails?: string[];
   /** Leave these addresses out (e.g. people who already bought, on a "last seats" nudge). */
   exceptEmails?: string[];
+  /** With testEmail on a letter in several languages: which version the test shows (default: that address's own). */
+  testLang?: string;
   /** Override BATCH_LIMIT. The scheduler raises it because nobody is waiting on a click. */
   limit?: number;
 }
@@ -77,7 +80,11 @@ export interface SendResult {
   audience: number;
   messageKey: string;
   subject: string;
+  /** Dry run of a letter in several languages: who is still waiting, per language. */
+  byLang?: Record<string, number>;
 }
+
+const countByLang = (langs: string[]) => langs.reduce<Record<string, number>>((m, l) => ({ ...m, [l]: (m[l] || 0) + 1 }), {});
 
 export class SendError extends Error {
   constructor(public status: number, message: string) { super(message); }
@@ -170,6 +177,10 @@ export async function sendCampaign(db: SupabaseClient, req: SendRequest): Promis
     eligible = eligible.filter(c => ((c.locale || 'pt') === 'pt') === pt);
   }
 
+  // One message in several languages: each person gets their own; people with no version for them are left out.
+  const versions = campaign.versions?.(req.values);
+  if (versions) eligible = eligible.filter(c => !!versionFor(versions, c.locale));
+
   // A named group (e.g. the waiting list): keep only those addresses.
   if (req.onlyEmails) {
     const wanted = new Set(req.onlyEmails.map(e => e.trim().toLowerCase()).filter(Boolean));
@@ -204,6 +215,7 @@ export async function sendCampaign(db: SupabaseClient, req: SendRequest): Promis
       remaining: Math.max(0, pending.length - limit),
       audience: eligible.length,
       messageKey, subject,
+      ...(versions ? { byLang: countByLang(pending.map(c => versionFor(versions, c.locale)?.lang || '?')) } : {}),
     };
   }
 
@@ -214,7 +226,17 @@ export async function sendCampaign(db: SupabaseClient, req: SendRequest): Promis
   let sent = 0;
   let failed = 0;
 
+  const builtFor = new Map<string, { lang: EmailLang; subject: string; content: CampaignContent }>();
+  const contentFor = (locale: string | null | undefined) => {
+    if (!versions) return { lang, subject, content };
+    const v = versionFor(versions, locale) ?? req.values;
+    const key = v.lang || '';
+    if (!builtFor.has(key)) builtFor.set(key, { lang: campaign.lang?.(v) ?? lang, subject: campaign.subject(v), content: campaign.build(v) });
+    return builtFor.get(key)!;
+  };
+
   for (const person of batch) {
+    const mine = contentFor(req.testEmail ? (req.testLang ?? person.locale) : person.locale);
     const prefsUrl = person.token ? `${SITE_URL}/preferencias?token=${person.token}` : `${SITE_URL}/preferencias`;
     const unsubscribeUrl = person.token ? `${SITE_URL}/preferencias?token=${person.token}&sair=1` : prefsUrl;
     const firstName = (person.full_name || '').trim().split(' ')[0];
@@ -227,16 +249,16 @@ export async function sendCampaign(db: SupabaseClient, req: SendRequest): Promis
       : '';
 
     const layout: LayoutOptions = {
-      ...content,
+      ...mine.content,
       theme: campaign.theme,
       icon: campaign.emoji,
-      lang,
-      body: (firstName ? greeting(firstName, lang) : '') + personal + content.body,
-      ...(topic.transactional ? {} : { prefsUrl, unsubscribeUrl, reason: campaign.reasonIntl?.[lang] ?? (lang !== 'pt' && campaign.reasonEn ? campaign.reasonEn : campaign.reason) }),
+      lang: mine.lang,
+      body: (firstName ? greeting(firstName, mine.lang) : '') + personal + mine.content.body,
+      ...(topic.transactional ? {} : { prefsUrl, unsubscribeUrl, reason: campaign.reasonIntl?.[mine.lang] ?? (mine.lang !== 'pt' && campaign.reasonEn ? campaign.reasonEn : campaign.reason) }),
     };
 
     const outcome = await deliver(db, {
-      email: person.email, token: person.token, messageKey, subject,
+      email: person.email, token: person.token, messageKey, subject: mine.subject,
       topic: campaign.topic, template: campaign.id, transactional: !!topic.transactional, layout,
     });
     if (outcome === 'sent') sent += 1;
