@@ -1,0 +1,72 @@
+'use client';
+
+import React, { useEffect, useState } from 'react';
+import Link from 'next/link';
+import { optimizedSrc } from '@/lib/thumbs';
+import { COURSE_CONTENT, PRICE_FAQ } from '@/lib/courseContent';
+import { courseIsShown, useShownCourses } from '@/lib/useShownCourses';
+import {
+  WORKSHOP_BREAK, WORKSHOP_HOURS, WORKSHOP_MAX_GUESTS, WORKSHOP_MIN_GUESTS, WORKSHOP_PRICE_BRL, WORKSHOP_START,
+  WORKSHOP_WHEN_LONG, todayIso,
+} from '@/lib/workshopDates';
+import './courseApp.css';
+
+/**
+ * /cursos (2026-12-04, app-like): one job, pick your class. The facts once, three cards, and each card opens that
+ * course's tap-through booking (CourseFlow.tsx). Courses hidden in Admin › Cursos stay hidden here.
+ */
+
+const END_HOUR = `${parseInt(WORKSHOP_START, 10) + WORKSHOP_HOURS}h`;
+
+const FAQ = [
+  { q: 'Qual aula é para mim?', a: 'Está de passagem e quer uma experiência? Turismo Gastronômico. Cozinha profissionalmente? Capacitação Profissional. Quer mudar a alimentação da sua casa? Saúde, Sabores e Bem-Estar.' },
+  { q: 'Que dia e a que horas?', a: `${WORKSHOP_WHEN_LONG} Você escolhe o dia num calendário e a Dolly confirma pelo WhatsApp.` },
+  PRICE_FAQ,
+  { q: 'Preciso saber cozinhar?', a: 'Não. Cada aula começa pela base, e a Dolly acompanha de perto.' },
+];
+
+export default function CursosPhone() {
+  const shown = useShownCourses();
+  const courses = COURSE_CONTENT.filter(c => courseIsShown(shown, c.slug));
+  const [lastDay, setLastDay] = useState('');
+  useEffect(() => {
+    if (WORKSHOP_BREAK && todayIso() <= WORKSHOP_BREAK.lastDayBefore) {
+      const [, m, d] = WORKSHOP_BREAK.lastDayBefore.split('-');
+      setLastDay(`${Number(d)}/${Number(m)}`);
+    }
+  }, []);
+
+  return (
+    <main className="ca-page">
+      <section className="ca-screen">
+        <span className="ca-label">Aulas de confeitaria vegana com a Chef Dolly</span>
+        <h1 className="ca-h1">Escolha a sua aula</h1>
+        <dl className="ca-facts">
+          <div><dt>Quando</dt><dd>Todos os dias, {WORKSHOP_START} às {END_HOUR}{lastDay && <small>Última aula do ano: {lastDay}</small>}</dd></div>
+          <div><dt>Preço</dt><dd>R$ {WORKSHOP_PRICE_BRL} por pessoa<small>Grupos de {WORKSHOP_MIN_GUESTS} a {WORKSHOP_MAX_GUESTS} pessoas</small></dd></div>
+          <div><dt>Onde</dt><dd>Itamambuca, Ubatuba</dd></div>
+        </dl>
+
+        <div className="ca-cards">
+          {courses.map((c, i) => (
+            <Link key={c.slug} href={`/cursos/${c.slug}`} className={`ca-card${i === 0 ? ' is-main' : ''}`}>
+              <img src={optimizedSrc(c.heroImage, 384)} alt="" />
+              <span>
+                {i === 0 && <span className="ca-badge">A mais procurada</span>}
+                <strong>{c.title}</strong>
+                <span className="ca-card-text">{c.short}</span>
+                <span className="ca-card-go">Ver e reservar →</span>
+              </span>
+            </Link>
+          ))}
+          {courses.length === 0 && <p className="ca-hint">Novas turmas em preparo. Fale com a gente para saber das próximas datas.</p>}
+        </div>
+
+        <h2 className="ca-h1 ca-h1-sm" style={{ marginTop: '1rem' }}>Dúvidas</h2>
+        <div className="ca-faq">
+          {FAQ.map(f => <details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>)}
+        </div>
+      </section>
+    </main>
+  );
+}
