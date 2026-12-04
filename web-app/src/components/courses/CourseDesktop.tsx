@@ -1,11 +1,10 @@
 'use client';
 
 import React, { useState } from 'react';
-import SunbakedLetters from '@/components/SunbakedLetters';
 import CrmRegistrationModal from '@/components/CrmRegistrationModal';
 import { PRICE_FAQ, courseBySlug } from '@/lib/courseContent';
 import {
-  CompactCTA, CompactHero, CompactMagic, FaqFolds, Fold, OtherCourseRows, PathsFold, PhotoRow, PriceCard, RainFold, RetreatFold,
+  CompactCTA, CompactHero, FaqFolds, Fold, OtherCourseRows, PathsFold, PriceCard, RainFold, RetreatFold,
 } from '@/components/courses/CourseCompact';
 
 /**
@@ -51,47 +50,41 @@ export default function CourseDesktop({ slug }: { slug: string }) {
         </div>
       </section>
 
+      {/* Andrew, 2026-12-04: the page was too long. Everything after the story and the price now waits behind one
+          tap each, and the page ends on the booking button. */}
       <section className="cx-sec cx-sec-soft">
         <div className="cx-wrap">
-          <span className="cx-eyebrow">Passo a passo</span>
-          <h2 className="cx-h2">Como é a aula</h2>
-          <ol className="cx-steps">
-            {c.journey.map(s => <li key={s.title}><strong>{s.title}</strong>{s.text}</li>)}
-          </ol>
-          <PhotoRow images={c.gallery} />
-        </div>
-      </section>
-
-      <CompactMagic tricks={c.magic} text={c.magicIntro} />
-
-      <section className="cx-sec">
-        <div className="cx-wrap">
-          <h2 className="cx-h2">Bom saber</h2>
+          <span className="cx-eyebrow">Toque para abrir</span>
+          <h2 className="cx-h2">Tudo sobre a aula</h2>
           <div className="cx-acc">
-            <Fold emoji="🙋" title="Para quem é">
+            <Fold title="Como é a aula, passo a passo">
+              <ol className="cx-steps">
+                {c.journey.map(s => <li key={s.title}><strong>{s.title}</strong>{s.text}</li>)}
+              </ol>
+            </Fold>
+            <Fold title="As combinações mágicas da Dolly">
+              <p>{c.magicIntro}</p>
+              <ul>{c.magic.map(t => <li key={t.craving}><strong>{t.craving}:</strong> {t.trick}</li>)}</ul>
+            </Fold>
+            <Fold title="Para quem é">
               <ul>{c.whoFor.map(x => <li key={x}>{x}</li>)}</ul>
             </Fold>
             {c.retreatText && <RetreatFold text={c.retreatText} interest={c.title} onEnquire={book} />}
             {c.familyText && <RainFold text={c.familyText} onEnquire={book} />}
             <PathsFold ids={c.paths} />
-            <FaqFolds items={[PRICE_FAQ, ...c.faq]} />
+            <FaqFolds items={[PRICE_FAQ, ...c.faq.filter(f => !(c.retreatText && /hospedagem|retiro/i.test(f.q)))]} />
           </div>
         </div>
       </section>
 
       <CompactCTA
-        title="O próximo passo é seu"
+        title="Escolha o seu dia"
         text="Escolha a data no formulário. A Dolly responde pelo WhatsApp para confirmar."
         cta={c.cta}
         onCta={() => book()}
       />
 
       <OtherCourseRows currentSlug={slug} />
-
-      {/* For people who are already this deep in: Dolly's newsletter */}
-      <section className="cx-news">
-        <SunbakedLetters tone="dark" />
-      </section>
 
       <CrmRegistrationModal
         isOpen={!!enquiry}
