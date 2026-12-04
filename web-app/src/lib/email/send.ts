@@ -257,8 +257,10 @@ export async function sendCampaign(db: SupabaseClient, req: SendRequest): Promis
       ...(topic.transactional ? {} : { prefsUrl, unsubscribeUrl, reason: campaign.reasonIntl?.[mine.lang] ?? (mine.lang !== 'pt' && campaign.reasonEn ? campaign.reasonEn : campaign.reason) }),
     };
 
+    // A test gets its own key: it must neither block the real send to that address nor be skipped by an earlier test.
+    const key = req.testEmail ? `teste:${messageKey}:${mine.lang}:${Date.now()}` : messageKey;
     const outcome = await deliver(db, {
-      email: person.email, token: person.token, messageKey, subject: mine.subject,
+      email: person.email, token: person.token, messageKey: key, subject: mine.subject,
       topic: campaign.topic, template: campaign.id, transactional: !!topic.transactional, layout,
     });
     if (outcome === 'sent') sent += 1;

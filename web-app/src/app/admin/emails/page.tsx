@@ -254,8 +254,9 @@ export default function AdminEmailsPage() {
     setBusy('test'); setResult(null);
     try {
       const r = await callApi({ testEmail, testLang: previewLang || undefined });
-      setResult({ ok: true, text: `Teste enviado para ${testEmail}. Veja como chegou antes de mandar para a lista.` });
-      void r;
+      setResult(r.sent
+        ? { ok: true, text: `Teste enviado para ${testEmail}. Veja como chegou antes de mandar para a lista.` }
+        : { ok: false, text: `O teste não saiu (${r.failed ? 'falhou' : 'nada enviado'}). Tente de novo.` });
     } catch (e) { setResult({ ok: false, text: e instanceof Error ? e.message : 'Falha' }); }
     setBusy('');
     load();
