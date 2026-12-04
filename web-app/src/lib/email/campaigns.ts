@@ -61,6 +61,11 @@ export interface Campaign {
    * send everyone else (Dolly's Sunday letter). Needs `lang`.
    */
   byLocale?: boolean;
+  /**
+   * One message in several languages (Dolly's Sunday letter): the values for each language. Every contact gets the
+   * version for their locale (pt/en/nl/de/es, others English) under one message key; see letterVersions.ts.
+   */
+  versions?: (v: CampaignValues) => Partial<Record<EmailLang, CampaignValues>>;
   description: string;
   /** Line explaining to the reader why they got it. */
   reason: string;

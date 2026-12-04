@@ -4,6 +4,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { supabase } from '@/lib/supabase';
 import { CAMPAIGNS, CampaignValues, campaignById, previewValues } from '@/lib/email/campaigns';
 import { titleFrom } from '@/lib/letter';
+import { LETTER_LANGS, LETTER_LANG_FLAGS, LETTER_LANG_NAMES, letterSourceLang, letterVersions, parseTranslations, type LetterLang } from '@/lib/email/letterVersions';
 import { SITE_URL, greeting, renderEmail } from '@/lib/email/layout';
 import { EMAIL_TOPICS, MARKETING_TOPICS, TAG_LABELS, ContactTag, canReceive, topicById } from '@/lib/emailTopics';
 import DietTargeting, { DietTargetingValue, EMPTY_TARGETING } from './DietTargeting';
@@ -62,7 +63,7 @@ function ScaledPreview({ html }: { html: string }) {
   );
 }
 
-interface DryRun { subject: string; messageKey: string; audience: number; alreadySent: number; willSend: number; remainingAfter: number }
+interface DryRun { subject: string; messageKey: string; audience: number; alreadySent: number; willSend: number; remainingAfter: number; byLang?: Record<string, number> }
 
 export default function AdminEmailsPage() {
   const [campaignId, setCampaignId] = useState(CAMPAIGNS[0].id);
@@ -76,6 +77,10 @@ export default function AdminEmailsPage() {
   const [testEmail, setTestEmail] = useState('');
   const [showPreview, setShowPreview] = useState(true);
   const [diet, setDiet] = useState<DietTargetingValue>(EMPTY_TARGETING);
+  // Sunday letter in every language: which version the preview (and the test) shows, and the translate button.
+  const [previewLang, setPreviewLang] = useState<LetterLang | ''>('');
+  const [translateNote, setTranslateNote] = useState<{ ok: boolean; text: string } | null>(null);
+  const autoTranslate = useRef(false);
 
   const campaign = campaignById(campaignId)!;
   const topic = topicById(campaign.topic)!;
@@ -91,6 +96,8 @@ export default function AdminEmailsPage() {
     setDry(null);
     setResult(null);
     setDiet(EMPTY_TARGETING);
+    setPreviewLang('');
+    setTranslateNote(null);
   }, [campaignId]);
 
   // /admin/emails?campaign=box-live&title=...&treats=...: open that campaign with the fields already filled in.
@@ -112,6 +119,7 @@ export default function AdminEmailsPage() {
           });
         }
         pendingValues.current = filled;
+        autoTranslate.current = !!data;
         setCampaignId(wanted.id);
       });
       return;
@@ -119,6 +127,42 @@ export default function AdminEmailsPage() {
     pendingValues.current = filled;
     setCampaignId(wanted.id);
   }, []);
+
+  // The letter in the other list languages (lib/email/letterVersions.ts). Also fixes Dolly's typos in her own version.
+  const translate = async (from: CampaignValues) => {
+    setBusy('translate'); setTranslateNote(null);
+    try {
+      const { data: { session } } = await supabase.auth.getSession();
+      const res = await fetch('/api/carta/translate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${session?.access_token ?? ''}` },
+        body: JSON.stringify({ lang: letterSourceLang(from), title: from.title, story: from.story, tipTitle: from.tipTitle, tip: from.tip, ctaLabel: from.ctaLabel }),
+      });
+      const json = await res.json();
+      if (!res.ok) throw new Error(json.error || 'Falha na tradução');
+      const done = Object.keys(json.translations || {}) as LetterLang[];
+      setValues(prev => ({
+        ...prev,
+        ...(json.fixed ? Object.fromEntries(Object.entries(json.fixed).filter(([k, t]) => t && (prev[k] || '').trim())) : {}),
+        translations: JSON.stringify(json.translations || {}, null, 1),
+      }));
+      setTranslateNote({
+        ok: !json.errors?.length,
+        text: (done.length ? `Pronto: ${done.map(l => `${LETTER_LANG_FLAGS[l]} ${LETTER_LANG_NAMES[l]}`).join(', ')}. Veja cada uma em “Como vai chegar”.` : 'Nenhuma tradução voltou.')
+          + (json.errors?.length ? ` Falhou: ${json.errors.join(' · ')}` : ''),
+      });
+    } catch (e) {
+      setTranslateNote({ ok: false, text: e instanceof Error ? e.message : 'Falha na tradução' });
+    }
+    setBusy('');
+  };
+
+  // A letter opened from Dolly's e-mail is translated straight away.
+  useEffect(() => {
+    if (!autoTranslate.current || campaignId !== 'carta-domingo' || !(values.story || '').trim()) return;
+    autoTranslate.current = false;
+    void translate(values);
+  }, [campaignId, values]);
 
   const load = async () => {
     const [c, s, me] = await Promise.all([
@@ -168,20 +212,24 @@ export default function AdminEmailsPage() {
     return list;
   }, [audience, diet]);
 
+  const versions = useMemo(() => campaign.versions?.(values), [campaign, values]);
   const previewHtml = useMemo(() => {
-    const content = campaign.build(previewValues(campaign, values));
+    const shown = (previewLang && versions?.[previewLang]) || values;
+    const shownLang = campaign.lang?.(shown) ?? 'pt';
+    const content = campaign.build(previewValues(campaign, shown));
     return renderEmail({
+      lang: shownLang,
       ...content,
       theme: campaign.theme,
       icon: campaign.emoji,
       // Images from this server, so a photo added to public/email/ shows here before it is deployed.
       assetBase: typeof window !== 'undefined' ? window.location.origin : SITE_URL,
-      body: greeting('Dolly') + content.body,
+      body: greeting('Dolly', shownLang) + content.body,
       prefsUrl: `${SITE_URL}/preferencias?token=exemplo`,
       unsubscribeUrl: `${SITE_URL}/preferencias?token=exemplo&sair=1`,
-      reason: campaign.reason,
+      reason: campaign.reasonIntl?.[shownLang] ?? (shownLang !== 'pt' && campaign.reasonEn ? campaign.reasonEn : campaign.reason),
     });
-  }, [campaign, values]);
+  }, [campaign, values, versions, previewLang]);
 
   const callApi = async (body: Record<string, unknown>) => {
     const { data: { session } } = await supabase.auth.getSession();
@@ -205,7 +253,7 @@ export default function AdminEmailsPage() {
   const sendTest = async () => {
     setBusy('test'); setResult(null);
     try {
-      const r = await callApi({ testEmail });
+      const r = await callApi({ testEmail, testLang: previewLang || undefined });
       setResult({ ok: true, text: `Teste enviado para ${testEmail}. Veja como chegou antes de mandar para a lista.` });
       void r;
     } catch (e) { setResult({ ok: false, text: e instanceof Error ? e.message : 'Falha' }); }
@@ -328,6 +376,22 @@ export default function AdminEmailsPage() {
             {targeted.length !== audience.length && <> (de {audience.length}, filtrado por restrição)</>}.
           </p>
 
+          {campaign.id === 'carta-domingo' && (
+            <div style={{ background: '#fdf6dd', border: '2px solid #c9a257', borderRadius: '10px', padding: '0.9rem 1rem', lineHeight: 1.6 }}>
+              <strong style={{ color: '#2c3e50' }}>🌍 Uma carta, cada pessoa na sua língua</strong>
+              <p style={{ fontSize: '0.85rem', color: '#5d6d7e', margin: '0.3rem 0 0.6rem' }}>
+                Pronta em: {LETTER_LANGS.filter(l => versions?.[l]).map(l => `${LETTER_LANG_FLAGS[l]} ${l.toUpperCase()}`).join(' · ') || '—'}.
+                {' '}Quem fala outra língua recebe em inglês.
+                {Object.keys(parseTranslations(values.translations)).length === 0 && ' Ainda sem traduções.'}
+              </p>
+              <button type="button" onClick={() => translate(values)} disabled={!!busy || !(values.story || '').trim()} style={{ ...dark, background: '#2c3e50' }}>
+                {busy === 'translate' ? 'Traduzindo… (uns 30 segundos)' : 'Traduzir para as outras línguas'}
+              </button>
+              {translateNote && <p style={{ fontSize: '0.85rem', marginTop: '0.5rem', color: translateNote.ok ? '#1e6b3c' : '#c0392b', fontWeight: 'bold' }}>{translateNote.text}</p>}
+              <p style={{ fontSize: '0.78rem', color: '#7f8c8d', marginTop: '0.4rem' }}>Mudou o texto depois? Clique de novo para refazer as traduções.</p>
+            </div>
+          )}
+
           {campaign.fields.map(f => (
             <div key={f.name}>
               <label style={lbl}>{f.label}{f.required && <span style={{ color: '#c0392b' }}> *</span>}</label>
@@ -374,6 +438,7 @@ export default function AdminEmailsPage() {
               Podem receber: <strong>{dry.audience}</strong> · já receberam: <strong>{dry.alreadySent}</strong> ·
               vão receber agora: <strong>{dry.willSend}</strong>
               {dry.remainingAfter > 0 && <> · sobram {dry.remainingAfter} para um segundo clique</>}
+              {dry.byLang && <><br />Por língua: {Object.entries(dry.byLang).map(([l, n]) => `${LETTER_LANG_FLAGS[l as LetterLang] || ''} ${l.toUpperCase()} ${n}`).join(' · ')}</>}
             </div>
           )}
 
@@ -392,6 +457,19 @@ export default function AdminEmailsPage() {
               {showPreview ? 'Esconder' : 'Mostrar'}
             </button>
           </div>
+          {versions && (
+            <div style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap', marginBottom: '0.75rem' }}>
+              {LETTER_LANGS.filter(l => versions[l]).map(l => {
+                const on = (previewLang || letterSourceLang(values)) === l;
+                return (
+                  <button key={l} type="button" onClick={() => setPreviewLang(l)}
+                    style={{ border: on ? '2px solid #c9a257' : '1px solid #dfe4ea', background: on ? '#fdf6dd' : '#fff', borderRadius: '20px', padding: '0.35rem 0.8rem', cursor: 'pointer', fontWeight: on ? 'bold' : 'normal' }}>
+                    {LETTER_LANG_FLAGS[l]} {LETTER_LANG_NAMES[l]}
+                  </button>
+                );
+              })}
+            </div>
+          )}
           {showPreview && <ScaledPreview html={previewHtml} />}
           <p style={{ fontSize: '0.78rem', color: '#95a5a6', marginTop: '0.75rem', lineHeight: 1.6 }}>
             O nome (“Oi, Dolly!”) e o link de descadastro são trocados pelos de cada pessoa no envio real.

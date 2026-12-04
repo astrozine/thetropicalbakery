@@ -24,8 +24,9 @@ export async function POST(req: NextRequest) {
   const { data: isAdmin } = await supabase.rpc('is_admin');
   if (!isAdmin) return NextResponse.json({ error: 'Apenas administradores.' }, { status: 403 });
 
-  const { campaignId, values, dryRun, testEmail, diet } = (await req.json()) as {
+  const { campaignId, values, dryRun, testEmail, testLang, diet } = (await req.json()) as {
     campaignId: string;
+    testLang?: string;
     values: CampaignValues;
     dryRun?: boolean;
     testEmail?: string;
@@ -33,7 +34,7 @@ export async function POST(req: NextRequest) {
   };
 
   try {
-    const r = await sendCampaign(supabase, { campaignId, values, diet, dryRun, testEmail });
+    const r = await sendCampaign(supabase, { campaignId, values, diet, dryRun, testEmail, testLang });
 
     // The admin page's "Verificar" panel speaks in these words.
     if (dryRun) {
@@ -44,6 +45,7 @@ export async function POST(req: NextRequest) {
         alreadySent: r.skipped,
         willSend: Math.min(r.audience - r.skipped, BATCH_LIMIT),
         remainingAfter: r.remaining,
+        byLang: r.byLang,
       });
     }
 
