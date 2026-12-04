@@ -114,8 +114,7 @@ export default function AdminEmailsPage() {
         if (data) {
           Object.assign(filled, {
             lang: data.lang === 'pt' ? 'pt' : 'en', title: data.title || titleFrom(data.story || ''), story: data.story || '', tip: data.tip || '',
-            photos: (data.photos || []).join('\n'), ctaLabel: data.lang === 'pt' ? 'Ver as receitas grátis' : 'Get the free recipes',
-            ctaPath: data.lang === 'pt' ? '/receitas' : '/free-recipes',
+            photos: (data.photos || []).join('\n'),
           });
         }
         pendingValues.current = filled;
