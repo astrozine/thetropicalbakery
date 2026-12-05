@@ -11,8 +11,8 @@ export const SALE_COPY: Record<SaleLang, {
   recipesTitle: string; buyTitle: string; next: string;
 }> = {
   en: {
-    meta: 'Sweet Escape e-book: US$ 3 this week | The Tropical Bakery',
-    kicker: 'Sale this week · code SWEET3 applied',
+    meta: 'Sweet Escape e-book: US$ 3 Christmas sale | The Tropical Bakery',
+    kicker: 'Christmas sale · code SWEET3 applied',
     title: 'Kids bored of the same snack again?',
     lead: 'Sweet Escape is Dolly’s e-book of **7 colorful plant-based treats**, made with fruit, nuts and coconut. Every kid has a different favorite, so there is a color for each one.',
     ticks: ['80-page PDF, on your phone in a minute', 'No wheat, no dairy, no eggs', 'Easy enough to make with your kids'],
@@ -24,8 +24,8 @@ export const SALE_COPY: Record<SaleLang, {
     next: 'The book arrives in your inbox the moment you pay.',
   },
   nl: {
-    meta: 'Sweet Escape e-book: € 3 deze week | The Tropical Bakery',
-    kicker: 'Actie deze week · code SWEET3 toegepast',
+    meta: 'Sweet Escape e-book: € 3 kerstactie | The Tropical Bakery',
+    kicker: 'Kerstactie · code SWEET3 toegepast',
     title: 'Kinderen alweer uitgekeken op hetzelfde tussendoortje?',
     lead: 'Sweet Escape is het e-book van Dolly met **7 kleurrijke plantaardige traktaties**, gemaakt met fruit, noten en kokos. Elk kind heeft een andere favoriet, dus er is een kleur voor iedereen.',
     ticks: ['PDF van 80 pagina’s, binnen een minuut op je telefoon', 'Zonder tarwe, zuivel of eieren', 'Makkelijk om samen met de kinderen te maken'],
