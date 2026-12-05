@@ -634,7 +634,10 @@ const CSS = `
 .fc-swipe > * { scroll-snap-align: start; }
 .fc-feel__card { flex: 0 0 72%; max-width: 300px; margin: 0; }
 .fc-feel__card img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 14px; }
-.fc-feel__card figcaption { position: static; background: none; color: #594a42; padding: 0.6rem 0.1rem 0; font-size: 1rem; line-height: 1.5; font-style: italic; }
+.fc-feel__card { background: #fffdf8; border-radius: 18px; overflow: visible; box-shadow: 0 18px 40px -24px rgba(42,26,18,0.45); }
+.fc-feel__card img { border-radius: 18px 18px 0 0; }
+/* Captions were clipped by the rounded corner (Dolly, 2026-12-05): roomy padding, upright text, no clipping. */
+.fc-feel__card figcaption { position: static; background: none; color: #3d2f27; padding: 0.9rem 1.15rem 1.2rem; font-family: var(--font-heading); font-size: 1.12rem; line-height: 1.5; font-style: normal; text-align: left; overflow: visible; }
 .fc-feel__q { margin-top: 0.6rem; }
 
 .fc-pills { list-style: none; padding: 0; margin: 0 auto 0.6rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; max-width: 640px; }
