@@ -101,8 +101,17 @@ function GlobeIcon({ size = 16 }: { size?: number }) {
   return (<svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg>);
 }
 
+/** On /coaching/en, /es or /nl the coaching menu stays in that language: "/coaching#valores" becomes "/coaching/en#valores". */
+function sameCoachingLang(path: string, pathname: string | null): string {
+  const [base, hash] = path.split('#');
+  const here = Object.values(COACHING_PATH);
+  if (base !== COACHING_PATH.pt || !pathname || !here.includes(pathname)) return path;
+  return hash ? `${pathname}#${hash}` : pathname;
+}
+
 /** A menu entry: a page on the site, or (external) somewhere else, opened in a new tab so the shop stays open. */
 function NavItem({ link, style, onClick, tile = 30, children }: { link: NavLink; style: React.CSSProperties; onClick?: () => void; tile?: number; children: React.ReactNode }) {
+  const pathname = usePathname();
   const row = (
     <span style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
       {/* No emoji tiles since the 2026-11-28 redesign: only Instagram keeps its (drawn) icon. */}
@@ -110,7 +119,7 @@ function NavItem({ link, style, onClick, tile = 30, children }: { link: NavLink;
       <span style={{ display: 'flex', flexDirection: 'column', lineHeight: 1.2 }}>{children}</span>
     </span>
   );
-  if (!link.external) return <Link href={link.path} onClick={onClick} style={style}>{row}</Link>;
+  if (!link.external) return <Link href={sameCoachingLang(link.path, pathname)} onClick={onClick} style={style}>{row}</Link>;
   return <a href={link.path} target="_blank" rel="noopener noreferrer" onClick={onClick} className="notranslate" translate="no" style={style}>{row}</a>;
 }
 
