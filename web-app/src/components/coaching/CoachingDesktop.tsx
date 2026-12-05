@@ -4,7 +4,7 @@ import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { optimizedSrc } from '@/lib/thumbs';
 import { COACHING_COPY, COACHING_PRICES, type CoachingLang, type CoachingScreen } from '@/lib/coachingCopy';
-import { BookCall, LangSwitch, PHOTOS, PILLAR_TONES, Price, STAY_HREF, WaButton } from './coachingParts';
+import { BookCall, LangSwitch, PHOTOS, PILLAR_TONES, Price, ServingIdeas, STAY_HREF, WaButton } from './coachingParts';
 
 /**
  * The coaching page on a computer (Dolly's brief, 2026-12-05): short, editorial, Burle Marx. Each chapter has its own
@@ -146,6 +146,7 @@ export default function CoachingDesktop({ lang }: { lang: CoachingLang }) {
               <img key={src} className={`${BEDS[n]} bm-ring`} src={optimizedSrc(src, 640)} alt={t.taste.alts[n]} width={1000} height={1333} loading="lazy" />
             ))}
           </div>
+          <ServingIdeas {...t.taste.serving} />
           <h3 className="cc-h3 cc-center">{t.taste.dayTitle}</h3>
           <ol className="cc-timeline">
             {t.taste.day.map(d => <li key={d.title}><b>{d.title}</b><span>{d.text}</span></li>)}

@@ -72,6 +72,8 @@ export interface CoachingCopy {
   taste: {
     kicker: string; title: string; intro: string; alts: string[];
     dayTitle: string; day: Item[]; dayNote: string;
+    /** Generated photos (Andrew, 2026-12-05): always labelled as serving ideas, never as Dolly's own kitchen. */
+    serving: { title: string; note: string; names: string[] };
   };
   dolly: { kicker: string; title: string; photoAlt: string; chips: string[]; lines: string[]; quote: string; story: string };
   options: {
@@ -176,7 +178,7 @@ export const COACHING_COPY: Record<CoachingLang, CoachingCopy> = {
     taste: {
       kicker: 'Na prática',
       title: 'Farto, colorido e de verdade',
-      intro: 'Tudo aqui saiu da cozinha da Dolly, em Itamambuca.',
+      intro: 'Estes doces saíram da cozinha da Dolly, em Itamambuca.',
       alts: ['Bolinhas de frutas vermelhas com cerejas', 'Cheesecake com calda de frutas vermelhas', 'Torta de pistache com kiwi', 'Mini bolos com flores e calda de chocolate'],
       dayTitle: 'Um dia no seu prato',
       day: [
@@ -188,6 +190,7 @@ export const COACHING_COPY: Record<CoachingLang, CoachingCopy> = {
         { title: 'E a sobremesa', text: 'Uma bliss ball de tâmara e castanha. Sim, tem doce.' },
       ],
       dayNote: 'Um exemplo. O seu cardápio é feito com você, com o que tem na sua feira.',
+      serving: { title: 'Ideias para o prato', note: 'Fotos ilustrativas de pratos do dia a dia, como os que a gente planeja junto.', names: ['Buddha bowl', 'Salada arco-íris', 'Rúcula com cogumelos e nozes', 'Curry de abóbora e lentilha'] },
     },
     dolly: {
       kicker: 'Sua coach',
@@ -333,7 +336,7 @@ export const COACHING_COPY: Record<CoachingLang, CoachingCopy> = {
     taste: {
       kicker: 'A taste',
       title: 'Abundant, colourful and real',
-      intro: 'Everything here came out of Dolly’s kitchen in Itamambuca.',
+      intro: 'These treats came out of Dolly’s kitchen in Itamambuca.',
       alts: ['Red berry bliss balls with cherries', 'Cheesecake with red berry topping', 'Pistachio tart with kiwi', 'Mini cakes with flowers and chocolate sauce'],
       dayTitle: 'A day on your plate',
       day: [
@@ -345,6 +348,7 @@ export const COACHING_COPY: Record<CoachingLang, CoachingCopy> = {
         { title: 'Dessert', text: 'A date and nut bliss ball. Yes, there is dessert.' },
       ],
       dayNote: 'Just an example. Your menu is made with you, from what your market has.',
+      serving: { title: 'Serving ideas', note: 'Illustrative photos of everyday dishes, like the ones we plan together.', names: ['Buddha bowl', 'Rainbow salad', 'Rocket with mushrooms and walnuts', 'Pumpkin and lentil curry'] },
     },
     dolly: {
       kicker: 'Meet your coach',
@@ -490,7 +494,7 @@ export const COACHING_COPY: Record<CoachingLang, CoachingCopy> = {
     taste: {
       kicker: 'En la mesa',
       title: 'Abundante, colorido y real',
-      intro: 'Todo lo que ves salió de la cocina de Dolly en Itamambuca.',
+      intro: 'Estos dulces salieron de la cocina de Dolly en Itamambuca.',
       alts: ['Bolitas de frutos rojos con cerezas', 'Tarta de queso vegana con frutos rojos', 'Tarta de pistacho con kiwi', 'Minipasteles con flores y salsa de chocolate'],
       dayTitle: 'Un día en tu plato',
       day: [
@@ -502,6 +506,7 @@ export const COACHING_COPY: Record<CoachingLang, CoachingCopy> = {
         { title: 'Postre', text: 'Una bliss ball de dátiles y frutos secos. Sí, hay postre.' },
       ],
       dayNote: 'Solo un ejemplo. Tu menú se hace contigo, con lo que hay en tu mercado.',
+      serving: { title: 'Ideas para el plato', note: 'Fotos ilustrativas de platos del día a día, como los que planeamos juntas.', names: ['Buddha bowl', 'Ensalada arcoíris', 'Rúcula con setas y nueces', 'Curry de calabaza y lentejas'] },
     },
     dolly: {
       kicker: 'Tu coach',
@@ -647,7 +652,7 @@ export const COACHING_COPY: Record<CoachingLang, CoachingCopy> = {
     taste: {
       kicker: 'Proeven',
       title: 'Overvloedig, kleurrijk en echt',
-      intro: 'Alles wat je hier ziet, komt uit Dolly’s keuken in Itamambuca.',
+      intro: 'Deze lekkernijen komen uit Dolly’s keuken in Itamambuca.',
       alts: ['Bliss balls van rood fruit met kersen', 'Cheesecake met een topping van rood fruit', 'Pistachetaart met kiwi', 'Mini-taartjes met bloemen en chocoladesaus'],
       dayTitle: 'Een dag op je bord',
       day: [
@@ -659,6 +664,7 @@ export const COACHING_COPY: Record<CoachingLang, CoachingCopy> = {
         { title: 'Dessert', text: 'Een bliss ball van dadels en noten. Ja, er is dessert.' },
       ],
       dayNote: 'Gewoon een voorbeeld. Jouw menu maken we samen, met wat jouw markt aanbiedt.',
+      serving: { title: 'Ideeën voor op je bord', note: 'Illustratieve foto’s van alledaagse gerechten, zoals we ze samen plannen.', names: ['Buddha bowl', 'Regenboogsalade', 'Rucola met paddenstoelen en walnoten', 'Pompoen-linzencurry'] },
     },
     dolly: {
       kicker: 'Je coach',
