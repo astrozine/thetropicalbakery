@@ -103,7 +103,7 @@ export const COACHING_COPY: Record<CoachingLang, CoachingCopy> = {
     feel: {
       lead: 'Talvez você esteja cansada de tanta neura com comida. E de brigar com o seu corpo.',
       cards: [
-        { alt: 'Mulheres à mesa dividindo doces e frutas', text: 'Você quer alimentar melhor a sua família.' },
+        { alt: 'Bolinhas de frutas vermelhas com cerejas e morangos, de perto', text: 'Você quer alimentar melhor a sua família.' },
         { alt: 'Amigas num brunch no jardim', text: 'Você quer saúde sem obsessão.' },
         { alt: 'Amigas na calçada dividindo uma caixa de doces saudáveis', text: 'Você quer se olhar no espelho com gentileza.' },
       ],
@@ -313,7 +313,7 @@ export const COACHING_COPY: Record<CoachingLang, CoachingCopy> = {
     feel: {
       lead: 'Maybe you are tired of all the stress around food. And of fighting your body.',
       cards: [
-        { alt: 'Women at a table sharing treats and fruit', text: 'You want to feed your family better.' },
+        { alt: 'Close-up of red berry bliss balls with cherries and strawberries', text: 'You want to feed your family better.' },
         { alt: 'Friends at a garden brunch', text: 'You want health without obsession.' },
         { alt: 'Friends on the sidewalk sharing a box of healthy treats', text: 'You want to look in the mirror with kindness.' },
       ],
@@ -523,7 +523,7 @@ export const COACHING_COPY: Record<CoachingLang, CoachingCopy> = {
     feel: {
       lead: 'Quizás estás cansada de tanta ansiedad con la comida. Y de pelearte con tu cuerpo.',
       cards: [
-        { alt: 'Mujeres en la mesa compartiendo dulces y fruta', text: 'Quieres alimentar mejor a tu familia.' },
+        { alt: 'Bolitas de frutos rojos con cerezas y fresas, de cerca', text: 'Quieres alimentar mejor a tu familia.' },
         { alt: 'Amigas en un brunch en el jardín', text: 'Quieres salud sin obsesión.' },
         { alt: 'Amigas en la acera compartiendo una caja de dulces saludables', text: 'Quieres mirarte al espejo con cariño.' },
       ],
@@ -733,7 +733,7 @@ export const COACHING_COPY: Record<CoachingLang, CoachingCopy> = {
     feel: {
       lead: 'Misschien ben je het gepieker over eten gewoon moe. En het vechten met je lichaam.',
       cards: [
-        { alt: 'Vrouwen aan tafel die lekkers en fruit delen', text: 'Je wilt je gezin beter voeden.' },
+        { alt: 'Close-up van rode-bessenballetjes met kersen en aardbeien', text: 'Je wilt je gezin beter voeden.' },
         { alt: 'Vriendinnen bij een brunch in de tuin', text: 'Je wilt gezondheid zonder obsessie.' },
         { alt: 'Vriendinnen op straat die een doos gezonde zoetigheden delen', text: 'Je wilt met zachtheid in de spiegel kijken.' },
       ],
