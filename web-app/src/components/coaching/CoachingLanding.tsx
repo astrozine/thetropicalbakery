@@ -43,7 +43,7 @@ function Price({ brl, lang }: { brl: number; lang: CoachingLang }) {
 
 /** The seven colors of the plate (Dolly's own frame, from the seven colors of Sweet Escape). */
 const COLOR_DOTS = ['#4f8a3a', '#d33a3a', '#6b3c8f', '#e67e22', '#e9c23a', '#f3ede0', '#8a5a2b'];
-const FEEL_IMGS = ['/coaching/people-table.webp', '/coaching/people-garden.webp', '/coaching/people-street.webp'];
+const FEEL_IMGS = ['/coaching/treat-raspberry.webp', '/coaching/people-garden.webp', '/coaching/people-street.webp'];
 /** The six building blocks from Paradise Pantry, with the illustrations from the guide. */
 const PANTRY_IMGS = ['fats', 'sweet', 'structure', 'flavors', 'toppings', 'color'].map(n => `/coaching/pantry-${n}.webp`);
 /** The page is short now (Nov 2026): longer explanations sit behind these taps. */
