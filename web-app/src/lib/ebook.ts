@@ -31,7 +31,33 @@ export const EBOOK = {
 export const BOOK_OFFERS = {
   full: { brl: EBOOK.priceBRL, usd: EBOOK.priceUSD, eur: EBOOK.priceEUR },
   welcome: { brl: 27, usd: 5, eur: 5 },
+  /** The ad-only sale (code SWEET3, see BOOK_SALE): the US$ 9 book for US$ 3. Every row needs its own brl (stripeAmountFor). */
+  sale: { brl: 16, usd: 3, eur: 3 },
+  /** Not a book: the one-time "cook it live with Dolly" class offered right after a sale purchase (lib/payments/ebook.ts). */
+  live: { brl: 97, usd: 19, eur: 19 },
 } as const;
+
+/**
+ * The discount code behind the ad-only sale pages (/sweet-escape/sale, /sweet-escape/nl/sale). The ad link applies it,
+ * nobody types it. The server takes it until `endsAt`; after that the order is simply full price.
+ */
+export const BOOK_SALE = { code: 'SWEET3', endsAt: '2026-12-22T02:59:59Z', normalUSD: 9 } as const;
+export const saleOpen = (now = Date.now()) => now < Date.parse(BOOK_SALE.endsAt);
+export const isSaleCode = (v: unknown) => typeof v === 'string' && v.trim().toUpperCase() === BOOK_SALE.code && saleOpen();
+
+/** The live class with Dolly, sold only as the one-time offer after a sale purchase. */
+export const LIVE_CLASS = {
+  lineName: 'Aula ao vivo com Dolly (online 45 min)',
+  title: 'Live class with Dolly (45 min, online)',
+  minutes: 45,
+  /** What a single coaching session normally costs (lib/coachingCopy.ts COACHING_PRICES), shown as the "normally" price. */
+  normalUSD: 29,
+  normalEUR: 27,
+} as const;
+
+/** Which offer an order stored at this BRL total was (the total is the one thing every order row keeps). */
+export const offerForBRL = (totalBRL: number): BookOffer =>
+  (Object.keys(BOOK_OFFERS) as BookOffer[]).find(k => Math.abs(BOOK_OFFERS[k].brl - totalBRL) < 0.01) ?? 'full';
 
 /** The two currencies Stripe charges the book in. */
 export type StripeCurrency = 'usd' | 'eur';

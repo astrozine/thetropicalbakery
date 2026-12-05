@@ -1,0 +1,34 @@
+/* The ad-only sale page: Sweet Escape's orange look, big type for 45+ eyes. */
+.sl .sl-hero { text-align: center; }
+.sl .sl-title { font-family: var(--font-heading); font-weight: 800; font-size: clamp(1.7rem, 6.4vw, 2.5rem); line-height: 1.15; margin: 0 0 1rem; color: #2a1a12; }
+.sl .sl-cover { display: block; width: min(200px, 55vw); height: auto; margin: 0 auto 1rem; border-radius: 10px; box-shadow: 0 14px 30px rgba(42, 26, 18, 0.22); }
+.sl .sl-lead { font-size: 1.15rem; line-height: 1.6; color: #3d2a20; margin: 0 0 1rem; }
+.sl .sl-price { margin: 0 0 0.6rem; }
+.sl .sl-price .fr-offer__price { font-size: 3rem; }
+.sl .sl-price .fr-offer__was { font-size: 1.1rem; }
+.sl .sl-ticks { list-style: none; padding: 0; margin: 0 auto 1.2rem; max-width: 26rem; text-align: left; }
+.sl .sl-ticks li { font-size: 1.08rem; line-height: 1.5; padding: 0.3rem 0 0.3rem 1.8rem; position: relative; color: #2a1a12; }
+.sl .sl-ticks li::before { content: '✓'; position: absolute; left: 0.2rem; color: var(--se-orange-deep); font-weight: 800; }
+.sl .sl-recipes ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.7rem; }
+.sl .sl-recipes li { display: flex; align-items: center; gap: 0.9rem; padding: 0.5rem; border-left: 6px solid; border-radius: 12px; background: #fffaf3; }
+.sl .sl-recipes img { width: 72px; height: 72px; object-fit: cover; border-radius: 10px; flex: none; }
+.sl .sl-recipes b { display: block; font-size: 0.95rem; letter-spacing: 1px; text-transform: uppercase; }
+.sl .sl-recipes span { display: block; font-size: 1.05rem; line-height: 1.35; color: #2a1a12; }
+.sl .sl-code { font-weight: 700; color: #1f6b3a; background: #ecf8ef; border-radius: 10px; padding: 0.6rem 0.8rem; font-size: 1.02rem; }
+.sl .sl-next { font-size: 1rem; color: #5b463a; text-align: center; margin: 1rem 0 0; }
+
+/* The live-class offer on the thank-you page. */
+.sl-live { margin: 1.4rem 0 0.4rem; padding: 1.3rem 1.1rem; border: 3px dashed var(--se-orange); border-radius: 20px; background: #fffaf3; text-align: left; }
+.sl-live .se-kicker { text-align: center; }
+.sl-live h2 { font-family: var(--font-heading); font-weight: 800; font-size: clamp(1.4rem, 5.4vw, 1.9rem); line-height: 1.2; margin: 0 0 0.7rem; color: #2a1a12; text-align: center; }
+.sl-live__photo { display: block; width: 100%; max-width: 360px; height: auto; margin: 0 auto 0.9rem; border-radius: 14px; }
+.sl-live p { font-size: 1.1rem; line-height: 1.6; color: #3d2a20; margin: 0 0 0.8rem; }
+.sl-live ul { list-style: none; margin: 0 0 1rem; padding: 0; }
+.sl-live li { font-size: 1.06rem; line-height: 1.5; margin: 0.25rem 0; padding-left: 1.7rem; position: relative; }
+.sl-live li::before { content: '✓'; position: absolute; left: 0.2rem; color: var(--se-orange-deep); font-weight: 800; }
+.sl-live__price { text-align: center; margin: 0 0 0.9rem; }
+.sl-live__price b { display: block; font-family: var(--font-heading); font-size: 2.2rem; color: var(--se-orange-deep); }
+.sl-live__price s { color: #7a6458; font-size: 1.05rem; }
+.sl-live .se-btn { width: 100%; }
+.sl-live__small { font-size: 0.98rem !important; color: #5b463a !important; text-align: center; margin: 0.6rem 0 0.4rem !important; }
+.sl-live__no { display: block; margin: 0.4rem auto 0; background: none; border: 0; color: #5b463a; text-decoration: underline; font-size: 1rem; padding: 0.6rem; cursor: pointer; }

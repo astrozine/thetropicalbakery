@@ -3,7 +3,7 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import { SITE_URL, button, copyBox, esc, kicker, orderTable, paragraphs, bulletList, type BuiltEmail, type LayoutOptions } from './layout';
 import { deliver } from './send';
 import { formatBRL } from '@/lib/deliveryZones';
-import { EBOOK, usdForBRL } from '@/lib/ebook';
+import { EBOOK, offerForBRL, usdForBRL } from '@/lib/ebook';
 import { PERK_COPY } from '@/lib/bookPerk';
 import { EBOOK_COPY, LANG_LABEL, fill, type EbookLang } from '@/lib/ebookCopy';
 import { BONUS_CALL_COPY, claimPath } from '@/lib/bonusCall';
@@ -103,7 +103,8 @@ const callBlock = (o: EbookReceipt) => {
 };
 
 export async function sendEbookPaid(db: SupabaseClient, o: EbookReceipt) {
-  await send(db, o, ebookPaidEmail(o, await bonusCallOn(db)));
+  // Sale buyers (US$ 3) were offered the paid live class instead; the free call would undercut it.
+  await send(db, o, ebookPaidEmail(o, offerForBRL(o.total) !== 'sale' && await bonusCallOn(db)));
 }
 
 /** `call`: whether the free call with Dolly is on (Admin › Ligação grátis above 0). */
@@ -131,4 +132,44 @@ export function ebookPaidEmail(o: EbookReceipt, call: boolean): BuiltEmail {
     note: fill(m.paidNote, v),
     ...bookLook(o),
   } };
+}
+
+/** The live class with Dolly (the one-time offer after the sale): what they bought and what happens next. English or Dutch. */
+const LIVE_MAIL = {
+  en: {
+    subject: 'You’re booked: a live class with Dolly',
+    preheader: 'Dolly will write to you within a day to pick a time.',
+    heading: 'Your live class with Dolly',
+    hi: 'Hi {name},',
+    text: [
+      'Thank you! You just booked a 45-minute live video class with Dolly. Pick any recipe from Sweet Escape and you cook it together, step by step, with your kids in the kitchen if you like.',
+      'Dolly will write to you within one day (by e-mail, or WhatsApp if you gave us your number) to pick a day and time that suits you. Classes run in English, Dutch, Portuguese or German.',
+      'Tip: choose your recipe beforehand so you have the ingredients ready.',
+    ],
+    note: 'You paid {price}. Order {ref}.',
+  },
+  nl: {
+    subject: 'Geboekt: een live les met Dolly',
+    preheader: 'Dolly schrijft je binnen een dag om een moment te kiezen.',
+    heading: 'Je live les met Dolly',
+    hi: 'Hoi {name},',
+    text: [
+      'Dank je wel! Je hebt net een live videoles van 45 minuten met Dolly geboekt. Kies een recept uit Sweet Escape en jullie maken het samen, stap voor stap, gerust met de kinderen erbij.',
+      'Dolly schrijft je binnen één dag (per e-mail, of via WhatsApp als je je nummer gaf) om samen een dag en uur te kiezen. De les kan in het Nederlands, Engels, Portugees of Duits.',
+      'Tip: kies je recept vooraf, dan liggen de ingrediënten klaar.',
+    ],
+    note: 'Je betaalde {price}. Bestelling {ref}.',
+  },
+} as const;
+
+export async function sendLiveClassPaid(db: SupabaseClient, o: EbookReceipt) {
+  const m = o.lang === 'nl' ? LIVE_MAIL.nl : LIVE_MAIL.en;
+  const body = hello(m.hi, o.customerName) + paragraphs(m.text.join('\n\n'));
+  await send(db, o, { messageKey: `live-class-paid:${o.reference}`, subject: m.subject, layout: {
+    preheader: m.preheader,
+    heading: m.heading,
+    body,
+    note: fill(m.note, { price: money(o), ref: o.reference }),
+    ...bookLook({ ...o, lang: o.lang === 'nl' ? 'nl' : 'en' }),
+  } });
 }

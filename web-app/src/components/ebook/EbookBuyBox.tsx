@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import { supabase } from '@/lib/supabase';
-import { BOOK_OFFERS, EBOOK } from '@/lib/ebook';
+import { BOOK_OFFERS, BOOK_SALE, EBOOK } from '@/lib/ebook';
 import { EBOOK_COPY, EBOOK_LANGS, LANG_LABEL, fill, type EbookLang } from '@/lib/ebookCopy';
 import { trackMeta } from '@/lib/metaPixel';
 import { EnglishNotice, rich } from './EbookLang';
@@ -19,13 +19,13 @@ interface PixResult { reference: string; key: string; payload: string; base64: s
 export default function EbookBuyBox({ lang = 'en', translated = false, offer }: {
   lang?: EbookLang;
   translated?: boolean;
-  /** A welcome-price link (free-recipes e-mails): shown at that price, and the server checks it again. */
+  /** A welcome-price link (free-recipes e-mails) or the sale code: shown at that price, and the server checks it again. */
   offer?: string;
 }) {
   const c = EBOOK_COPY[lang];
   const f = c.form;
   // Stripe charges dollars or euros; Pix, Mercado Pago and PayPal charge reais. The button always shows what the chosen way charges.
-  const prices = BOOK_OFFERS[offer ? 'welcome' : 'full'];
+  const prices = BOOK_OFFERS[offer === BOOK_SALE.code ? 'sale' : offer ? 'welcome' : 'full'];
   const reais = `R$ ${prices.brl}`;
 
   // The R$ / US$ switch and the ways to pay in each (BookPay): the same picker as the free-recipes pages.
