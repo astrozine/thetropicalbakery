@@ -25,6 +25,7 @@ export function useEbookPayment(ref: string, k: string) {
   const [firstName, setFirstName] = useState('');
   const [method, setMethod] = useState('');
   const [book, setBook] = useState('');
+  const [offer, setOffer] = useState('');
   const ran = useRef(false);
   const tracked = useRef(false);
 
@@ -41,6 +42,7 @@ export function useEbookPayment(ref: string, k: string) {
         setFirstName(j.firstName || '');
         setMethod(j.method || '');
         setBook(j.book || '');
+        setOffer(j.offer || '');
         if (j.paid && !tracked.current) {
           tracked.current = true;
           trackMeta('Purchase', { value: Number(j.total) || EBOOK.priceBRL, content_name: EBOOK.id, content_type: 'product', num_items: 1 }, ref);
@@ -69,5 +71,5 @@ export function useEbookPayment(ref: string, k: string) {
     return () => { stop = true; };
   }, [ref, k, provider, result, paypalToken, mpPaymentId, stripeSession]);
 
-  return { phase, firstName, method, book, provider };
+  return { phase, firstName, method, book, provider, offer };
 }

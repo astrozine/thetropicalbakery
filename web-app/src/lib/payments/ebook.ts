@@ -5,9 +5,9 @@ import { createMercadoPagoCheckout, mercadoPagoConfigured } from './mercadopago'
 import { createPayPalCheckout, paypalConfigured } from './paypal';
 import { createStripeCheckout, stripeConfigured } from './stripe';
 import { OrderError } from './order';
-import { BOOK_FILES, BOOK_OFFERS, EBOOK, STRIPE_EUR, downloadName, isBookLang, stripeMoney, type BookLang, type BookOffer, type StripeCurrency } from '@/lib/ebook';
+import { BOOK_FILES, BOOK_OFFERS, EBOOK, LIVE_CLASS, STRIPE_EUR, downloadName, isBookLang, isSaleCode, offerForBRL, stripeMoney, type BookLang, type BookOffer, type StripeCurrency } from '@/lib/ebook';
 import { generatePixData } from '@/utils/pix';
-import { sendEbookOrderReceived, sendEbookPaid } from '@/lib/email/ebookReceipts';
+import { sendEbookOrderReceived, sendEbookPaid, sendLiveClassPaid } from '@/lib/email/ebookReceipts';
 import { isEbookLang, type EbookLang } from '@/lib/ebookCopy';
 
 /**
@@ -30,7 +30,7 @@ export interface EbookOrderInput {
   lang?: string;
   /** Which language of the book they want: en, pt, es, nl or de (anything else is the English edition). */
   book?: string;
-  /** A welcome-price link from the free-recipes e-mails (offerToken). Anything invalid or expired = full price. */
+  /** A welcome-price link from the free-recipes e-mails (offerToken), or the sale code (BOOK_SALE). Anything invalid or expired = full price. */
   offer?: string;
 }
 
@@ -112,7 +112,8 @@ export interface CreatedEbookOrder {
   pix?: { payload: string; base64: string };
 }
 
-export async function createEbookOrder(input: EbookOrderInput, userToken: string | null): Promise<CreatedEbookOrder> {
+/** `live`: the order is the live class with Dolly (only createLiveClassOrder sets it, never the browser). */
+export async function createEbookOrder(input: EbookOrderInput, userToken: string | null, live = false): Promise<CreatedEbookOrder> {
   const name = text(input.name, 120);
   const email = text(input.email, 160).toLowerCase();
   const whatsapp = text(input.whatsapp, 40).replace(/\D/g, '');
@@ -135,7 +136,7 @@ export async function createEbookOrder(input: EbookOrderInput, userToken: string
   // in items_summary and verified against Stripe itself (lib/payments/stripe.ts).
   const method = input.payMethod === 'card' ? 'mercadopago' : input.payMethod === 'paypal' ? 'paypal' : input.payMethod === 'stripe' || input.payMethod === STRIPE_EUR ? 'stripe' : 'pix';
   const currency: StripeCurrency = input.payMethod === STRIPE_EUR ? 'eur' : 'usd';
-  const offer: BookOffer = offerExpiry(input.offer) ? 'welcome' : 'full';
+  const offer: BookOffer = live ? 'live' : isSaleCode(input.offer) ? 'sale' : offerExpiry(input.offer) ? 'welcome' : 'full';
   const { brl: total, usd } = BOOK_OFFERS[offer];
   const charged = stripeMoney(BOOK_OFFERS[offer][currency], currency);
   const reference = `EBK${Date.now()}${Math.random().toString(36).slice(2, 8).toUpperCase()}`.substring(0, 25);
@@ -159,7 +160,7 @@ export async function createEbookOrder(input: EbookOrderInput, userToken: string
     fulfillment: 'digital',
     user_id: userId,
     delivery_fee: 0,
-    items_summary: `1x ${EBOOK.lineName}${offer === 'welcome' ? ' · preço de boas-vindas' : ''}${method === 'stripe' ? ` · ${charged} (Stripe)` : ''}`,
+    items_summary: `1x ${live ? LIVE_CLASS.lineName : EBOOK.lineName}${offer === 'welcome' ? ' · preço de boas-vindas' : offer === 'sale' ? ' · promo SWEET3' : ''}${method === 'stripe' ? ` · ${charged} (Stripe)` : ''}`,
   };
 
   // Newest columns first, then fall back, so a missing migration never loses a sale. `order_type` has only
@@ -180,7 +181,7 @@ export async function createEbookOrder(input: EbookOrderInput, userToken: string
 
   const pix = method === 'pix' ? await generatePixData({ value: total, transactionId: reference }) : undefined;
 
-  try {
+  if (!live) try {
     await sendEbookOrderReceived(db, { reference, customerName: name, customerEmail: email, total, method, pixPayload: pix?.payload ?? null, key: ebookKey(reference), lang, book, charged: method === 'stripe' ? charged : undefined });
   } catch (e) {
     console.error('createEbookOrder: receipt e-mail failed (order is saved):', e);
@@ -205,7 +206,10 @@ export async function ebookCheckoutUrl(order: CreatedEbookOrder, email: string, 
   const saved = await findOrder(order.reference);
   if (!saved) throw new Error('order vanished after saving');
   const opts = { returnUrl, title: `${EBOOK.title} e-book (PDF) · The Tropical Bakery` };
-  if (order.method === 'stripe') return createStripeCheckout({ reference: order.reference, email: email.trim(), lang: order.lang, returnUrl, currency: order.currency, amount: BOOK_OFFERS[order.offer][order.currency] });
+
+  const live = order.offer === 'live' ? { productName: LIVE_CLASS.title, productDescription: 'The Tropical Bakery · Dolly writes to you to pick a time' } : {};
+  if (order.offer === 'live') opts.title = `${LIVE_CLASS.title} · The Tropical Bakery`;
+  if (order.method === 'stripe') return createStripeCheckout({ reference: order.reference, email: email.trim(), lang: order.lang, returnUrl, currency: order.currency, amount: BOOK_OFFERS[order.offer][order.currency], ...live });
   if (order.method === 'mercadopago') return createMercadoPagoCheckout(saved, opts);
   return createPayPalCheckout(saved, { ...opts, locale: order.lang === 'pt' ? 'pt-BR' : order.lang === 'es' ? 'es-ES' : order.lang === 'nl' ? 'nl-NL' : order.lang === 'de' ? 'de-DE' : 'en-US' });
 }
@@ -218,6 +222,8 @@ export interface EbookAccess {
   book?: BookLang;
   firstName?: string;
   total?: number;
+  /** Which offer this order was: 'sale' gets the live-class offer on the thank-you page, 'live' is the class itself. */
+  offer?: BookOffer;
 }
 
 /**
@@ -243,7 +249,23 @@ export async function ebookAccess(reference: string): Promise<EbookAccess> {
     book: bookFromAddress(data.delivery_address),
     firstName: String(data.customer_name ?? '').trim().split(' ')[0],
     total: Number(data.total_price ?? 0),
+    offer: offerForBRL(Number(data.total_price ?? 0)),
   };
+}
+
+/**
+ * The one-time offer on a sale buyer's thank-you page: one tap buys the live class with the name, e-mail and WhatsApp
+ * of the book order (reference + key prove it is theirs). Card in dollars, or euros on the Dutch page.
+ */
+export async function createLiveClassOrder(reference: string, key: string, lang: EbookLang): Promise<CreatedEbookOrder & { email: string }> {
+  if (!validKey(reference, key)) throw new OrderError(404, 'We could not find your book order.');
+  const { data } = await supabaseAdmin().from('orders').select('*').eq('pix_transaction_id', reference).maybeSingle();
+  if (!data) throw new OrderError(404, 'We could not find your book order.');
+  const order = await createEbookOrder({
+    name: String(data.customer_name ?? ''), email: String(data.customer_email ?? ''), whatsapp: String(data.customer_whatsapp ?? ''),
+    payMethod: lang === 'nl' || lang === 'de' ? STRIPE_EUR : 'stripe', lang, book: bookFromAddress(data.delivery_address),
+  }, null, true);
+  return { ...order, email: String(data.customer_email ?? '') };
 }
 
 /**
@@ -267,6 +289,15 @@ export async function signedEbookUrl(book: BookLang = 'en'): Promise<string> {
  */
 export async function sendPaidEmailForOrder(row: Record<string, unknown>) {
   const reference = String(row.pix_transaction_id ?? '');
+  if (offerForBRL(Number(row.total_price ?? 0)) === 'live') {
+    await sendLiveClassPaid(supabaseAdmin(), {
+      reference, key: ebookKey(reference), lang: langFromAddress(row.delivery_address),
+      customerName: String(row.customer_name ?? ''), customerEmail: (row.customer_email as string | null) ?? null,
+      total: Number(row.total_price ?? 0), method: String(row.payment_provider ?? ''),
+      charged: /· ((?:US\$|€) [\d.]+) \(Stripe\)/.exec(String(row.items_summary ?? ''))?.[1],
+    });
+    return;
+  }
   await sendEbookPaid(supabaseAdmin(), {
     reference, key: ebookKey(reference),
     lang: langFromAddress(row.delivery_address), book: bookFromAddress(row.delivery_address),

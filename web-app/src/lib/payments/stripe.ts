@@ -69,6 +69,9 @@ export interface StripeCheckoutInput {
   /** What to charge, from BOOK_OFFERS on the server (defaults to the full price in dollars). */
   currency?: StripeCurrency;
   amount?: number;
+  /** What the Stripe page calls it (defaults to the e-book). */
+  productName?: string;
+  productDescription?: string;
 }
 
 /** Creates the Stripe payment page for an e-book order and returns the address to send the buyer to. */
@@ -83,8 +86,8 @@ export async function createStripeCheckout(o: StripeCheckoutInput): Promise<stri
       'line_items[0][quantity]': '1',
       'line_items[0][price_data][currency]': o.currency ?? 'usd',
       'line_items[0][price_data][unit_amount]': String(Math.round((o.amount ?? EBOOK.priceUSD) * 100)),
-      'line_items[0][price_data][product_data][name]': `${EBOOK.title} e-book (PDF)`,
-      'line_items[0][price_data][product_data][description]': 'The Tropical Bakery · instant download',
+      'line_items[0][price_data][product_data][name]': o.productName ?? `${EBOOK.title} e-book (PDF)`,
+      'line_items[0][price_data][product_data][description]': o.productDescription ?? 'The Tropical Bakery · instant download',
       client_reference_id: o.reference,
       'metadata[reference]': o.reference,
       customer_email: o.email,

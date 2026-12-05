@@ -8,6 +8,8 @@ import { rich } from './EbookLang';
 import { useEbookPayment } from './useEbookPayment';
 import { PERK_COPY } from '@/lib/bookPerk';
 import { BonusCallCard } from './BonusCall';
+import LiveClassOffer from '@/components/sale/LiveClassOffer';
+import { LIVE_COPY } from '@/lib/saleCopy';
 import './sweetEscape.css';
 
 const NEXT = [
@@ -29,7 +31,8 @@ export default function EbookThanks() {
   const lang = isEbookLang(langParam) ? langParam : 'en';
   const c = EBOOK_COPY[lang].thanks;
   const fileError = q.get('erro') === '1';
-  const { phase, firstName, method, book, provider } = useEbookPayment(ref, k);
+  const { phase, firstName, method, book, provider, offer } = useEbookPayment(ref, k);
+  const saleLang = lang === 'nl' ? 'nl' : 'en';
 
   const download = `/api/ebook/download?ref=${encodeURIComponent(ref)}&k=${encodeURIComponent(k)}&lang=${lang}`;
   const name = firstName ? `, ${firstName}` : '';
@@ -44,14 +47,22 @@ export default function EbookThanks() {
 
           {phase === 'checking' && (<><div className="se-spinner" aria-hidden /><h1>{c.checking}</h1><p>{c.checkingSub}</p></>)}
 
-          {phase === 'paid' && (
+          {phase === 'paid' && offer === 'live' && (
+            <>
+              <h1>{fill(LIVE_COPY[saleLang].bookedTitle, { name })}</h1>
+              <p>{LIVE_COPY[saleLang].bookedText}</p>
+            </>
+          )}
+
+          {phase === 'paid' && offer !== 'live' && (
             <>
               <h1>{fill(c.paidTitle, { name })}</h1>
               {isEbookLang(book) && <p className="se-thanks__edition">📖 {LANG_LABEL[book]}</p>}
               <p>{rich(c.paidText)}</p>
               {fileError && <p className="se-error" role="alert">{c.fileError}</p>}
               <a className="se-btn se-btn--primary se-btn--big" href={download}>{c.download}</a>
-              <BonusCallCard lang={lang} refCode={ref} k={k} />
+              {/* Sale buyers (US$ 3) get the paid live class offer instead of the free call, which would undercut it. */}
+              {offer === 'sale' ? <LiveClassOffer lang={saleLang} refCode={ref} k={k} /> : <BonusCallCard lang={lang} refCode={ref} k={k} />}
               <div className="se-thanks__tips">
                 <b>🎁 {PERK_COPY[lang].title}</b>
                 <p style={{ margin: 0 }}>{PERK_COPY[lang].text}</p>
@@ -88,7 +99,7 @@ export default function EbookThanks() {
           )}
         </div>
 
-        {phase === 'paid' && (
+        {phase === 'paid' && offer !== 'sale' && offer !== 'live' && (
           <div className="se-next">
             <h2>{c.nextTitle}</h2>
             <div className="se-next__grid">
