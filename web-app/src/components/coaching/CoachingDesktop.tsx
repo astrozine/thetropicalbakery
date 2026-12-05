@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { optimizedSrc } from '@/lib/thumbs';
 import { COACHING_COPY, COACHING_PRICES, type CoachingLang, type CoachingScreen } from '@/lib/coachingCopy';
@@ -13,13 +13,43 @@ import { BookCall, LangSwitch, PHOTOS, PILLAR_TONES, Price, STAY_HREF, WaButton 
  * questions + the closing teal bed. One call to action everywhere: the free 30-minute call.
  */
 
-const JUMPS: CoachingScreen[] = ['reset', 'method', 'taste', 'dolly', 'options', 'faq'];
+/** The numbered chapters of the page, in order. Every section carries its number, and ends with a cue to the next. */
+const CHAPTERS: CoachingScreen[] = ['you', 'reset', 'method', 'taste', 'dolly', 'options'];
+const num = (s: CoachingScreen) => CHAPTERS.indexOf(s) + 1;
+
+/** "1 · Who it's for" over each section title. */
+function Label({ s, names, light, center }: { s: CoachingScreen; names: Record<CoachingScreen, string>; light?: boolean; center?: boolean }) {
+  return (
+    <p className={`cc-label${light ? ' cc-label--light' : ''}${center ? ' cc-center' : ''}`}>
+      <i>{num(s)}</i><span>{names[s]}</span>
+    </p>
+  );
+}
+
+/** "Next: 3 · The method ↓" at the foot of each section. */
+function NextCue({ to, next, names, light }: { to: CoachingScreen; next: string; names: Record<CoachingScreen, string>; light?: boolean }) {
+  return (
+    <a href={`#cc-${to}`} className={`cc-nextcue${light ? ' cc-nextcue--light' : ''}`}>
+      {next}: <b>{num(to)} · {names[to]}</b> <span aria-hidden>↓</span>
+    </a>
+  );
+}
 const BEDS = ['bm-bed-c', 'bm-bed-a', 'bm-bed-b', 'bm-bed-d'];
 
 export default function CoachingDesktop({ lang }: { lang: CoachingLang }) {
   const t = COACHING_COPY[lang];
+  const n = t.ui.names;
+  // The booking button follows the reader once the hero's own button has scrolled away.
+  const [sticky, setSticky] = useState(false);
+  useEffect(() => {
+    const on = () => setSticky(window.scrollY > 650);
+    on();
+    window.addEventListener('scroll', on, { passive: true });
+    return () => window.removeEventListener('scroll', on);
+  }, []);
   return (
     <div className="cc-d">
+      <BookCall className={`cc-sticky${sticky ? ' is-on' : ''}`} where="botão fixo" lang={lang} label={t.cta.short} />
       {/* ── 1. Hero: the promise on the left, Dolly in a gold-ringed garden bed on the right ── */}
       <section className="cc-hero">
         <div className="cc-hero__bed" aria-hidden />
@@ -45,21 +75,22 @@ export default function CoachingDesktop({ lang }: { lang: CoachingLang }) {
             {t.hero.signs.map(s => <li key={s.label}><span>{s.label}</span><b>{s.text}</b></li>)}
           </ul>
           <nav className="cc-jumps" aria-label={t.ui.step}>
-            {JUMPS.map((j, n) => <a key={j} href={`#cc-${j}`}><i>{n + 1}</i>{t.ui.names[j]}</a>)}
+            {CHAPTERS.map(j => <a key={j} href={`#cc-${j}`}><i>{num(j)}</i>{n[j]}</a>)}
           </nav>
         </div>
       </section>
 
       {/* ── 3. Who it's for: a big statement beside the four familiar struggles ── */}
-      <section className="cc-sec cc-you">
+      <section id="cc-you" className="cc-sec cc-you">
         <div className="cc-wrap cc-you__grid">
           <div>
-            <p className="cc-kicker">{t.you.kicker}</p>
+            <Label s="you" names={n} />
             <h2 className="cc-h2">{t.you.title}</h2>
             <p className="cc-you__turn">{t.you.turn}</p>
           </div>
           <ol className="cc-you__list">{t.you.items.map(p => <li key={p}>{p}</li>)}</ol>
         </div>
+        <div className="cc-wrap"><NextCue to="reset" next={t.ui.next} names={n} /></div>
       </section>
 
       {/* ── 4. The Reset: teal band under the Copacabana wave, the gains on a linen card ── */}
@@ -67,7 +98,7 @@ export default function CoachingDesktop({ lang }: { lang: CoachingLang }) {
       <section id="cc-reset" className="cc-sec cc-reset">
         <div className="cc-wrap cc-reset__grid">
           <div>
-            <p className="cc-kicker cc-kicker--gold">{t.reset.kicker}</p>
+            <Label s="reset" names={n} light />
             <h2 className="cc-h2 cc-h2--light notranslate" translate="no">{t.reset.title}</h2>
             <p className="cc-reset__lead">{t.reset.lead}</p>
             <p className="cc-reset__not">{t.reset.not}</p>
@@ -79,12 +110,13 @@ export default function CoachingDesktop({ lang }: { lang: CoachingLang }) {
             <ul className="cc-gains">{t.reset.gains.map(g => <li key={g}>{g}</li>)}</ul>
           </div>
         </div>
+        <div className="cc-wrap"><NextCue to="method" next={t.ui.next} names={n} light /></div>
       </section>
 
       {/* ── 5. The method: four colour beds, one per pillar ── */}
       <section id="cc-method" className="cc-sec cc-method">
         <div className="cc-wrap">
-          <p className="cc-kicker cc-center">{t.method.kicker}</p>
+          <Label s="method" names={n} center />
           <h2 className="cc-h2 cc-center">{t.method.title}</h2>
           <ol className="cc-beds">
             {t.method.pillars.map((p, n) => (
@@ -95,6 +127,7 @@ export default function CoachingDesktop({ lang }: { lang: CoachingLang }) {
               </li>
             ))}
           </ol>
+          <NextCue to="taste" next={t.ui.next} names={n} />
         </div>
       </section>
 
@@ -103,7 +136,7 @@ export default function CoachingDesktop({ lang }: { lang: CoachingLang }) {
         <div className="cc-wrap">
           <div className="cc-taste__head">
             <div>
-              <p className="cc-kicker">{t.taste.kicker}</p>
+              <Label s="taste" names={n} />
               <h2 className="cc-h2">{t.taste.title}</h2>
             </div>
             <p className="cc-taste__intro">{t.taste.intro}</p>
@@ -118,6 +151,7 @@ export default function CoachingDesktop({ lang }: { lang: CoachingLang }) {
             {t.taste.day.map(d => <li key={d.title}><b>{d.title}</b><span>{d.text}</span></li>)}
           </ol>
           <p className="cc-hint cc-center">{t.taste.dayNote}</p>
+          <NextCue to="dolly" next={t.ui.next} names={n} />
         </div>
       </section>
 
@@ -128,7 +162,7 @@ export default function CoachingDesktop({ lang }: { lang: CoachingLang }) {
             <img className="bm-bed-a bm-ring" src={optimizedSrc(PHOTOS.portrait, 640)} alt={t.dolly.photoAlt} width={1200} height={1600} loading="lazy" />
           </figure>
           <div>
-            <p className="cc-kicker">{t.dolly.kicker}</p>
+            <Label s="dolly" names={n} />
             <h2 className="cc-h2">{t.dolly.title}</h2>
             <ul className="cc-chips">{t.dolly.chips.map(c => <li key={c}>{c}</li>)}</ul>
             {t.dolly.lines.map(l => <p key={l} className="cc-dolly__p">{l}</p>)}
@@ -136,12 +170,13 @@ export default function CoachingDesktop({ lang }: { lang: CoachingLang }) {
             <Link href="/dolly" className="cc-textlink">{t.dolly.story} →</Link>
           </div>
         </div>
+        <div className="cc-wrap"><NextCue to="options" next={t.ui.next} names={n} /></div>
       </section>
 
       {/* ── 8. The two plans, the optional 14-day extra underneath ── */}
       <section id="cc-options" className="cc-sec cc-options">
         <div className="cc-wrap cc-options__wrap">
-          <p className="cc-kicker cc-center">{t.options.kicker}</p>
+          <Label s="options" names={n} center />
           <h2 className="cc-h2 cc-center">{t.options.title}</h2>
           <div className="cc-plans">
             <div className="cc-plan cc-plan--main">
@@ -175,33 +210,19 @@ export default function CoachingDesktop({ lang }: { lang: CoachingLang }) {
             </WaButton>
           </div>
           <a className="cc-textlink cc-center cc-stay" href={STAY_HREF[lang]}>{t.options.stay} →</a>
-        </div>
-      </section>
 
-      {/* ── 9. Questions, then the closing invitation in a teal bed ── */}
-      <section id="cc-faq" className="cc-sec cc-faqsec">
-        <div className="cc-wrap">
-          <p className="cc-kicker cc-center">{t.faq.kicker}</p>
-          <h2 className="cc-h2 cc-center">{t.faq.title}</h2>
+          {/* The page ends here (Andrew, 2026-12-05): a few quick answers, then the footer. */}
+          <h3 className="cc-faq__title">{t.faq.title}</h3>
           <div className="cc-faq">
-            {t.faq.items.map(f => <details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>)}
+            {t.faq.items.filter((_, k) => k !== 4).map(f => <details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>)}
           </div>
-        </div>
-      </section>
-      <section className="cc-end">
-        <div className="cc-end__bg" aria-hidden />
-        <div className="cc-end__inner">
-          <h2>{t.final.title}</h2>
-          <p>{t.final.text}</p>
-          <BookCall className="cc-btn cc-btn--gold" where="final" lang={lang} label={t.cta.label} />
-          <p className="cc-end__note">{t.cta.note} · {t.cta.gift}</p>
-          <p className="cc-end__wa">
+          <p className="cc-faq__wa">
             {t.final.wa}{' '}
             <WaButton text={t.whatsapp.reset} topic="Coaching: The Daily Tropical Reset" lang={lang} className="cc-inline">{t.final.waLink}</WaButton>
           </p>
-          <LangSwitch lang={lang} label={t.ui.langLabel} dark />
         </div>
       </section>
+
     </div>
   );
 }
