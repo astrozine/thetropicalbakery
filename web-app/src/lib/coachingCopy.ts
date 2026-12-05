@@ -61,9 +61,10 @@ export interface CoachingCopy {
     /** Who · What · How · Why: the five-second answer, as four signposts. */
     signs: { label: string; text: string }[];
   };
-  you: { kicker: string; title: string; items: string[]; turn: string };
+  /** short: the four struggles in a few words, for the phone; bridge: the first line of turn. */
+  you: { kicker: string; title: string; items: string[]; turn: string; short: string[]; bridge: string };
   reset: {
-    kicker: string; title: string; lead: string; not: string;
+    kicker: string; title: string; lead: string; not: string; short: string;
     gainTitle: string; gains: string[];
     promise: string[]; promiseLine: string;
   };
@@ -138,12 +139,15 @@ export const COACHING_COPY: Record<CoachingLang, CoachingCopy> = {
         'Você cozinha duas vezes: uma comida para você, outra para as crianças.',
         'No mercado, você trava: o que comprar, o que cozinhar, o que comer?',
       ],
+      short: ['Conselhos que se contradizem', 'Vontade de doce às 16h', 'Cozinhar duas vezes', 'Travar no mercado'],
+      bridge: 'Você não precisa de mais uma dieta.',
       turn: 'Você não precisa de mais uma dieta. Você quer comida simples, que nutre e é deliciosa de verdade, para você e para quem você ama.',
     },
     reset: {
       kicker: 'A resposta',
       title: 'The Daily Tropical Reset',
       lead: 'Uma jornada pessoal de 4 semanas, a sós com a Dolly, que muda o jeito como você compra, cozinha e come todos os dias. Feita em volta da sua rotina, da sua família e dos sabores que você ama.',
+      short: '4 semanas, a sós com a Dolly, para mudar o jeito como você compra, cozinha e come, com a família junto.',
       not: 'Não é um cardápio pronto. Não é programa de emagrecimento.',
       gainTitle: 'O que a gente constrói junto',
       gains: [
@@ -292,12 +296,15 @@ export const COACHING_COPY: Record<CoachingLang, CoachingCopy> = {
         'You cook twice: one meal for you, another for the kids.',
         'In the supermarket you freeze: what to buy, what to cook, what to eat?',
       ],
+      short: ['Advice that contradicts itself', 'Sugar cravings at 4 pm', 'Cooking twice', 'Stuck in the supermarket'],
+      bridge: 'You don’t need another diet.',
       turn: 'You don’t need another diet. You want food that’s simple, nourishing and truly delicious, for you and the people you love.',
     },
     reset: {
       kicker: 'The answer',
       title: 'The Daily Tropical Reset',
       lead: 'A personal 4-week journey, one-to-one with Dolly, that changes how you shop, cook and eat every day. Built around your routine, your family and the flavours you love.',
+      short: '4 weeks, one-to-one with Dolly, to change how you shop, cook and eat, with your family on board.',
       not: 'Not a generic meal plan. Not a weight-loss programme.',
       gainTitle: 'What we build together',
       gains: [
@@ -446,12 +453,15 @@ export const COACHING_COPY: Record<CoachingLang, CoachingCopy> = {
         'Cocinas dos veces: una comida para ti y otra para los niños.',
         'En el súper te bloqueas: ¿qué compro, qué cocino, qué como?',
       ],
+      short: ['Consejos que se contradicen', 'Antojo de dulce a las 16 h', 'Cocinar dos veces', 'Bloqueada en el súper'],
+      bridge: 'No necesitas otra dieta.',
       turn: 'No necesitas otra dieta. Quieres comida sencilla, nutritiva y deliciosa de verdad, para ti y para los que quieres.',
     },
     reset: {
       kicker: 'La respuesta',
       title: 'The Daily Tropical Reset',
       lead: 'Un camino personal de 4 semanas, a solas con Dolly, que cambia cómo compras, cocinas y comes cada día. Hecho alrededor de tu rutina, tu familia y los sabores que te gustan.',
+      short: '4 semanas, a solas con Dolly, para cambiar cómo compras, cocinas y comes, con tu familia a bordo.',
       not: 'No es un menú genérico. No es un programa para adelgazar.',
       gainTitle: 'Lo que construimos juntas',
       gains: [
@@ -600,12 +610,15 @@ export const COACHING_COPY: Record<CoachingLang, CoachingCopy> = {
         'Je kookt twee keer: iets voor jezelf en iets anders voor de kinderen.',
         'In de supermarkt sta je stil: wat koop ik, wat kook ik, wat eet ik?',
       ],
+      short: ['Adviezen die elkaar tegenspreken', 'Zin in zoet om vier uur', 'Twee keer koken', 'Vastlopen in de supermarkt'],
+      bridge: 'Je hebt geen nieuw dieet nodig.',
       turn: 'Je hebt geen nieuw dieet nodig. Je wilt eten dat eenvoudig is, voedt en echt lekker is, voor jezelf en voor wie je graag ziet.',
     },
     reset: {
       kicker: 'Het antwoord',
       title: 'The Daily Tropical Reset',
       lead: 'Een persoonlijk traject van 4 weken, één op één met Dolly, dat verandert hoe je elke dag boodschappen doet, kookt en eet. Op maat van je ritme, je gezin en de smaken waar je van houdt.',
+      short: '4 weken, één op één met Dolly, om te veranderen hoe je boodschappen doet, kookt en eet, met je gezin erbij.',
       not: 'Geen standaard eetschema. Geen afslankprogramma.',
       gainTitle: 'Wat we samen opbouwen',
       gains: [
