@@ -8,7 +8,7 @@ import { COACHING_COPY, COACHING_PRICES, type CoachingLang, type CoachingScreen 
 
 /** Five screens (Andrew, 2026-12-05: fewer pages, nothing to scroll): promise, problem + the Reset, method, Dolly, prices. */
 const SCREENS: CoachingScreen[] = ['start', 'reset', 'method', 'dolly', 'options'];
-import { BookCall, LangSwitch, PHOTOS, PILLAR_TONES, Price, WaButton } from './coachingParts';
+import { BookCall, LangSwitch, PHOTOS, PILLAR_TONES, Price, ServingIdeas, WaButton } from './coachingParts';
 import '@/components/courses/courseApp.css';
 
 /**
@@ -125,6 +125,8 @@ export default function CoachingFlow({ lang }: { lang: CoachingLang }) {
                     <span className="cc-pillar__txt"><b>{p.name}</b><span>{p.line}</span></span>
                   </summary>
                   <p>{p.text}</p>
+                  {/* Nourish opens onto serving ideas (generated, labelled as such). */}
+                  {n === 1 && <ServingIdeas {...t.taste.serving} className="cc-serving--in" />}
                   {/* Create opens onto Dolly's own treats: the one photo moment, where it proves the point. */}
                   {n === 2 && (
                     <div className="cc-pillar__pics">

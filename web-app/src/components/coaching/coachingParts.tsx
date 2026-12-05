@@ -17,7 +17,32 @@ export const PHOTOS = {
   face: '/dolly/dolly-face.jpg', // 760x760
   /** "A taste": Dolly's treats, all 3:4 portraits shown at their own shape. Lines up with copy.taste.alts. */
   taste: ['/b2b-hero/treat-4.jpg', '/b2b-hero/treat-1.jpg', '/b2b-hero/treat-2.jpg', '/b2b-hero/treat-8.jpg'],
+  /** Generated serving ideas (2026-12-05), shown only under a "serving ideas" label. Lines up with copy.taste.serving.names. */
+  serving: [
+    { src: '/coaching/serving-ideas/buddha-bowl.webp', w: 1152, h: 1152, alt: 'Buddha bowl with chickpeas, kale, watermelon radish, sweet potato and turmeric tahini' },
+    { src: '/coaching/serving-ideas/rainbow-salad-platter.webp', w: 1152, h: 1152, alt: 'Rainbow salad platter' },
+    { src: '/coaching/serving-ideas/arugula-mushroom-walnut-salad.webp', w: 1200, h: 800, alt: 'Arugula salad with roasted mushrooms and walnuts' },
+    { src: '/coaching/serving-ideas/pumpkin-lentil-curry.webp', w: 1200, h: 800, alt: 'Pumpkin and lentil curry in a cast-iron pan' },
+  ],
 };
+
+/** The serving ideas as a small labelled set. */
+export function ServingIdeas({ title, note, names, className }: { title: string; note: string; names: string[]; className?: string }) {
+  return (
+    <div className={`cc-serving ${className ?? ''}`}>
+      <p className="cc-serving__title">{title}</p>
+      <div className="cc-serving__grid">
+        {PHOTOS.serving.map((p, k) => (
+          <figure key={p.src}>
+            <img src={p.src} alt={p.alt} width={p.w} height={p.h} loading="lazy" />
+            <figcaption>{names[k]}</figcaption>
+          </figure>
+        ))}
+      </div>
+      <p className="cc-serving__note">{note}</p>
+    </div>
+  );
+}
 
 /** The top rung under the prices: the lived-in retreat (Andrew, 2026-11-25). */
 export const STAY_HREF: Record<CoachingLang, string> = { pt: '/retreats', en: '/en/retreats', es: '/es/retiros', nl: '/en/retreats' };
