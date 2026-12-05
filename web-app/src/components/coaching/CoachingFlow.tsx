@@ -8,6 +8,8 @@ import { COACHING_COPY, COACHING_PRICES, type CoachingLang, type CoachingScreen 
 
 /** Five screens (Andrew, 2026-12-05: fewer pages, nothing to scroll): promise, problem + the Reset, method, Dolly, prices. */
 const SCREENS: CoachingScreen[] = ['start', 'reset', 'method', 'dolly', 'options'];
+/** Older addresses the menu, e-mails and other pages still use: all land on the prices + free call screen. */
+const LEGACY: Record<string, CoachingScreen> = { valores: 'options', conversa: 'options', sos: 'options', prices: 'options', faq: 'options' };
 import { BookCall, LangSwitch, PHOTOS, PILLAR_TONES, Price, ServingIdeas, WaButton } from './coachingParts';
 import '@/components/courses/courseApp.css';
 
@@ -27,13 +29,26 @@ export default function CoachingFlow({ lang }: { lang: CoachingLang }) {
 
   useEffect(() => {
     const read = () => {
-      const h = window.location.hash.replace('#', '') as CoachingScreen;
+      const raw = window.location.hash.replace('#', '');
+      const h = (LEGACY[raw] ?? raw) as CoachingScreen;
       setScreen(SCREENS.includes(h) ? h : 'start');
     };
     read();
     const onPop = () => { depth.current = Math.max(0, depth.current - 1); read(); };
+    // The site menu links here with #valores, #sos or #conversa. A link to the page we are already on changes the
+    // address without any event, so read the hash again right after such a click.
+    const onClick = (e: MouseEvent) => {
+      const a = (e.target as HTMLElement)?.closest?.('a');
+      if (a && a.hash && a.pathname === window.location.pathname) setTimeout(read, 50);
+    };
     window.addEventListener('popstate', onPop);
-    return () => window.removeEventListener('popstate', onPop);
+    window.addEventListener('hashchange', read);
+    document.addEventListener('click', onClick, true);
+    return () => {
+      window.removeEventListener('popstate', onPop);
+      window.removeEventListener('hashchange', read);
+      document.removeEventListener('click', onClick, true);
+    };
   }, []);
 
   // While open, the site's own bottom bar and footer step aside (phones only, see courseApp.css).

@@ -176,6 +176,9 @@ export default function CoachingDesktop({ lang }: { lang: CoachingLang }) {
 
       {/* ── 8. The two plans, the optional 14-day extra underneath ── */}
       <section id="cc-options" className="cc-sec cc-options">
+        {/* Older addresses (site menu, Recipe Journal, e-mails): #valores and #conversa land on the prices. */}
+        <span id="valores" className="cc-anchor" aria-hidden />
+        <span id="conversa" className="cc-anchor" aria-hidden />
         <div className="cc-wrap cc-options__wrap">
           <Label s="options" names={n} center />
           <h2 className="cc-h2 cc-center">{t.options.title}</h2>
@@ -200,7 +203,7 @@ export default function CoachingDesktop({ lang }: { lang: CoachingLang }) {
             </div>
           </div>
           <p className="cc-hint cc-center cc-free">{t.options.free}</p>
-          <div className="cc-extra-row">
+          <div id="sos" className="cc-extra-row">
             <span className="cc-extra__badge">{t.options.taste.badge}</span>
             <div>
               <h3>{t.options.taste.name}</h3>
