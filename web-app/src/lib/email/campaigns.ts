@@ -11,6 +11,7 @@ import type { EmailFact, EmailLang, EmailTheme, LayoutOptions } from './layout';
 import type { ContactTag } from '@/lib/emailTopics';
 import { FUNNEL_CAMPAIGNS } from './funnelCampaigns';
 import { LADDER_CAMPAIGNS } from './ladderCampaigns';
+import { SALE_MAIL } from './saleCampaign';
 
 export type FieldType = 'text' | 'textarea' | 'date' | 'number';
 
@@ -657,6 +658,9 @@ Todos os cuidados: ${url(CARE_PATH)}`),
 
   // Dolly's Sunday letter and the Sweet Escape buyers' e-mails (automation livro-sequencia).
   ...LADDER_CAMPAIGNS,
+
+  // Dolly's one-off Christmas sale e-mail to the free-recipe list (US$ 3 / € 3, until 21 Dec).
+  SALE_MAIL,
 ];
 
 export const campaignById = (id: string) => CAMPAIGNS.find(c => c.id === id);
