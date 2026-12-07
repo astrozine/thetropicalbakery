@@ -6,6 +6,8 @@ import { supabase } from '@/lib/supabase';
 import { pingAlerts } from '@/lib/pingAlerts';
 import { trackMeta } from '@/lib/metaPixel';
 import { optimizedSrc } from '@/lib/thumbs';
+import { STORE_WHATSAPP } from '@/lib/siteContact';
+import WhatsAppGate from '@/components/WhatsAppGate';
 import { PRICE_FAQ, courseBySlug } from '@/lib/courseContent';
 import {
   WORKSHOP_BREAK, WORKSHOP_HOURS, WORKSHOP_MAX_GUESTS, WORKSHOP_MIN_GUESTS, WORKSHOP_PRICE_BRL, WORKSHOP_START,
@@ -34,6 +36,19 @@ const STEPS: Screen[] = ['aula', 'pessoas', 'dia', 'nome', 'contato', 'confirmar
 const ALL: Screen[] = [...STEPS, 'pronto', 'como', 'duvidas'];
 const END_HOUR = `${parseInt(WORKSHOP_START, 10) + WORKSHOP_HOURS}h`;
 const DAYS_SHOWN = 14;
+
+/** Brazilians like to chat with Dolly before they pick a date (Andrew, 2026-12-07). Goes through WhatsAppGate (repo rule). */
+function waHref(courseTitle: string) {
+  return `https://wa.me/${STORE_WHATSAPP}?text=${encodeURIComponent(`Oi Dolly, quero saber do curso "${courseTitle}"`)}`;
+}
+function WaButton({ title }: { title: string }) {
+  return (
+    <WhatsAppGate className="ca-wa" href={waHref(title)} topic={`Curso: ${title} (dúvidas)`} tags={['cursos']} locale="pt">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
+      <span>Dúvidas? Chame a Dolly no WhatsApp</span>
+    </WhatsAppGate>
+  );
+}
 
 const WEEKDAY = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
 const WEEKDAY_LONG = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
@@ -233,6 +248,7 @@ export default function CourseFlow({ slug }: { slug: string }) {
               <span aria-hidden>·</span>
               <button type="button" onClick={() => go('duvidas')}>Dúvidas</button>
             </div>
+            <WaButton title={c.title} />
           </div>
         )}
 
@@ -243,6 +259,7 @@ export default function CourseFlow({ slug }: { slug: string }) {
               {c.journey.map(s => <li key={s.title}><strong>{s.title}.</strong> {s.text}</li>)}
             </ol>
             <p className="ca-note"><strong>Você leva</strong> as receitas que preparou, para refazer em casa.</p>
+            <WaButton title={c.title} />
           </div>
         )}
 
@@ -257,6 +274,7 @@ export default function CourseFlow({ slug }: { slug: string }) {
                 <details><summary>Dá para ficar hospedado?</summary><p>{c.retreatText} <Link href="/retreats">Ver o retiro →</Link></p></details>
               )}
             </div>
+            <WaButton title={c.title} />
           </div>
         )}
 
@@ -306,6 +324,7 @@ export default function CourseFlow({ slug }: { slug: string }) {
             {WORKSHOP_BREAK && today && today <= WORKSHOP_BREAK.lastDayBefore && (
               <p className="ca-flag">Última aula do ano: {longDay(WORKSHOP_BREAK.lastDayBefore)}</p>
             )}
+            <WaButton title={c.title} />
           </div>
         )}
 

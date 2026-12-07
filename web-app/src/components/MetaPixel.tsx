@@ -49,6 +49,9 @@ export default function MetaPixel() {
   // The English (and ES/NL/DE) ebook pages are where the international ads land: a Portuguese notice there reads as
   // "wrong site". Everything else keeps Andrew's Portuguese words.
   const t = isEnglishPath(pathname) ? TEXT.en : TEXT.pt;
+  // Course pages on phones are a full-screen flow whose one big button sits at the bottom: at the bottom this notice
+  // covered it completely, so ad visitors saw no way to book (found 2026-12-07). There it sits at the top instead.
+  const atTop = /^\/cursos\//.test(pathname || '');
 
   return (
     <div
@@ -58,7 +61,9 @@ export default function MetaPixel() {
         position: 'fixed',
         left: '0.75rem',
         right: '0.75rem',
-        bottom: 'calc(0.75rem + env(safe-area-inset-bottom, 0px))',
+        ...(atTop
+          ? { top: 'calc(4.2rem + env(safe-area-inset-top, 0px))' }
+          : { bottom: 'calc(0.75rem + env(safe-area-inset-bottom, 0px))' }),
         maxWidth: '640px',
         margin: '0 auto',
         zIndex: 1100,

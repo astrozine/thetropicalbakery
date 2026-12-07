@@ -138,3 +138,8 @@
 .ca-card-go { display: inline-block; margin-top: .25rem; font-weight: 700; color: #86651a; font-size: 1rem; }
 .ca-card.is-main { border: 2px solid #c9a257; }
 .ca-badge { display: inline-block; margin-bottom: .25rem; padding: .1rem .45rem; border-radius: 4px; background: #2a1a12; color: #f0cf6a; font-size: 0.9rem; font-weight: 700; }
+
+/* WhatsApp chat with Dolly (Andrew, 2026-12-07): Brazilians like to ask first, then pick a date */
+.ca-wa { margin-top: 1rem; display: inline-flex; align-items: center; justify-content: center; gap: .55rem; width: 100%; max-width: 26rem; min-height: 54px; padding: .6rem 1rem; border-radius: 999px; background: #1f7a4d; color: #fff; font-size: 1.04rem; font-weight: 700; text-decoration: none; box-shadow: 0 6px 16px rgba(31, 122, 77, .25); }
+.ca-wa:active { transform: translateY(1px); }
+.ca-left .ca-wa { align-self: stretch; }
