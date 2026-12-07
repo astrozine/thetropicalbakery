@@ -2,6 +2,8 @@
 
 import React, { useState } from 'react';
 import CrmRegistrationModal from '@/components/CrmRegistrationModal';
+import { STORE_WHATSAPP } from '@/lib/siteContact';
+import WhatsAppGate from '@/components/WhatsAppGate';
 import { PRICE_FAQ, courseBySlug } from '@/lib/courseContent';
 import {
   CompactCTA, CompactHero, FaqFolds, Fold, OtherCourseRows, PathsFold, PriceCard, RainFold, RetreatFold,
@@ -29,6 +31,13 @@ export default function CourseDesktop({ slug }: { slug: string }) {
         cta={c.cta}
         onCta={() => book()}
       />
+      <p style={{ textAlign: 'center', margin: '1.5rem auto', fontSize: '1.08rem' }}>
+        Prefere conversar antes?{' '}
+        <WhatsAppGate href={`https://wa.me/${STORE_WHATSAPP}?text=${encodeURIComponent(`Oi Dolly, quero saber do curso "${c.title}"`)}`}
+          topic={`Curso: ${c.title} (dúvidas)`} tags={['cursos']} locale="pt" style={{ color: '#1f7a4d', fontWeight: 700 }}>
+          Fale com a Dolly no WhatsApp
+        </WhatsAppGate>
+      </p>
 
       <section className="cx-sec">
         <div className="cx-wrap cx-two">

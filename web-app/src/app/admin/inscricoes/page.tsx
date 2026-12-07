@@ -35,6 +35,16 @@ export default function CourseRegistrationsAdmin() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [search, setSearch] = useState('');
+  // Two taps to delete (no browser pop-up): first tap arms the row, second deletes. Admins only, by RLS.
+  const [armed, setArmed] = useState<string | null>(null);
+
+  const remove = async (id: string) => {
+    if (armed !== id) { setArmed(id); return; }
+    const { error: err } = await supabase.from('course_registrations').delete().eq('id', id);
+    setArmed(null);
+    if (err) { setError('Não foi possível apagar.'); return; }
+    setRows(prev => prev.filter(r => r.id !== id));
+  };
 
   useEffect(() => {
     load();
@@ -170,6 +180,15 @@ export default function CourseRegistrationsAdmin() {
                   </a>
                 </div>
               )}
+                <button
+                  type="button"
+                  onClick={() => remove(r.id)}
+                  onBlur={() => setArmed(a => (a === r.id ? null : a))}
+                  aria-label={armed === r.id ? 'Confirmar: apagar esta inscrição' : 'Apagar esta inscrição (teste)'}
+                  style={{ background: armed === r.id ? '#c0392b' : 'transparent', color: armed === r.id ? 'white' : '#a03027', border: '1px solid #e3b5b0', padding: '0.6rem 1rem', borderRadius: '8px', fontWeight: 'bold', cursor: 'pointer', whiteSpace: 'nowrap' }}
+                >
+                  {armed === r.id ? 'Toque de novo para apagar' : '🗑 Apagar (teste)'}
+                </button>
               </div>
 
             </div>

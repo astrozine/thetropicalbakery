@@ -6,6 +6,7 @@ import OverviewHero from './OverviewHero';
 import CommsColumn from './CommsColumn';
 import BoxStock from './BoxStock';
 import NewPeople from './NewPeople';
+import WorkshopSignups from './WorkshopSignups';
 import { useAdminStats } from './adminStats';
 
 const greeting = () => {
@@ -34,6 +35,8 @@ export default function AdminDashboard() {
 
       <div className="admin-overview">
         <div className="admin-overview__hero">
+          {/* Workshop bookings are the money target (Andrew, 2026-12-07): first thing on the page. */}
+          <WorkshopSignups />
           <OverviewHero stats={stats} />
           {/* The free-recipes sign-ups: the people Andrew most wants to see (Nov 2026). */}
           <NewPeople />
