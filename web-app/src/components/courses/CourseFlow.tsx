@@ -50,6 +50,12 @@ function WaButton({ title }: { title: string }) {
   );
 }
 
+/** Andrew, 2026-12-07: the step screens felt bare. One of the course's own food photos on top of each step, natural shape. */
+function StepPhoto({ src, small }: { src?: string; small?: boolean }) {
+  if (!src) return null;
+  return <img className={`ca-step-img${small ? ' is-small' : ''}`} src={optimizedSrc(src, 750)} alt="Doce da aula da Dolly" />;
+}
+
 const WEEKDAY = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
 const WEEKDAY_LONG = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
 const MONTH = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
@@ -255,6 +261,9 @@ export default function CourseFlow({ slug }: { slug: string }) {
         {screen === 'como' && (
           <div className="ca-center ca-left">
             <h1 className="ca-q">Como é a aula</h1>
+            <div className="ca-strip">
+              {c.gallery.map(src => <img key={src} src={optimizedSrc(src, 384)} alt="Doce feito na aula da Dolly" loading="lazy" />)}
+            </div>
             <ol className="ca-steplist">
               {c.journey.map(s => <li key={s.title}><strong>{s.title}.</strong> {s.text}</li>)}
             </ol>
@@ -280,6 +289,7 @@ export default function CourseFlow({ slug }: { slug: string }) {
 
         {screen === 'pessoas' && (
           <div className="ca-center">
+            <StepPhoto src={c.gallery[0]} />
             <h1 className="ca-q">Quantas pessoas vêm?</h1>
             <p className="ca-sub">Grupos de {WORKSHOP_MIN_GUESTS} a {WORKSHOP_MAX_GUESTS}. Sozinho(a)? Dá: você paga {WORKSHOP_MIN_GUESTS} vagas.</p>
             <div className="ca-counter">
@@ -330,6 +340,7 @@ export default function CourseFlow({ slug }: { slug: string }) {
 
         {screen === 'nome' && (
           <div className="ca-center">
+            <StepPhoto src={c.gallery[1]} />
             <h1 className="ca-q">Como você se chama?</h1>
             <p className="ca-sub">Para a Dolly saber quem vem.</p>
             <input
@@ -350,6 +361,7 @@ export default function CourseFlow({ slug }: { slug: string }) {
 
         {screen === 'contato' && (
           <div className="ca-center">
+            <StepPhoto src={c.gallery[2]} />
             <h1 className="ca-q">Onde a Dolly te confirma?</h1>
             <p className="ca-sub">Ela responde pelo WhatsApp.</p>
             <label className="ca-field">
@@ -370,6 +382,7 @@ export default function CourseFlow({ slug }: { slug: string }) {
 
         {screen === 'confirmar' && (
           <div className="ca-center">
+            <StepPhoto src={c.gallery[3]} small />
             <h1 className="ca-q">Tudo certo, {name.trim().split(' ')[0]}?</h1>
             <div className="ca-receipt">
               <div><span>Aula</span><strong>{c.title}</strong></div>

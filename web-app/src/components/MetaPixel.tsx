@@ -45,6 +45,14 @@ export default function MetaPixel() {
     setConsent(value);
   }
 
+  // While the notice sits on top of a course flow, the flow pushes its content down so the photo and question stay visible.
+  const coversCourse = ready && consent === null && !!tracked && /^\/cursos\//.test(pathname || '');
+  useEffect(() => {
+    if (!coversCourse) return;
+    document.documentElement.setAttribute('data-cookie-top', '');
+    return () => document.documentElement.removeAttribute('data-cookie-top');
+  }, [coversCourse]);
+
   if (!ready || consent !== null || !tracked) return null;
   // The English (and ES/NL/DE) ebook pages are where the international ads land: a Portuguese notice there reads as
   // "wrong site". Everything else keeps Andrew's Portuguese words.
