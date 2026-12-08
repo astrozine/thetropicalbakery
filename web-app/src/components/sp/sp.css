@@ -1,0 +1,29 @@
+/* /sp (Dec 26 São Paulo workshop). Builds on courseApp.css (ca-). Prefix sp-. */
+.sp-hero { margin: 0 0 .9rem; display: flex; flex-direction: column; align-items: center; }
+.sp-hero-img { max-height: 27dvh; margin-bottom: .3rem; }
+.sp-hero figcaption, .sp-small { font-size: 0.9rem; color: #594a42; margin: .2rem 0 0; }
+.sp-center { text-align: center; align-self: center; }
+.sp-center-self { align-self: center; }
+.sp-doors { flex-wrap: wrap; justify-content: center; }
+.sp-recipe { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: .8rem; align-items: start; padding: .7rem; margin-bottom: .7rem; background: #fff; border: 1px solid #e6d6b4; border-radius: 14px; }
+.sp-recipe img { width: 104px; height: 130px; object-fit: cover; border-radius: 9999px 9999px 8px 8px; display: block; }
+.sp-team { display: inline-block; margin-bottom: .2rem; padding: .1rem .5rem; border-radius: 4px; background: #2a1a12; color: #f0cf6a; font-size: 0.9rem; font-weight: 700; }
+.sp-recipe strong { display: block; font-family: var(--font-heading); font-weight: 600; font-size: 1.18rem; line-height: 1.2; margin-bottom: .25rem; }
+.sp-recipe p { margin: 0; font-size: 1rem; line-height: 1.42; color: #4a3a32; }
+.sp-ticks { list-style: none; margin: .2rem 0 .4rem; padding: 0; display: grid; gap: .35rem; }
+.sp-ticks li { position: relative; padding-left: 1.8rem; font-size: 1.04rem; font-weight: 700; color: #2a1a12; }
+.sp-ticks li::before { content: '✓'; position: absolute; left: 0; color: #86651a; font-weight: 700; }
+.sp-pix { width: 100%; display: flex; flex-direction: column; align-items: center; gap: .6rem; padding: 1rem; background: #fff; border: 1px solid #e6d6b4; border-radius: 16px; }
+.sp-pix img { width: 220px; height: 220px; }
+.sp-copy { min-height: 52px; font-size: 1rem; }
+.sp-link-cta { margin-top: 1rem; display: flex; align-items: center; justify-content: center; text-decoration: none; }
+
+/* On a computer: the same flow as a phone-width column over an espresso backdrop. */
+.sp-backdrop { display: none; }
+@media (min-width: 760px) {
+  body.sp-on .mobile-bottom-nav, body.sp-on footer { display: none !important; }
+  .sp-backdrop { display: block; position: fixed; inset: 0; z-index: 9990; background: #2a1a12 radial-gradient(circle at 50% 30%, #4a2f20, #2a1a12 70%); }
+  .sp-app { z-index: 9991; left: 50%; right: auto; width: 480px; transform: translateX(-50%); top: 2vh; bottom: 2vh; height: auto; border-radius: 22px; box-shadow: 0 0 0 2px #c9a257, 0 30px 80px rgba(0,0,0,.5); overflow: hidden; }
+}
+.sp-sub-after { margin: .8rem 0 .2rem; }
+@media (max-height: 700px) { .sp-hero-img { max-height: 22dvh; } }

@@ -46,7 +46,7 @@ export default function MetaPixel() {
   }
 
   // While the notice sits on top of a course flow, the flow pushes its content down so the photo and question stay visible.
-  const coversCourse = ready && consent === null && !!tracked && /^\/cursos\//.test(pathname || '');
+  const coversCourse = ready && consent === null && !!tracked && /^\/(cursos\/|sp(\/|$))/.test(pathname || '');
   useEffect(() => {
     if (!coversCourse) return;
     document.documentElement.setAttribute('data-cookie-top', '');
@@ -59,7 +59,7 @@ export default function MetaPixel() {
   const t = isEnglishPath(pathname) ? TEXT.en : TEXT.pt;
   // Course pages on phones are a full-screen flow whose one big button sits at the bottom: at the bottom this notice
   // covered it completely, so ad visitors saw no way to book (found 2026-12-07). There it sits at the top instead.
-  const atTop = /^\/cursos\//.test(pathname || '');
+  const atTop = /^\/(cursos\/|sp(\/|$))/.test(pathname || '');
 
   return (
     <div
