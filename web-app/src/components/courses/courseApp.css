@@ -21,12 +21,17 @@
 .ca-pills i.on { background: #c9a257; border-color: #c9a257; }
 
 .ca-body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; display: flex; flex-direction: column; }
+html[data-cookie-top] .ca-body { padding-top: 7.4rem; } /* the cookie notice sits at the top on course pages (MetaPixel.tsx) */
 .ca-center { margin: auto 0; padding: .6rem 1.2rem 1rem; display: flex; flex-direction: column; align-items: center; text-align: center; }
 .ca-left { align-items: stretch; text-align: left; }
 .ca-left .ca-q { text-align: center; }
 
 /* The photo keeps its own shape; only its height is limited so the whole screen fits without scrolling. */
 .ca-hero-img { display: block; width: auto; height: auto; max-width: 100%; max-height: 36dvh; margin-bottom: 1rem; border-radius: 9999px 9999px 12px 12px; box-shadow: 0 0 0 3px #faf5ec, 0 0 0 5px #c9a257, 0 16px 34px rgba(42, 26, 18, .25); }
+.ca-step-img { display: block; width: auto; height: auto; max-width: 100%; max-height: 24dvh; margin-bottom: .9rem; border-radius: 18px; box-shadow: 0 0 0 3px #faf5ec, 0 0 0 5px #c9a257, 0 12px 26px rgba(42, 26, 18, .22); }
+.ca-step-img.is-small { max-height: 15dvh; }
+.ca-strip { display: flex; gap: .5rem; overflow-x: auto; margin: 0 0 1rem; padding-bottom: .2rem; scrollbar-width: none; }
+.ca-strip img { flex: none; height: 118px; width: auto; border-radius: 12px; }
 .ca-kicker { display: block; color: #86651a; font-size: 0.95rem; font-weight: 700; letter-spacing: .04em; margin-bottom: .25rem; }
 .ca-q { font-family: var(--font-heading); font-weight: 500; font-size: clamp(1.85rem, 8vw, 2.4rem); line-height: 1.1; color: #2a1a12; margin: 0 0 .5rem; }
 .ca-sub { font-size: 1.06rem; line-height: 1.45; color: #4a3a32; margin: 0 0 1.1rem; max-width: 30rem; }
@@ -110,6 +115,8 @@
 /* short phones: tighter so each screen still fits */
 @media (max-height: 700px) {
   .ca-hero-img { max-height: 25dvh; margin-bottom: .6rem; }
+  .ca-step-img { max-height: 17dvh; margin-bottom: .6rem; }
+  .ca-step-img.is-small { max-height: 11dvh; }
   .ca-steplist { gap: .4rem; }
   .ca-steplist li { font-size: 1rem; }
   .ca-q { font-size: 1.75rem; }
