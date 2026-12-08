@@ -4,7 +4,7 @@ import { SP_WORKSHOP as W } from '@/lib/spWorkshop';
 
 export const metadata: Metadata = {
   title: `Oficina pós-Natal de doces veganos com a Chef Dolly · São Paulo, 26/12 · The Tropical Bakery`,
-  description: `Sábado, 26 de dezembro, das 14h às 17h, na Vila Mariana: aprenda com a Chef Dolly a fazer um cheesecake de maracujá e tartelettes de mousse de chocolate, 100% vegetais e sem trigo. R$ ${W.priceBRL} por pessoa, só ${W.maxPeople} vagas.`,
+  description: `Sábado, 26 de dezembro, das 14h às 17h, na Vila Mariana: aprenda com a Chef Dolly a fazer um cheesecake de maracujá e tartelettes de mousse de chocolate, 100% vegetais, sem trigo e quase sem açúcar refinado. R$ ${W.priceBRL} por pessoa, só ${W.maxPeople} vagas.`,
   alternates: { canonical: '/sp' },
   openGraph: {
     title: 'Oficina pós-Natal de doces veganos · São Paulo, 26/12',
