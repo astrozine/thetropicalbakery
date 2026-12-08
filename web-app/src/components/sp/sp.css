@@ -27,3 +27,4 @@
 }
 .sp-sub-after { margin: .8rem 0 .2rem; }
 @media (max-height: 700px) { .sp-hero-img { max-height: 22dvh; } }
+.sp-receipt-note { display: block; margin-top: .2rem; font-size: 0.97rem; font-weight: 400; color: #594a42; }

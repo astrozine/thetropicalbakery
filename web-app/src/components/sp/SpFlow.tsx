@@ -232,7 +232,7 @@ export default function SpFlow() {
 
           {screen === 'receitas' && (
             <div className="ca-center ca-left">
-              <h1 className="ca-q">Time Tropical ou Time Chocolate?</h1>
+              <h1 className="ca-q">Você é maracujá ou chocolate?</h1>
               <p className="ca-sub sp-center">Não precisa escolher: você faz os dois.</p>
               {W.recipes.map(r => (
                 <div className="sp-recipe" key={r.name}>
@@ -339,7 +339,7 @@ export default function SpFlow() {
                 <div><span>Oficina</span><strong>Doces veganos pós-Natal</strong></div>
                 <div><span>Dia</span><strong>{W.dateLong}</strong></div>
                 <div><span>Horário</span><strong>{W.start} às {W.end}</strong></div>
-                <div><span>Local</span><strong>Vila Mariana, SP</strong></div>
+                <div><span>Local</span><strong>{W.address}, Vila Mariana, SP<small className="sp-receipt-note">{W.addressNote}</small></strong></div>
                 <div><span>Vagas</span><strong>{people}</strong><button type="button" onClick={() => go('pessoas')}>mudar</button></div>
                 <div className="ca-receipt-total"><span>Total</span><strong>{brl(total)}</strong></div>
               </div>

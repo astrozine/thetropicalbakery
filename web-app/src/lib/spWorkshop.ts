@@ -26,13 +26,13 @@ export const SP_WORKSHOP = {
   heroImage: '/sp/hero-cheesecake.jpg',
   recipes: [
     {
-      team: 'Time Tropical',
+      team: 'Turma do Maracujá',
       name: 'Cheesecake de maracujá com castanha de caju',
       text: 'Recheio cremoso de maracujá e caju sobre uma base de avelã tostada com tâmaras, decorado com discos crocantes de chocolate branco e avelã. A estrela da mesa.',
       image: '/sp/recipe-cheesecake.jpg',
     },
     {
-      team: 'Time Chocolate',
+      team: 'Turma do Chocolate',
       name: 'Tartelettes de mousse de chocolate',
       text: 'Massinha assada de amêndoas e baunilha, recheada com uma mousse de chocolate sedosa feita com tofu. Para quem não abre mão de chocolate.',
       image: '/sp/recipe-tartelettes.jpg',

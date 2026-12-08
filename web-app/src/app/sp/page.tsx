@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   alternates: { canonical: '/sp' },
   openGraph: {
     title: 'Oficina pós-Natal de doces veganos · São Paulo, 26/12',
-    description: `Time Tropical ou Time Chocolate? Faça os dois com a Chef Dolly. Sáb 26/12, 14h-17h, Vila Mariana. R$ ${W.priceBRL}.`,
+    description: `Você é maracujá ou chocolate? Faça os dois com a Chef Dolly. Sáb 26/12, 14h-17h, Vila Mariana. R$ ${W.priceBRL}.`,
     url: '/sp',
     locale: 'pt_BR',
     images: [{ url: W.heroImage, alt: 'Cheesecake de maracujá e tartelettes de chocolate' }],
