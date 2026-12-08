@@ -216,7 +216,7 @@ export default function SpFlow() {
               {closed
                 ? <p className="ca-flag">{over ? 'Essa oficina já aconteceu.' : 'Turma lotada.'}</p>
                 : <p className="ca-flag">Só {W.maxPeople} vagas{W.spotsLeft < W.maxPeople ? ` · restam ${W.spotsLeft}` : ''}</p>}
-              <p className="ca-sub sp-sub-after">Uma tarde mão na massa: você aprende, passo a passo, <strong>2 sobremesas de festa</strong>. Para iniciantes.</p>
+              <p className="ca-sub sp-sub-after">Uma tarde mão na massa: você aprende, passo a passo, <strong>2 sobremesas de festa</strong>. Para iniciantes. 100% vegetal, sem trigo, quase sem açúcar refinado.</p>
               <div className="ca-doors sp-doors">
                 <button type="button" onClick={() => go('receitas')}>As 2 receitas</button>
                 <span aria-hidden>·</span>
@@ -247,6 +247,7 @@ export default function SpFlow() {
               <ul className="sp-ticks">
                 <li>100% vegetal, com ingredientes integrais</li>
                 <li>Sem trigo</li>
+                <li>Adoçados de forma natural, quase sem açúcar refinado</li>
                 <li>Doces para a família toda, que agradam até quem não é vegano</li>
               </ul>
               <p className="sp-small">Fotos ilustrativas.</p>
