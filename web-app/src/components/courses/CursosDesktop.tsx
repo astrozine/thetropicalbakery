@@ -10,6 +10,7 @@ import { WORKSHOP_PRICE_SHORT, WORKSHOP_START, WORKSHOP_WHEN_LONG, workshopBreak
 import {
   CompactCTA, CompactHero, CompactMagic, FaqFolds, PathsFold, PriceCard, PromiseStrip, RainFold, RetreatFold,
 } from '@/components/courses/CourseCompact';
+import SpEventCard from '@/components/sp/SpEventCard';
 
 interface Course {
   id: string;
@@ -52,6 +53,7 @@ export default function CursosDesktop() {
 
   return (
     <main className="cx-page">
+      <div style={{ padding: '1.4rem 1.2rem 0' }}><SpEventCard /></div>
       <CompactHero
         eyebrow="Cursos com a Chef Dolly"
         title="Aprenda a fazer o doce que faz bem"

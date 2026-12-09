@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { optimizedSrc } from '@/lib/thumbs';
 import { useTranslateLang } from '@/lib/useTranslateLang';
 import { shellHref, type ShellLang } from '@/lib/shellCopy';
+import SpEventCard from '@/components/sp/SpEventCard';
 
 /*
  * Home page, simple version (Andrew, 2026-11-13): "more simple and get people hungry".
@@ -169,6 +170,9 @@ export default function Home() {
 
       {/* The Copacabana promenade wave (Burle Marx) closes the dark hero */}
       <div className="bm-calcadao" aria-hidden="true" />
+
+      {/* News (Dolly, 2026-12-08): the Dec 26 São Paulo class. Hides itself after the day. */}
+      <section className="hm-wrap" style={{ paddingTop: '1.4rem' }} aria-label="Novidade"><SpEventCard variant="news" /></section>
 
       {/* Everything on the site at a glance: a short swipe row */}
       <section className="hm-offers" aria-label={c.offers}>
