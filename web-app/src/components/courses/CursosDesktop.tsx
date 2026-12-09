@@ -53,7 +53,7 @@ export default function CursosDesktop() {
 
   return (
     <main className="cx-page">
-      <div style={{ padding: '1.4rem 1.2rem 0' }}><SpEventCard /></div>
+      <div style={{ padding: '1.4rem 1.2rem 1.6rem' }}><SpEventCard /></div>
       <CompactHero
         eyebrow="Cursos com a Chef Dolly"
         title="Aprenda a fazer o doce que faz bem"
