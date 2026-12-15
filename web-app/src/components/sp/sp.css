@@ -191,3 +191,4 @@
 .sp-rows > div { padding: .5rem .85rem; }
 .sp-step .sp-flag { margin-top: .5rem; }
 .sp-dark .sp-recipe, .sp-dark .ca-faq details, .sp-dark .ca-receipt, .sp-dark .ca-counter, .sp-dark .sp-rows > div, .sp-dark .sp-pix, .sp-dark .ca-facts { color: #2a1a12; }
+.sp-dark .ca-body { overflow-x: hidden; }
