@@ -8,7 +8,7 @@ import { freeRecipesEmail } from './funnelMail';
 import { brunchConfirmedEmail, brunchReservedEmail, brunchWaitlistEmail } from './brunchMail';
 import { appPlusPixEmail, appPlusUnlockedEmail } from './appPlusMail';
 import { sampleAlert } from './alerts';
-import { letterReceivedEmail } from './letterMail';
+import { letterMissingEmail, letterReceivedEmail } from './letterMail';
 import { journalPixEmail, journalUnlockedEmail, type JournalMail } from './journalMail';
 import { EBOOK_LANGS, type EbookLang } from '@/lib/ebookCopy';
 import type { BrunchEvent } from '@/lib/brunch';
@@ -186,12 +186,18 @@ const AUTOMATIC: CatalogEntry[] = [
   {
     id: 'carta-recebida', group: 'Avisos para vocês dois', to: 'equipe', automatic: true, langs: ['en'],
     name: 'A Dolly mandou a carta de domingo',
-    when: 'Para o Andrew (ALERT_EMAILS) assim que a Dolly manda fotos e texto pela página /carta/escrever. Um botão abre a carta pronta em Admin › E-mails.',
+    when: 'Para o Andrew e a Dolly (ALERT_EMAILS) assim que a Dolly manda fotos e texto pela página /carta/escrever. A carta já fica agendada sozinha para domingo 9h, traduzida; o botão abre a fila de envios.',
     render: () => letterReceivedEmail({
       id: 'exemplo', created_at: new Date().toISOString(), sunday: '2026-11-30', lang: 'en', title: 'Christmas in the kitchen',
       story: 'This week the kitchen smells like orange peel and chocolate. I’ve been packing our first Christmas boxes.',
       tip: 'Candied orange keeps for weeks in a glass jar.', photos: [],
-    }),
+    }, '2026-11-30T12:00:00.000Z'),
+  },
+  {
+    id: 'carta-falta', group: 'Avisos para vocês dois', to: 'equipe', automatic: true, langs: ['en'],
+    name: 'Ainda não tem carta de domingo',
+    when: 'Sábado a partir do meio-dia, se nada estiver agendado para a carta de domingo. Para o Andrew e a Dolly, com o link para ela escrever.',
+    render: () => letterMissingEmail('2026-11-30', 'https://thetropicalbakery.com/carta/escrever?t=exemplo'),
   },
   {
     id: 'alerta-interno', group: 'Avisos para vocês dois', to: 'equipe', automatic: true, langs: ['en'],

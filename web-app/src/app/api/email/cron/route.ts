@@ -1,6 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
-import { SendError, sendCampaign, type SendRequest } from '@/lib/email/send';
+import { SendError, deliver, sendCampaign, type SendRequest } from '@/lib/email/send';
+import { missingSundayLetter, retryLetterTranslations } from '@/lib/letterSchedule';
+import { letterMissingEmail } from '@/lib/email/letterMail';
+import { alertRecipients } from '@/lib/email/alerts';
+import { letterLink } from '@/lib/letterServer';
+import { SITE_URL } from '@/lib/email/layout';
 import { AUTOMATIONS, type AutomationRow } from '@/lib/email/automationDefs';
 import { isDue, planFor } from '@/lib/email/automations';
 import { resendMissingFreeRecipes } from '@/lib/email/funnelMail';
@@ -291,6 +296,14 @@ async function tick(req: NextRequest) {
 
   try {
     const db = serviceClient();
+    // Dolly's queued letter still without translations (lib/letterSchedule.ts): try again before it is due.
+    if (!dry) {
+      try {
+        for (const r of await retryLetterTranslations(db, deadline, req)) lines.push({ what: 'carta da Dolly (tradução)', result: r });
+      } catch (err) {
+        lines.push({ what: 'carta da Dolly (tradução)', result: `erro: ${err instanceof Error ? err.message : 'erro'}` });
+      }
+    }
     const scheduled = await runSchedule(db, deadline, dry, lines);
     const automated = await runAutomations(db, deadline, dry, lines);
     // Safety net: any free-recipes sign-up of the last week still without its recipes e-mail gets it now.
@@ -302,6 +315,24 @@ async function tick(req: NextRequest) {
         }
       } catch (err) {
         lines.push({ what: 'receitas grátis (reenvio)', result: `erro: ${err instanceof Error ? err.message : 'erro'}` });
+      }
+    }
+
+    // Saturday from noon: nothing queued for tomorrow's letter? Tell the team once (Dolly included).
+    if (!dry) {
+      try {
+        const sunday = await missingSundayLetter(db);
+        if (sunday) {
+          const built = letterMissingEmail(sunday, letterLink(SITE_URL, sunday));
+          let told = 0;
+          for (const email of alertRecipients()) {
+            const r = await deliver(db, { email, token: '', messageKey: built.messageKey, subject: built.subject, topic: 'pedido', template: 'carta-falta', transactional: true, layout: built.layout });
+            if (r === 'sent') told++;
+          }
+          if (told) lines.push({ what: 'carta de domingo', result: `nenhuma carta para ${sunday}: aviso para ${told} pessoa(s)` });
+        }
+      } catch (err) {
+        lines.push({ what: 'carta de domingo (aviso)', result: `erro: ${err instanceof Error ? err.message : 'erro'}` });
       }
     }
 

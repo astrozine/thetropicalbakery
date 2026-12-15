@@ -3,15 +3,29 @@ import { LETTER_LANG_NAMES, TRANSLATED_FIELDS, type LetterLang, type LetterText 
 
 /**
  * Translates Dolly's Sunday letter into the other list languages (Andrew, 2026-12-04), through Vercel AI Gateway with
- * a Claude model. Costs a few US cents a letter, inside the gateway's free monthly credit.
+ * the first model the gateway's free tier allows (see MODELS). Never paid credit.
  *
  * Auth, in order: AI_GATEWAY_API_KEY (if someone sets one), else the project's own OIDC token, which Vercel puts on
  * every request to a function (header x-vercel-oidc-token) and in VERCEL_OIDC_TOKEN locally after `vercel env pull`.
- * Model: LETTER_TRANSLATE_MODEL, default below.
  */
 
 const GATEWAY = 'https://ai-gateway.vercel.sh/v1/chat/completions';
-const MODEL = process.env.LETTER_TRANSLATE_MODEL || 'anthropic/claude-sonnet-5';
+/**
+ * Tried in order. The team is on the gateway's FREE tier (Andrew, 2026-12-15: no paid credit, ever, without asking).
+ * The free tier refuses some models ("Free tier users do not have access to this model"); a refusal (401/402/403/404)
+ * moves on to the next one, so the letter is translated by the first model the free tier allows.
+ * Never buy credit to make this work: CLAUDE.md money rules.
+ */
+const MODELS = [
+  ...(process.env.LETTER_TRANSLATE_MODEL ? [process.env.LETTER_TRANSLATE_MODEL] : []),
+  'anthropic/claude-sonnet-5',
+  'google/gemini-2.5-flash',
+  'deepseek/deepseek-v4-flash',
+  'alibaba/qwen3.5-flash',
+];
+
+/** The model that answered last, so the other languages of the same letter start with it. */
+let workingModel: string | null = null;
 
 const STYLE: Record<LetterLang, string> = {
   en: 'Natural, warm English. Keep Dolly’s own spelling choices (British or American) where she made them.',
@@ -47,19 +61,33 @@ async function translateOne(source: LetterText, from: LetterLang, to: LetterLang
     ? `This letter is in ${fromName}. Do not translate it: only fix typos and obvious slips, nothing else. ${STYLE[to]}\n\n${JSON.stringify(input, null, 2)}`
     : `Translate this letter from ${fromName} into ${LETTER_LANG_NAMES[to]}. ${STYLE[to]}\n\n${JSON.stringify(input, null, 2)}`;
 
-  const res = await fetch(GATEWAY, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-    body: JSON.stringify({
-      model: MODEL,
-      max_tokens: 6000,
-      temperature: 0.3,
-      messages: [{ role: 'system', content: SYSTEM }, { role: 'user', content: user }],
-    }),
-  });
-  if (!res.ok) throw new TranslateError(`Tradução (${to}) falhou: ${res.status} ${(await res.text()).slice(0, 200)}`);
-  const json = await res.json();
-  const text: string = json?.choices?.[0]?.message?.content || '';
+  const order = workingModel ? [workingModel, ...MODELS.filter(m => m !== workingModel)] : MODELS;
+  let text = '';
+  const refusals: string[] = [];
+  for (const model of order) {
+    const res = await fetch(GATEWAY, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+      body: JSON.stringify({
+        model,
+        max_tokens: 6000,
+        temperature: 0.3,
+        messages: [{ role: 'system', content: SYSTEM }, { role: 'user', content: user }],
+      }),
+    });
+    if ([401, 402, 403, 404].includes(res.status)) {
+      refusals.push(`${model}: ${res.status} ${(await res.text()).slice(0, 120)}`);
+      continue;
+    }
+    if (!res.ok) throw new TranslateError(`Tradução (${to}) falhou: ${res.status} ${(await res.text()).slice(0, 200)}`);
+    const json = await res.json();
+    text = json?.choices?.[0]?.message?.content || '';
+    workingModel = model;
+    break;
+  }
+  if (refusals.length === order.length) {
+    throw new TranslateError(`Tradução (${to}): nenhum modelo grátis aceitou. ${refusals.join(' · ')}`.slice(0, 600));
+  }
   const m = /\{[\s\S]*\}/.exec(text);
   if (!m) throw new TranslateError(`Tradução (${to}) veio sem texto.`);
   const parsed = JSON.parse(m[0]) as Record<string, unknown>;

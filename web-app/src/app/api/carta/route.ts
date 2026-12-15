@@ -1,4 +1,4 @@
-import { NextResponse } from 'next/server';
+import { NextResponse, after } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
 import crypto from 'node:crypto';
 import { supabaseAdmin } from '@/lib/payments/server';
@@ -7,12 +7,17 @@ import { LETTER_MAX_PHOTOS, sundayFor, type LetterSubmission } from '@/lib/lette
 import { letterReceivedEmail } from '@/lib/email/letterMail';
 import { alertRecipients } from '@/lib/email/alerts';
 import { deliver } from '@/lib/email/send';
+import { letterFieldValues, scheduleLetter, translateScheduled } from '@/lib/letterSchedule';
 
 /**
  * Dolly's weekly letter (lib/letter.ts): her photos and words from /carta/escrever. Allowed with the signed link from
  * her Thursday e-mail, or for a signed-in admin (so Andrew can send one himself). Saves the row, puts the photos in the
- * public `uploads` bucket and e-mails Andrew the letter ready to send. Never sends anything to the list.
+ * public `uploads` bucket, puts the letter in the send queue for that Sunday 9 am (lib/letterSchedule.ts, Andrew
+ * 2026-12-15: it goes out every Sunday with no click), translates it right after answering, and e-mails the team.
  */
+
+// Room for the translations, which run after the answer (Dolly does not wait for them).
+export const maxDuration = 60;
 
 const TYPES: Record<string, string> = { 'image/webp': 'webp', 'image/jpeg': 'jpg', 'image/png': 'png' };
 const MAX_BYTES = 3_000_000;
@@ -63,9 +68,20 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: 'We could not save it just now. Please try again in a minute.' }, { status: 500 });
   }
 
-  // Tell Andrew, with the letter ready to send. An e-mail problem must not lose what she wrote.
+  // Into the queue for Sunday 9 am. A queue problem must not lose what she wrote: the alert then says so.
+  const sub = data as LetterSubmission;
+  let scheduled: { id: string; runAt: string } | null = null;
+  try { scheduled = await scheduleLetter(db, sub); } catch (e) { console.error('carta schedule', e); }
+  if (scheduled) {
+    const id = scheduled.id;
+    after(async () => {
+      try { await translateScheduled(db, id, letterFieldValues(sub), req); } catch (e) { console.error('carta translate', e); }
+    });
+  }
+
+  // Tell the team. An e-mail problem must not lose what she wrote.
   try {
-    const built = letterReceivedEmail(data as LetterSubmission);
+    const built = letterReceivedEmail(sub, scheduled?.runAt ?? null);
     for (const email of alertRecipients()) {
       await deliver(db, { email, token: '', messageKey: built.messageKey, subject: built.subject, topic: 'pedido', template: 'carta-recebida', transactional: true, layout: built.layout });
     }

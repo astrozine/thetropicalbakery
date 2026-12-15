@@ -4,8 +4,8 @@
  * Every Thursday the automation 'carta-pedido' e-mails Dolly one link (no login) to /carta/escrever. On that page she
  * adds a few photos and a few lines about her week and taps Send. The site saves it in `letter_submissions`
  * (migration_54_letter_inbox.sql), puts the photos in the public `uploads` bucket, and e-mails Andrew (ALERT_EMAILS)
- * a preview with one button: Admin › E-mails opened on "Carta de domingo da Dolly" with everything filled in. Andrew
- * reads it and presses Send. Nothing goes to the list by itself.
+ * a preview. Since 2026-12-15 (Andrew: "she sends you stuff and it goes out sunday") the letter is queued by itself
+ * for that Sunday 9 am, translated, to the whole list (lib/letterSchedule.ts); the team can cancel it in the queue.
  *
  * Pure data, shared by the page, the API route and the e-mails.
  */
