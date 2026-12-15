@@ -25,6 +25,12 @@ import './sp.css';
 
 type Screen = 'aula' | 'pessoas' | 'nome' | 'contato' | 'confirmar' | 'pronto' | 'receitas' | 'onde' | 'duvidas';
 const STEPS: Screen[] = ['aula', 'pessoas', 'nome', 'contato', 'confirmar'];
+/** The wizard after the landing screen, with the names shown in the step bar. */
+const WIZ: { s: Screen; label: string }[] = [
+  { s: 'pessoas', label: 'Vagas' }, { s: 'nome', label: 'Nome' }, { s: 'contato', label: 'Contato' }, { s: 'confirmar', label: 'Revisar' },
+];
+const DOLLY_IMG = '/dolly/dolly-tray.jpg';
+const DOLLY_FACE = '/dolly/dolly-face.jpg';
 const SIDE: Screen[] = ['receitas', 'onde', 'duvidas'];
 const ALL: Screen[] = [...STEPS, ...SIDE];
 const brl = (n: number) => `R$ ${n.toLocaleString('pt-BR')}`;
@@ -41,6 +47,10 @@ function WaButton({ text, label = 'Dúvidas? Chame a Dolly no WhatsApp' }: { tex
       <span>{label}</span>
     </WhatsAppGate>
   );
+}
+
+function Chip() {
+  return <p className="sp-chip"><b>{W.dateShort}</b> · {W.start} às {W.end} · R$ {W.priceBRL}/pessoa</p>;
 }
 
 export default function SpFlow() {
@@ -164,17 +174,17 @@ export default function SpFlow() {
     try { await navigator.clipboard.writeText(pix.payload); setCopied(true); } catch { /* user can select the text */ }
   };
 
-  const stepIndex = STEPS.indexOf(screen);
+  const wizIndex = WIZ.findIndex(w => w.s === screen);
   const isSide = SIDE.includes(screen);
 
   const cta: { label: string; onClick: () => void; disabled?: boolean; note?: string } | null = (() => {
     if (closed && screen !== 'pronto') return null;
     switch (screen) {
       case 'aula': case 'receitas': case 'onde': case 'duvidas':
-        return { label: 'Reservar minha vaga', onClick: () => go('pessoas') };
-      case 'pessoas': return { label: 'Continuar', onClick: () => go('nome') };
-      case 'nome': return { label: 'Continuar', onClick: checkName };
-      case 'contato': return { label: 'Continuar', onClick: checkContact };
+        return { label: 'Reservar minha vaga', onClick: () => go('pessoas'), note: screen === 'aula' ? 'Leva 1 minuto · pagamento por Pix' : undefined };
+      case 'pessoas': return { label: 'Continuar →', onClick: () => go('nome'), note: `Total ${brl(total)} · próximo: seu nome` };
+      case 'nome': return { label: 'Continuar →', onClick: checkName, note: 'Próximo: seu WhatsApp' };
+      case 'contato': return { label: 'Continuar →', onClick: checkContact, note: 'Próximo: conferir e reservar' };
       case 'confirmar': return {
         label: status === 'sending' ? 'Enviando…' : `Reservar ${people === 1 ? '1 vaga' : `${people} vagas`}`,
         onClick: send, disabled: status === 'sending', note: 'Na próxima tela você paga por Pix e a vaga fica sua.',
@@ -186,47 +196,93 @@ export default function SpFlow() {
   return (
     <>
       <div className="sp-backdrop" aria-hidden />
-      <div className="ca-app sp-app" role="main" aria-label={W.title}>
+      <div className={`ca-app sp-app${screen === 'aula' ? ' is-land' : ''}`} role="main" aria-label={W.title}>
         <div className="ca-bar">
           {screen !== 'aula' && screen !== 'pronto'
             ? <button type="button" className="ca-round" onClick={back} aria-label="Voltar">‹</button>
             : <span className="ca-round ca-round-ghost" aria-hidden />}
-          <div className="ca-pills" aria-label={stepIndex >= 0 ? `Passo ${stepIndex + 1} de ${STEPS.length}` : undefined}>
-            {STEPS.map((s, i) => (
-              <i key={s} className={screen === 'pronto' || (stepIndex >= 0 && i <= stepIndex) || (isSide && i === 0) ? 'on' : ''} />
-            ))}
-          </div>
+          {wizIndex >= 0 || screen === 'pronto' ? (
+            <div className="sp-steps" aria-label={wizIndex >= 0 ? `Passo ${wizIndex + 1} de ${WIZ.length}: ${WIZ[wizIndex].label}` : 'Reserva feita'}>
+              <span className="sp-steps-n">{screen === 'pronto' ? 'Reserva feita ✓' : `Passo ${wizIndex + 1} de ${WIZ.length}`}</span>
+              <ol>
+                {WIZ.map((w, i) => (
+                  <li key={w.s} className={screen === 'pronto' || i < wizIndex ? 'done' : i === wizIndex ? 'now' : ''}>{w.label}</li>
+                ))}
+              </ol>
+            </div>
+          ) : (
+            <span className="sp-bar-title">{isSide ? 'Oficina pós-Natal · SP' : 'The Tropical Bakery'}</span>
+          )}
           <Link href="/" className="ca-round" aria-label="Fechar">×</Link>
         </div>
 
         <div className="ca-body" ref={bodyRef}>
           {screen === 'aula' && (
-            <div className="ca-center">
-              <span className="ca-kicker">São Paulo · Vila Mariana · com a Chef Dolly</span>
-              <h1 className="ca-q">Oficina pós-Natal de doces veganos</h1>
-              <figure className="sp-hero">
-                <img className="ca-hero-img sp-hero-img" src={optimizedSrc(W.heroImage, 750)} alt="Cheesecake de maracujá e tartelettes de chocolate" fetchPriority="high" />
-                <figcaption>Imagem ilustrativa</figcaption>
-              </figure>
-              <div className="ca-facts3">
-                <div><strong>{W.dateShort}</strong><span>{W.start} às {W.end}</span></div>
-                <div><strong>{brl(W.priceBRL)}</strong><span>por pessoa</span></div>
-                <div><strong>Vila Mariana</strong><span>São Paulo</span></div>
+            <div className="sp-land">
+              <section className="sp-top">
+                <span className="sp-art" aria-hidden>
+                  <span className="sp-bed sp-bed--teal" /><span className="sp-bed sp-bed--guava" />
+                  <img className="sp-ph sp-ph--a" src={optimizedSrc(DOLLY_IMG, 640)} alt="" fetchPriority="high" />
+                  <span className="sp-chef">Chef Dolly</span>
+                  <img className="sp-ph sp-ph--b" src={optimizedSrc(W.recipes[0].image, 384)} alt="" />
+                  <img className="sp-ph sp-ph--c" src={optimizedSrc(W.recipes[1].image, 384)} alt="" />
+                  <span className="sp-seal"><b>26</b><small>dez</small></span>
+                  <i className="sp-spark s1">✦</i><i className="sp-spark s2">✦</i><i className="sp-spark s3">✧</i>
+                </span>
+                <span className="sp-kick">Oficina pós-Natal · São Paulo</span>
+                <h1 className="sp-title">Aprenda 2 doces <em>veganos de festa</em></h1>
+                <p className="sp-after">Depois do Natal, antes do Ano Novo: uma tarde doce, mão na massa, com a Chef Dolly.</p>
+              </section>
+              <span className="sp-wave" aria-hidden />
+
+              <div className="sp-pad">
+                <div className="sp-facts">
+                  <div><span>Quando</span><strong>{W.dateShort}</strong><small>{W.start} às {W.end}</small></div>
+                  <div><span>Quanto</span><strong>R$ {W.priceBRL}</strong><small>por pessoa</small></div>
+                  <div><span>Onde</span><strong>Vila Mariana</strong><small>São Paulo</small></div>
+                </div>
+                {closed
+                  ? <p className="sp-flag">{over ? 'Essa oficina já aconteceu.' : 'Turma lotada.'}</p>
+                  : <p className="sp-flag">Só {W.maxPeople} vagas{W.spotsLeft < W.maxPeople ? ` · restam ${W.spotsLeft}` : ''} · para iniciantes</p>}
+
+                <h2 className="sp-h2">O que você vai aprender</h2>
+                <div className="sp-learn">
+                  {W.recipes.map((r, i) => (
+                    <button type="button" key={r.name} className="sp-learn-card" onClick={() => go('receitas')}>
+                      <img src={optimizedSrc(r.image, 384)} alt={r.name} loading="lazy" />
+                      <span className={`sp-team ${i === 0 ? 'is-mara' : ''}`}>{r.team}</span>
+                      <strong>{r.name}</strong>
+                    </button>
+                  ))}
+                </div>
+                <ul className="sp-ticks">
+                  <li>100% vegetal, sem trigo</li>
+                  <li>Adoçados de forma natural, quase sem açúcar refinado</li>
+                  <li>Você faz, prova e leva as receitas para casa</li>
+                </ul>
+
+                <h2 className="sp-h2">Como reservar</h2>
+                <ol className="sp-how">
+                  <li><strong>Escolha quantas vagas</strong><span>Para você e quem quiser trazer.</span></li>
+                  <li><strong>Deixe nome e WhatsApp</strong><span>Leva menos de 1 minuto.</span></li>
+                  <li><strong>Pague por Pix na hora</strong><span>A vaga é sua quando o Pix chega.</span></li>
+                </ol>
+
+                <div className="sp-dolly">
+                  <img src={optimizedSrc(DOLLY_FACE, 256)} alt="Chef Dolly" loading="lazy" />
+                  <p><strong>Quem ensina: Chef Dolly</strong>Belga, mora com a família na praia de Itamambuca e faz doces de festa 100% vegetais. Ela acompanha cada passo: não precisa saber cozinhar.</p>
+                </div>
+
+                <div className="sp-doors2">
+                  <button type="button" onClick={() => go('receitas')}><b>As 2 receitas</b><span>Ingredientes e fotos</span></button>
+                  <button type="button" onClick={() => go('onde')}><b>Onde é</b><span>Endereço e mapa</span></button>
+                  <button type="button" onClick={() => go('duvidas')}><b>Dúvidas</b><span>Respostas rápidas</span></button>
+                </div>
+                {closed ? (
+                  <Link href="/cursos" className="ca-cta sp-link-cta">Ver outras aulas</Link>
+                ) : <WaButton />}
+                <p className="sp-small sp-center">Fotos dos doces ilustrativas.</p>
               </div>
-              {closed
-                ? <p className="ca-flag">{over ? 'Essa oficina já aconteceu.' : 'Turma lotada.'}</p>
-                : <p className="ca-flag">Só {W.maxPeople} vagas{W.spotsLeft < W.maxPeople ? ` · restam ${W.spotsLeft}` : ''}</p>}
-              <p className="ca-sub sp-sub-after">Uma tarde mão na massa: você aprende, passo a passo, <strong>2 sobremesas de festa</strong>. Para iniciantes. 100% vegetal, sem trigo, quase sem açúcar refinado.</p>
-              <div className="ca-doors sp-doors">
-                <button type="button" onClick={() => go('receitas')}>As 2 receitas</button>
-                <span aria-hidden>·</span>
-                <button type="button" onClick={() => go('onde')}>Onde é</button>
-                <span aria-hidden>·</span>
-                <button type="button" onClick={() => go('duvidas')}>Dúvidas</button>
-              </div>
-              {closed ? (
-                <Link href="/cursos" className="ca-cta sp-link-cta">Ver outras aulas</Link>
-              ) : <WaButton />}
             </div>
           )}
 
@@ -283,6 +339,7 @@ export default function SpFlow() {
 
           {screen === 'pessoas' && (
             <div className="ca-center">
+              <Chip />
               <h1 className="ca-q">Quantas vagas?</h1>
               <p className="ca-sub">{brl(W.priceBRL)} por pessoa. A turma tem só {W.maxPeople} lugares.</p>
               <div className="ca-counter">
@@ -300,8 +357,9 @@ export default function SpFlow() {
 
           {screen === 'nome' && (
             <div className="ca-center">
+              <Chip />
               <h1 className="ca-q">Como você se chama?</h1>
-              <p className="ca-sub">Para a Dolly saber quem vem.</p>
+              <p className="ca-sub">Para a Dolly saber quem vem. Só o primeiro nome já serve.</p>
               <input
                 className="ca-big-input" type="text" autoComplete="name" enterKeyHint="next" aria-label="Seu nome" placeholder="Seu nome"
                 value={name} aria-invalid={!!errors.name}
@@ -314,8 +372,9 @@ export default function SpFlow() {
 
           {screen === 'contato' && (
             <div className="ca-center">
+              <Chip />
               <h1 className="ca-q">Onde a Dolly te avisa?</h1>
-              <p className="ca-sub">Ela manda os detalhes do dia pelo WhatsApp.</p>
+              <p className="ca-sub">A Dolly manda os detalhes do dia pelo WhatsApp. Nada de spam.</p>
               <label className="ca-field">
                 <span>WhatsApp com DDD</span>
                 <input type="tel" inputMode="tel" autoComplete="tel" enterKeyHint="next" placeholder="11 99999-9999" value={phone} aria-invalid={!!errors.phone}
