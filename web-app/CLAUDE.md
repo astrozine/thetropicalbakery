@@ -4,6 +4,10 @@
 Stage files by name, never `git add -A`, never `git stash`, check `git status` before you commit, and test layouts at a real phone
 size with `tools/phone-check.mjs`.
 
+**Mobile landing pages (ad/post destinations) follow `../docs/mobile-landing-page-method.md`**: a wizard from the first
+screen, "Passo X de N" bar, Burle Marx look and a big food photo on every step, a "próximo" line under the button
+(Andrew, 2026-12-15). Reference build: `src/components/sp/SpFlow.tsx`.
+
 # Team alerts: "someone just booked"
 
 - Every new row a visitor leaves (course/retreat request, catering quote, order, WhatsApp contact incl. coaching,
