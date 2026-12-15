@@ -195,7 +195,7 @@ export default function Agenda({ campaignId, values, diet }: Props) {
   );
 
   return (
-    <div style={{ display: 'grid', gap: '1.5rem', marginTop: '1.5rem' }}>
+    <div id="agenda" style={{ display: 'grid', gap: '1.5rem', marginTop: '1.5rem', scrollMarginTop: '1rem' }}>
 
       {/* ---------------------------------------------------------- heartbeat */}
       <div style={{ ...card, display: 'flex', gap: '1rem', flexWrap: 'wrap', alignItems: 'center' }}>

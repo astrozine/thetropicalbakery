@@ -157,11 +157,11 @@ const LETTER_PROMPT: Campaign = {
   subject: () => 'Your Sunday letter: a few photos and a few lines?',
   messageKey: v => `carta-pedido:${v.sunday || 'exemplo'}`,
   build: v => ({
-    preheader: 'Two minutes on your phone. Andrew does the rest.',
+    preheader: 'Two minutes on your phone. The site does the rest.',
     heading: 'Time for your Sunday letter',
     body: paragraphs(
       `Hi ${LETTER_WRITER.name}! What happened in the kitchen this week? Tap the button, add 1 to 4 photos and write a few lines, like a message to a friend.\n\n` +
-      `Andrew reads it and sends it to everyone on ${v.sunday ? prettySunday(v.sunday) : 'Sunday'}. You don’t need to log in or format anything.`,
+      `It goes out by itself to everyone on ${v.sunday ? prettySunday(v.sunday) : 'Sunday'} at 9 am, translated for each reader. Send it by Saturday. You don’t need to log in or format anything.`,
     ),
     cta: { label: 'Write my letter', href: v.link || `${SITE_URL}/carta/escrever` },
     note: 'No time this week? Just skip it, no problem.',

@@ -137,7 +137,7 @@ export const AUTOMATIONS: AutomationDef[] = [
     emoji: '✍️',
     campaignId: 'carta-pedido',
     watches: 'Toda quinta-feira.',
-    sends: 'Um e-mail só para a Dolly, em inglês, com o link (sem login) para mandar fotos e algumas linhas da semana. Quando ela manda, você recebe a carta pronta em Admin › E-mails para revisar e enviar. Nada vai para a lista sozinho.',
+    sends: 'Um e-mail só para a Dolly, em inglês, com o link (sem login) para mandar fotos e algumas linhas da semana. Quando ela manda, a carta fica agendada sozinha para domingo 9h, para a lista toda, cada pessoa na sua língua, e vocês recebem um aviso (dá para cancelar em Agendamento). Sábado ao meio-dia, se nada chegou, vocês recebem um lembrete.',
     knobs: [],
     knobLabel: {},
   },
