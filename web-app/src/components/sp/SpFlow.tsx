@@ -23,14 +23,16 @@ import './sp.css';
  * Chat ads got 0 bookings in Dec 2026, so the page takes the booking itself; WhatsApp is only for questions.
  */
 
-type Screen = 'aula' | 'pessoas' | 'nome' | 'contato' | 'confirmar' | 'pronto' | 'receitas' | 'onde' | 'duvidas';
-const STEPS: Screen[] = ['aula', 'pessoas', 'nome', 'contato', 'confirmar'];
-/** The wizard after the landing screen, with the names shown in the step bar. */
+type Screen = 'aula' | 'doces' | 'detalhes' | 'pessoas' | 'nome' | 'contato' | 'confirmar' | 'pronto' | 'receitas' | 'onde' | 'duvidas';
+const STEPS: Screen[] = ['aula', 'doces', 'detalhes', 'pessoas', 'nome', 'contato', 'confirmar'];
+/** Andrew 2026-12-15: a wizard from the very first screen, one short screen each, no long scrolling page. */
 const WIZ: { s: Screen; label: string }[] = [
-  { s: 'pessoas', label: 'Vagas' }, { s: 'nome', label: 'Nome' }, { s: 'contato', label: 'Contato' }, { s: 'confirmar', label: 'Revisar' },
+  { s: 'aula', label: 'A oficina' }, { s: 'doces', label: 'Os 2 doces' }, { s: 'detalhes', label: 'Dia, local e preço' },
+  { s: 'pessoas', label: 'Vagas' }, { s: 'nome', label: 'Seu nome' }, { s: 'contato', label: 'Contato' }, { s: 'confirmar', label: 'Revisar' },
 ];
 const DOLLY_IMG = '/dolly/dolly-tray.jpg';
-const DOLLY_FACE = '/dolly/dolly-face.jpg';
+/** Site photo of a class tasting (Andrew 2026-12-15 asked for it). Illustrative: not taken at the Vila Mariana house. */
+const GROUP_IMG = '/assets/surfers_retreat_treats_1789884582282.jpg';
 const SIDE: Screen[] = ['receitas', 'onde', 'duvidas'];
 const ALL: Screen[] = [...STEPS, ...SIDE];
 const brl = (n: number) => `R$ ${n.toLocaleString('pt-BR')}`;
@@ -46,6 +48,19 @@ function WaButton({ text, label = 'Dúvidas? Chame a Dolly no WhatsApp' }: { tex
       <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
       <span>{label}</span>
     </WhatsAppGate>
+  );
+}
+
+/** Full-width arch photo at the top of a wizard step, Burle Marx beds behind (Andrew 2026-12-15: the look on every step). */
+function Stage({ src, alt, pos = '50% 50%', tag, chip = true, short = false }: { src: string; alt: string; pos?: string; tag?: string; chip?: boolean; short?: boolean }) {
+  return (
+    <div className={`sp-stage${short ? ' is-short' : ''}`}>
+      <span className="sp-stage-bed t" aria-hidden /><span className="sp-stage-bed g" aria-hidden />
+      <img src={optimizedSrc(src, 828)} alt={alt} style={{ objectPosition: pos }} />
+      <i className="sp-spark s1" aria-hidden>✦</i><i className="sp-spark s3" aria-hidden>✧</i>
+      {tag && <span className="sp-stage-tag">{tag}</span>}
+      {chip && <Chip />}
+    </div>
   );
 }
 
@@ -180,8 +195,11 @@ export default function SpFlow() {
   const cta: { label: string; onClick: () => void; disabled?: boolean; note?: string } | null = (() => {
     if (closed && screen !== 'pronto') return null;
     switch (screen) {
-      case 'aula': case 'receitas': case 'onde': case 'duvidas':
-        return { label: 'Reservar minha vaga', onClick: () => go('pessoas'), note: screen === 'aula' ? 'Leva 1 minuto · pagamento por Pix' : undefined };
+      case 'aula': return { label: 'Ver os 2 doces →', onClick: () => go('doces'), note: 'Reserva em 1 minuto · pagamento por Pix' };
+      case 'doces': return { label: 'Continuar →', onClick: () => go('detalhes'), note: 'Próximo: dia, local e preço' };
+      case 'detalhes': return { label: 'Reservar minha vaga →', onClick: () => go('pessoas'), note: 'Próximo: quantas vagas' };
+      case 'receitas': case 'onde': case 'duvidas':
+        return { label: 'Reservar minha vaga →', onClick: () => go('pessoas') };
       case 'pessoas': return { label: 'Continuar →', onClick: () => go('nome'), note: `Total ${brl(total)} · próximo: seu nome` };
       case 'nome': return { label: 'Continuar →', onClick: checkName, note: 'Próximo: seu WhatsApp' };
       case 'contato': return { label: 'Continuar →', onClick: checkContact, note: 'Próximo: conferir e reservar' };
@@ -196,17 +214,17 @@ export default function SpFlow() {
   return (
     <>
       <div className="sp-backdrop" aria-hidden />
-      <div className={`ca-app sp-app${screen === 'aula' ? ' is-land' : ''}`} role="main" aria-label={W.title}>
+      <div className={`ca-app sp-app sp-dark${screen === 'aula' ? ' is-land' : ''}`} role="main" aria-label={W.title}>
         <div className="ca-bar">
           {screen !== 'aula' && screen !== 'pronto'
             ? <button type="button" className="ca-round" onClick={back} aria-label="Voltar">‹</button>
             : <span className="ca-round ca-round-ghost" aria-hidden />}
           {wizIndex >= 0 || screen === 'pronto' ? (
             <div className="sp-steps" aria-label={wizIndex >= 0 ? `Passo ${wizIndex + 1} de ${WIZ.length}: ${WIZ[wizIndex].label}` : 'Reserva feita'}>
-              <span className="sp-steps-n">{screen === 'pronto' ? 'Reserva feita ✓' : `Passo ${wizIndex + 1} de ${WIZ.length}`}</span>
+              <span className="sp-steps-n">{screen === 'pronto' ? 'Reserva feita ✓' : <>Passo {wizIndex + 1} de {WIZ.length} · <b>{WIZ[wizIndex].label}</b></>}</span>
               <ol>
                 {WIZ.map((w, i) => (
-                  <li key={w.s} className={screen === 'pronto' || i < wizIndex ? 'done' : i === wizIndex ? 'now' : ''}>{w.label}</li>
+                  <li key={w.s} className={screen === 'pronto' || i < wizIndex ? 'done' : i === wizIndex ? 'now' : ''} />
                 ))}
               </ol>
             </div>
@@ -233,56 +251,49 @@ export default function SpFlow() {
                 <h1 className="sp-title">Aprenda 2 doces <em>veganos de festa</em></h1>
                 <p className="sp-after">Depois do Natal, antes do Ano Novo: uma tarde doce, mão na massa, com a Chef Dolly.</p>
               </section>
-              <span className="sp-wave" aria-hidden />
-
-              <div className="sp-pad">
-                <div className="sp-facts">
-                  <div><span>Quando</span><strong>{W.dateShort}</strong><small>{W.start} às {W.end}</small></div>
-                  <div><span>Quanto</span><strong>R$ {W.priceBRL}</strong><small>por pessoa</small></div>
-                  <div><span>Onde</span><strong>Vila Mariana</strong><small>São Paulo</small></div>
-                </div>
-                {closed
-                  ? <p className="sp-flag">{over ? 'Essa oficina já aconteceu.' : 'Turma lotada.'}</p>
-                  : <p className="sp-flag">Só {W.maxPeople} vagas{W.spotsLeft < W.maxPeople ? ` · restam ${W.spotsLeft}` : ''} · para iniciantes</p>}
-
-                <h2 className="sp-h2">O que você vai aprender</h2>
-                <div className="sp-learn">
-                  {W.recipes.map((r, i) => (
-                    <button type="button" key={r.name} className="sp-learn-card" onClick={() => go('receitas')}>
-                      <img src={optimizedSrc(r.image, 384)} alt={r.name} loading="lazy" />
-                      <span className={`sp-team ${i === 0 ? 'is-mara' : ''}`}>{r.team}</span>
-                      <strong>{r.name}</strong>
-                    </button>
-                  ))}
-                </div>
-                <ul className="sp-ticks">
-                  <li>100% vegetal, sem trigo</li>
-                  <li>Adoçados de forma natural, quase sem açúcar refinado</li>
-                  <li>Você faz, prova e leva as receitas para casa</li>
-                </ul>
-
-                <h2 className="sp-h2">Como reservar</h2>
-                <ol className="sp-how">
-                  <li><strong>Escolha quantas vagas</strong><span>Para você e quem quiser trazer.</span></li>
-                  <li><strong>Deixe nome e WhatsApp</strong><span>Leva menos de 1 minuto.</span></li>
-                  <li><strong>Pague por Pix na hora</strong><span>A vaga é sua quando o Pix chega.</span></li>
-                </ol>
-
-                <div className="sp-dolly">
-                  <img src={optimizedSrc(DOLLY_FACE, 256)} alt="Chef Dolly" loading="lazy" />
-                  <p><strong>Quem ensina: Chef Dolly</strong>Belga, mora com a família na praia de Itamambuca e faz doces de festa 100% vegetais. Ela acompanha cada passo: não precisa saber cozinhar.</p>
-                </div>
-
-                <div className="sp-doors2">
-                  <button type="button" onClick={() => go('receitas')}><b>As 2 receitas</b><span>Ingredientes e fotos</span></button>
-                  <button type="button" onClick={() => go('onde')}><b>Onde é</b><span>Endereço e mapa</span></button>
-                  <button type="button" onClick={() => go('duvidas')}><b>Dúvidas</b><span>Respostas rápidas</span></button>
-                </div>
-                {closed ? (
+              {closed && (
+                <div className="sp-closed">
+                  <p className="sp-flag">{over ? 'Essa oficina já aconteceu.' : 'Turma lotada.'}</p>
                   <Link href="/cursos" className="ca-cta sp-link-cta">Ver outras aulas</Link>
-                ) : <WaButton />}
-                <p className="sp-small sp-center">Fotos dos doces ilustrativas.</p>
+                </div>
+              )}
+            </div>
+          )}
+
+          {screen === 'doces' && (
+            <div className="sp-step">
+              <div className="sp-duo">
+                <span className="sp-stage-bed t" aria-hidden /><span className="sp-stage-bed g" aria-hidden />
+                {W.recipes.map(r => (
+                  <figure key={r.name}>
+                    <img src={optimizedSrc(r.image, 640)} alt={r.name} />
+                    <figcaption>{r.name}</figcaption>
+                  </figure>
+                ))}
+                <i className="sp-spark s2" aria-hidden>✦</i>
               </div>
+              <h1 className="ca-q">Você faz os 2 doces</h1>
+              <ul className="sp-ticks">
+                <li>100% vegetal, sem trigo</li>
+                <li>Adoçados de forma natural, quase sem açúcar refinado</li>
+                <li>Você prova tudo e leva as receitas</li>
+              </ul>
+              <button type="button" className="ca-textlink" onClick={() => go('receitas')}>Ver ingredientes →</button>
+              <p className="sp-small">Fotos ilustrativas.</p>
+            </div>
+          )}
+
+          {screen === 'detalhes' && (
+            <div className="sp-step">
+              <Stage src={GROUP_IMG} alt="Pessoas provando doces numa oficina" pos="50% 40%" tag="Imagem ilustrativa" chip={false} short />
+              <h1 className="ca-q">Dia, local e preço</h1>
+              <div className="sp-rows">
+                <div><span>Quando</span><strong>Sábado, 26 de dezembro</strong><small>das {W.start} às {W.end} ({W.hours} horas)</small></div>
+                <div><span>Onde</span><strong>Vila Mariana, São Paulo</strong><small>{W.address} · <button type="button" onClick={() => go('onde')}>ver mapa</button></small></div>
+                <div><span>Quanto</span><strong>R$ {W.priceBRL} por pessoa</strong><small>Pix na hora da reserva</small></div>
+              </div>
+              <p className="sp-flag">Só {W.maxPeople} vagas{W.spotsLeft < W.maxPeople ? ` · restam ${W.spotsLeft}` : ''} · não precisa saber cozinhar</p>
+              <button type="button" className="ca-textlink" onClick={() => go('duvidas')}>Dúvidas? Veja as respostas →</button>
             </div>
           )}
 
@@ -294,7 +305,6 @@ export default function SpFlow() {
                 <div className="sp-recipe" key={r.name}>
                   <img src={optimizedSrc(r.image, 384)} alt={r.name} loading="lazy" />
                   <div>
-                    <span className="sp-team">{r.team}</span>
                     <strong>{r.name}</strong>
                     <p>{r.text}</p>
                   </div>
@@ -338,10 +348,9 @@ export default function SpFlow() {
           )}
 
           {screen === 'pessoas' && (
-            <div className="ca-center">
-              <Chip />
+            <div className="sp-step">
+              <Stage src={W.recipes[0].image} alt={W.recipes[0].name} pos="50% 55%" />
               <h1 className="ca-q">Quantas vagas?</h1>
-              <p className="ca-sub">{brl(W.priceBRL)} por pessoa. A turma tem só {W.maxPeople} lugares.</p>
               <div className="ca-counter">
                 <button type="button" aria-label="Menos uma pessoa" disabled={people <= 1} onClick={() => setPeople(p => Math.max(1, p - 1))}>−</button>
                 <div>
@@ -351,13 +360,13 @@ export default function SpFlow() {
                 <button type="button" aria-label="Mais uma pessoa" disabled={people >= maxPeople} onClick={() => setPeople(p => Math.min(maxPeople, p + 1))}>+</button>
                 <p className="ca-counter-price">Total {brl(total)}</p>
               </div>
-              <p className="ca-flag">{W.dateLong}, {W.start} às {W.end}</p>
+              <p className="ca-flag">A turma tem só {W.maxPeople} lugares</p>
             </div>
           )}
 
           {screen === 'nome' && (
-            <div className="ca-center">
-              <Chip />
+            <div className="sp-step">
+              <Stage src={W.recipes[1].image} alt={W.recipes[1].name} pos="50% 45%" />
               <h1 className="ca-q">Como você se chama?</h1>
               <p className="ca-sub">Para a Dolly saber quem vem. Só o primeiro nome já serve.</p>
               <input
@@ -371,8 +380,8 @@ export default function SpFlow() {
           )}
 
           {screen === 'contato' && (
-            <div className="ca-center">
-              <Chip />
+            <div className="sp-step">
+              <Stage src={DOLLY_IMG} alt="Chef Dolly com uma bandeja de doces" pos="50% 30%" />
               <h1 className="ca-q">Onde a Dolly te avisa?</h1>
               <p className="ca-sub">A Dolly manda os detalhes do dia pelo WhatsApp. Nada de spam.</p>
               <label className="ca-field">
