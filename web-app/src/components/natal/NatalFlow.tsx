@@ -2,6 +2,7 @@
 
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
+import { createPortal } from 'react-dom';
 import { supabase } from '@/lib/supabase';
 import { pingAlerts } from '@/lib/pingAlerts';
 import { trackMeta } from '@/lib/metaPixel';
@@ -60,6 +61,7 @@ function Stage({ src, alt, pos = '50% 50%', short = false }: { src: string; alt:
 export default function NatalFlow() {
   const [screen, setScreen] = useState<Screen>('arvore');
   const [over, setOver] = useState(false);
+  const [film, setFilm] = useState(false);
   const [qty, setQty] = useState(1);
   const [how, setHow] = useState<string>('');
   const [name, setName] = useState('');
@@ -223,10 +225,18 @@ export default function NatalFlow() {
         <div className="ca-body" ref={bodyRef}>
           {screen === 'arvore' && (
             <div className="sp-land">
+              {film && typeof document !== 'undefined' && createPortal(
+                <div className="nt-film" role="dialog" aria-label={`Vídeo da ${M.name}`} onClick={() => setFilm(false)}>
+                  <video src={M.video.src} poster={M.video.poster} autoPlay controls playsInline onClick={e => e.stopPropagation()} onEnded={() => setFilm(false)} />
+                  <button type="button" className="nt-film-x" aria-label="Fechar o vídeo" onClick={() => setFilm(false)}>×</button>
+                </div>,
+                document.body,
+              )}
               <section className="sp-top">
-                <span className="sp-art" aria-hidden>
+                <span className="sp-art">
                   <span className="sp-bed sp-bed--teal" /><span className="sp-bed sp-bed--guava" />
-                  <img className="sp-ph sp-ph--a" src={optimizedSrc(M.photos.inside, 640)} alt="" fetchPriority="high" style={{ objectPosition: '45% 50%' }} />
+                  <video className="sp-ph sp-ph--a nt-vid" src={M.video.src} poster={M.video.poster} autoPlay muted loop playsInline preload="metadata" aria-hidden onClick={() => setFilm(true)} />
+                  <button type="button" className="nt-play" onClick={() => setFilm(true)}>▶ Ver vídeo</button>
                   <span className="sp-chef">Chef Dolly</span>
                   <img className="sp-ph sp-ph--b" src={optimizedSrc(M.photos.pair, 384)} alt="" style={{ objectPosition: '50% 60%' }} />
                   <img className="sp-ph sp-ph--c" src={optimizedSrc(M.photos.side, 384)} alt="" style={{ objectPosition: '45% 55%' }} />
