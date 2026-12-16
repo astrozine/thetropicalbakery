@@ -1,0 +1,12 @@
+/* /natal (Minty Noël Christmas orders). Builds on courseApp.css (ca-) and sp.css (sp-). Prefix nt-. */
+.nt-app .sp-steps ol { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+.nt-seal { line-height: .85; }
+.nt-seal b { font-size: 1.45rem; }
+.nt-seal small { font-size: .68rem; }
+.nt-opts { width: 100%; display: grid; gap: .5rem; margin-top: .2rem; }
+.nt-opt { display: flex; flex-direction: column; align-items: flex-start; gap: .15rem; min-height: 58px; padding: .5rem .95rem; text-align: left;
+  border: 1.5px solid #c9a257; border-radius: 16px; background: #fff; color: #2a1a12; font: inherit; cursor: pointer; }
+.nt-opt strong { font-family: var(--font-heading); font-size: 1.1rem; line-height: 1.15; }
+.nt-opt span { font-size: .95rem; line-height: 1.3; color: #594a42; }
+.nt-opt.is-on { background: #f6e6b4; box-shadow: 0 0 0 3px #f0cf6a, 0 0 14px rgba(240,207,106,.6); }
+.nt-opt.is-on strong::before { content: '✓ '; color: #86651a; }
