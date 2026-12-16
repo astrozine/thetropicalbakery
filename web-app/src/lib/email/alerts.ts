@@ -104,6 +104,18 @@ const SOURCES: { table: string; build: (r: Row) => Alert }[] = [
   {
     table: 'orders',
     build: r => {
+      // Minty Noël Christmas tree order from /natal (a lead: Dolly confirms the day on WhatsApp, Pix shown on the page).
+      if (r.items?.kind === 'natal_minty') {
+        const t = money(r.items.total);
+        return {
+          subject: `Minty Noël order: ${first(r.customer_name)}, ${r.items.qty} tree${r.items.qty > 1 ? 's' : ''}${t ? `, ${t}` : ''} (check the Pix)`,
+          facts: [
+            ['Name', r.customer_name], ['What', r.items_summary || `${r.items.qty} × Minty Noël`],
+            ['Pickup/delivery', r.items.handover_label], ['Total', t], ['Note', r.items.note],
+          ],
+          whatsapp: r.customer_whatsapp, email: r.customer_email || r.items.email, // no e-mail is sent: the page shows a Pix QR + WhatsApp
+        };
+      }
       const quote = r.items?.kind === 'orcamento_evento' || r.status === 'ORCAMENTO';
       const total = money(r.total_price);
       return {
