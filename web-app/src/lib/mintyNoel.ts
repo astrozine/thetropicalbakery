@@ -15,6 +15,11 @@ export const MINTY = {
   lastHandoverText: 'terça, 22/12',
   size: '26 cm',
   maxPerOrder: 6,
+  /** Dolly's v10 video (9:16, 24 s). Hosted in Supabase storage, never in the repo (CLAUDE.md: no big files). */
+  video: {
+    src: 'https://ghmzsxaesegxmtxzdrlx.supabase.co/storage/v1/object/public/uploads/natal/minty-noel-v10.mp4',
+    poster: 'https://ghmzsxaesegxmtxzdrlx.supabase.co/storage/v1/object/public/uploads/natal/minty-noel-v10-poster.jpg',
+  },
   photos: {
     inside: '/natal/minty-por-dentro.jpg',
     pair: '/natal/minty-duas.jpg',
