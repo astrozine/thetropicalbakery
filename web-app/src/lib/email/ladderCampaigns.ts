@@ -42,44 +42,33 @@ const LETTER_WORDS: Record<LetterLang, { alt: string; tipTitle: string; sign: st
 const letterLang = (v: CampaignValues): LetterLang => letterSourceLang(v);
 
 /**
- * Every letter ends with the next step (Andrew, 2026-12-04): the full book, and a free call with Dolly for anyone who
- * finds it hard to change how they eat. Each in the reader's language, to that language's page.
+ * How every letter ends (Andrew, 2026-12-19: "follow Russell Brunson"). A Seinfeld e-mail is a story people want to
+ * read, then ONE offer tied to it, and the P.S. carries the link (the part almost everyone reads). So:
+ * story → optional `pitch` (a short paragraph in Dolly's voice tying this week's story to her coaching) → her
+ * sign-off → P.S. (this letter's own `ps`, or the default below) with the link → one button to the same page.
+ * The offer is the free 30-minute call, the door to The Reset (4 weeks, see coachingCopy.ts).
+ * Replaced the 2026-12-04 ending (call paragraph + book button): two offers, and letters got almost no clicks.
  */
-const LETTER_LADDER: Record<LetterLang, { kicker: string; book: string; bookButton: string; bookPath: string; call: string; callLink: string; callPath: string }> = {
+const LETTER_LADDER: Record<LetterLang, { ps: string; psLink: string; button: string; callPath: string }> = {
   en: {
-    kicker: 'More from my kitchen',
-    book: 'Love treats like these? My book Sweet Escape has my favourite recipes, step by step, made with whole foods.',
-    bookButton: 'See my book, Sweet Escape', bookPath: '/sweet-escape',
-    call: 'Finding it hard to change the way you eat, or to fit it into your life? You don’t have to do it alone. Book a free 30-minute call with me and we’ll find what works for you.',
-    callLink: 'Book a free call with Dolly', callPath: '/coaching/en',
+    ps: 'Love the idea of eating like this every day, but real life keeps getting in the way? That’s exactly what I help people with. Book a free 30-minute call with me: we’ll look at how you eat now and find the one or two changes that make the biggest difference for you.',
+    psLink: 'Book your free call with me', button: 'Book a free call with Dolly', callPath: '/coaching/en',
   },
   pt: {
-    kicker: 'Mais da minha cozinha',
-    book: 'Gosta de doces assim? No meu livro Sweet Escape estão as minhas receitas preferidas, passo a passo, feitas com comida de verdade.',
-    bookButton: 'Ver o meu livro, Sweet Escape', bookPath: '/sweet-escape/pt',
-    call: 'Está difícil mudar a sua alimentação, ou encaixar isso na sua rotina? Você não precisa fazer isso sem ajuda. Marque uma conversa grátis de 30 minutos comigo e a gente descobre o que funciona para você.',
-    callLink: 'Marcar uma conversa grátis com a Dolly', callPath: '/coaching',
+    ps: 'Adora a ideia de comer assim todo dia, mas a vida real sempre atrapalha? É exatamente nisso que eu ajudo. Marque uma conversa grátis de 30 minutos comigo: a gente olha como você come hoje e encontra as uma ou duas mudanças que fazem mais diferença para você.',
+    psLink: 'Marque a sua conversa grátis comigo', button: 'Marcar uma conversa grátis com a Dolly', callPath: '/coaching',
   },
   nl: {
-    kicker: 'Meer uit mijn keuken',
-    book: 'Hou je van zulke lekkernijen? In mijn boek Sweet Escape staan mijn favoriete recepten, stap voor stap, met pure ingrediënten.',
-    bookButton: 'Bekijk mijn boek, Sweet Escape', bookPath: '/sweet-escape/nl',
-    call: 'Vind je het moeilijk om anders te gaan eten, of om het in je leven in te passen? Je hoeft het niet alleen te doen. Plan een gratis gesprek van 30 minuten met mij, en samen zoeken we wat voor jou werkt.',
-    callLink: 'Plan een gratis gesprek met Dolly', callPath: '/coaching/nl',
+    ps: 'Lijkt het je heerlijk om elke dag zo te eten, maar komt het echte leven steeds tussen? Daar help ik mensen net mee. Plan een gratis gesprek van 30 minuten met mij: we kijken samen hoe je nu eet en zoeken de één of twee dingen die voor jou het meeste verschil maken.',
+    psLink: 'Plan je gratis gesprek met mij', button: 'Plan een gratis gesprek met Dolly', callPath: '/coaching/nl',
   },
   de: {
-    kicker: 'Mehr aus meiner Küche',
-    book: 'Du magst solche Leckereien? In meinem Buch Sweet Escape findest du meine Lieblingsrezepte, Schritt für Schritt, aus vollwertigen Zutaten.',
-    bookButton: 'Mein Buch Sweet Escape ansehen', bookPath: '/sweet-escape/de',
-    call: 'Fällt es dir schwer, deine Ernährung umzustellen oder in deinen Alltag einzubauen? Du musst das nicht allein schaffen. Buch ein kostenloses 30-Minuten-Gespräch mit mir (gern auf Deutsch), und wir finden gemeinsam, was für dich funktioniert.',
-    callLink: 'Kostenloses Gespräch mit Dolly buchen (Seite auf Englisch)', callPath: '/coaching/en',
+    ps: 'Du würdest gern jeden Tag so essen, aber der Alltag kommt immer dazwischen? Genau dabei helfe ich. Buch ein kostenloses 30-Minuten-Gespräch mit mir (gern auf Deutsch): Wir schauen, wie du jetzt isst, und finden die ein, zwei Änderungen, die für dich am meisten bewirken.',
+    psLink: 'Dein kostenloses Gespräch buchen (Seite auf Englisch)', button: 'Kostenloses Gespräch mit Dolly buchen', callPath: '/coaching/en',
   },
   es: {
-    kicker: 'Más de mi cocina',
-    book: '¿Te gustan dulces así? En mi libro Sweet Escape están mis recetas favoritas, paso a paso, con ingredientes integrales.',
-    bookButton: 'Ver mi libro, Sweet Escape', bookPath: '/sweet-escape/es',
-    call: '¿Te cuesta cambiar tu forma de comer, o encajarla en tu vida? No tienes que hacerlo sin ayuda. Reserva una llamada gratis de 30 minutos conmigo y encontramos lo que funciona para ti.',
-    callLink: 'Reservar una llamada gratis con Dolly', callPath: '/coaching/es',
+    ps: '¿Te encanta la idea de comer así cada día, pero la vida real siempre se cruza? Justo en eso ayudo. Reserva una llamada gratis de 30 minutos conmigo: miramos cómo comes ahora y encontramos uno o dos cambios que marquen la mayor diferencia para ti.',
+    psLink: 'Reserva tu llamada gratis conmigo', button: 'Reservar una llamada gratis con Dolly', callPath: '/coaching/es',
   },
 };
 
@@ -88,6 +77,10 @@ const isFreeRecipesPath = (p: string) => !p || /^\/(receitas|free-recipes)(\/|$)
 
 const callLine = (href: string, label: string) =>
   `<p style="font-family:'Outfit',Helvetica,Arial,sans-serif;font-size:17px;line-height:1.6;margin:4px 0 18px;"><a href="${href}" style="color:#86651a;font-weight:700;text-decoration:underline;">${label} →</a></p>`;
+
+/** Her sign-off, in the letter itself (above the P.S., like a real letter). */
+const signLine = (text: string) =>
+  `<p style="font-family:'Outfit',Helvetica,Arial,sans-serif;font-size:17px;line-height:1.6;margin:8px 0 22px;font-style:italic;">${text}</p>`;
 
 const LETTER: Campaign = {
   id: 'carta-domingo',
@@ -101,6 +94,8 @@ const LETTER: Campaign = {
   reason: LETTER_WORDS.pt.reason,
   reasonEn: LETTER_WORDS.en.reason,
   reasonIntl: { nl: LETTER_WORDS.nl.reason, de: LETTER_WORDS.de.reason, es: LETTER_WORDS.es.reason },
+  // The letter asks readers things ("which cookie would you want?"): their replies reach the bakery's inbox.
+  replyTo: 'thetropbakery@gmail.com',
   fields: [
     { name: 'lang', label: 'Idioma em que a Dolly escreveu: en ou pt (as outras línguas são traduzidas)', type: 'text', required: true, placeholder: 'en' },
     { name: 'title', label: 'Título (vira o assunto)', type: 'text', required: true, placeholder: 'O bolo que quase deu errado' },
@@ -108,8 +103,10 @@ const LETTER: Campaign = {
     { name: 'photos', label: 'Fotos (links, um por linha; vêm sozinhos quando a Dolly manda a carta)', type: 'textarea' },
     { name: 'tipTitle', label: 'Título da dica ou receita (opcional)', type: 'text', placeholder: 'A dica da semana' },
     { name: 'tip', label: 'A dica ou receita (opcional)', type: 'textarea', placeholder: 'Banana bem madura adoça sozinha: quanto mais pintadinha, menos você precisa de tâmara.' },
-    { name: 'ctaLabel', label: 'Texto do botão (opcional; vazio = o livro Sweet Escape)', type: 'text', placeholder: 'Ver o meu livro, Sweet Escape' },
-    { name: 'ctaPath', label: 'Página do botão (vazio = o livro na língua de cada pessoa)', type: 'text', placeholder: '/sweet-escape/pt' },
+    { name: 'pitch', label: 'A ponte para a oferta (opcional): 2 a 4 frases na voz da Dolly ligando a história desta semana ao coaching', type: 'textarea', placeholder: 'É essa curiosidade que eu levo para o meu trabalho com as pessoas, uma a uma…' },
+    { name: 'ps', label: 'P.S. (opcional; vazio = o P.S. padrão: conversa grátis de 30 minutos)', type: 'textarea' },
+    { name: 'ctaLabel', label: 'Texto do botão (opcional; vazio = marcar a conversa grátis com a Dolly)', type: 'text' },
+    { name: 'ctaPath', label: 'Página do botão (vazio = a página do coaching na língua de cada pessoa)', type: 'text' },
     { name: 'translations', label: 'Traduções (feitas pelo botão “Traduzir”; não precisa mexer)', type: 'textarea', help: 'Vazio = cada pessoa de outra língua recebe a versão em inglês.' },
   ],
   subject: v => v.title || titleFrom(v.story),
@@ -126,12 +123,14 @@ const LETTER: Campaign = {
       body:
         letterStory(v.story, v.photos, w.alt) +
         ((v.tip || '').trim() ? kicker(v.tipTitle || w.tipTitle) + paragraphs(v.tip) : '') +
-        kicker(up.kicker) + paragraphs(up.call) + callLine(track(up.callPath, step), up.callLink) + paragraphs(up.book),
+        ((v.pitch || '').trim() ? paragraphs(v.pitch) : '') +
+        signLine(w.sign) +
+        paragraphs(`P.S. ${((v.ps || '').trim() || up.ps).replace(/^P\.?\s?S\.?\s*/i, '')}`) +
+        callLine(track(up.callPath, `${step}-ps`), up.psLink),
       afterCta: igLine(letterLang(v)),
       cta: v.ctaLabel && !isFreeRecipesPath(v.ctaPath)
         ? { label: v.ctaLabel, href: track(v.ctaPath, step) }
-        : { label: up.bookButton, href: track(up.bookPath, step) },
-      note: w.sign,
+        : { label: up.button, href: track(up.callPath, step) },
     };
   },
 };

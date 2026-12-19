@@ -41,7 +41,7 @@ const hasTranslations = (v: CampaignValues) => Object.keys(parseTranslations(v.t
 export async function withTranslations(v: CampaignValues, req?: Request): Promise<{ values: CampaignValues; errors: string[] }> {
   try {
     const from = letterSourceLang(v);
-    const source: LetterText = { title: v.title, story: v.story, tipTitle: v.tipTitle, tip: v.tip, ctaLabel: v.ctaLabel };
+    const source: LetterText = { title: v.title, story: v.story, tipTitle: v.tipTitle, tip: v.tip, ctaLabel: v.ctaLabel, pitch: v.pitch, ps: v.ps };
     const { translations, errors } = await translateLetter(source, from, [...LETTER_LANGS], req);
     const fixed = translations[from];
     delete translations[from];

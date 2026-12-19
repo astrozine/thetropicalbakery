@@ -262,6 +262,7 @@ export async function sendCampaign(db: SupabaseClient, req: SendRequest): Promis
     const outcome = await deliver(db, {
       email: person.email, token: person.token, messageKey: key, subject: mine.subject,
       topic: campaign.topic, template: campaign.id, transactional: !!topic.transactional, layout,
+      replyTo: campaign.replyTo,
     });
     if (outcome === 'sent') sent += 1;
     else if (outcome === 'failed') failed += 1;
@@ -285,6 +286,8 @@ export interface Delivery {
   template: string;
   transactional: boolean;
   layout: LayoutOptions;
+  /** Where a reply goes, when the e-mail invites one. */
+  replyTo?: string;
 }
 
 /**
@@ -311,6 +314,7 @@ export async function deliver(db: SupabaseClient, d: Delivery): Promise<'sent' |
       body: JSON.stringify({
         from: FROM_ADDRESS,
         to: d.email,
+        ...(d.replyTo ? { reply_to: d.replyTo } : {}),
         subject: d.subject,
         html: renderEmail(d.layout),
         text: plainTextFallback(d.layout),

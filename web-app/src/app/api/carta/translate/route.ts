@@ -4,7 +4,7 @@ import { translateLetter } from '@/lib/letterTranslate';
 import { LETTER_LANGS, isLetterLang, type LetterText } from '@/lib/email/letterVersions';
 
 /**
- * Admin › E-mails, Sunday letter: "Traduzir". Body: { lang, title, story, tipTitle, tip, ctaLabel }.
+ * Admin › E-mails, Sunday letter: "Traduzir". Body: { lang, title, story, tipTitle, tip, ctaLabel, pitch, ps }.
  * Answers { fixed, translations, errors }: `fixed` is the letter in its own language with only typos fixed,
  * `translations` every other list language. Admins only. Sends nothing.
  */
@@ -28,6 +28,8 @@ export async function POST(req: Request) {
     tipTitle: String(body.tipTitle || '').slice(0, 200),
     tip: String(body.tip || '').slice(0, 4000),
     ctaLabel: String(body.ctaLabel || '').slice(0, 120),
+    pitch: String(body.pitch || '').slice(0, 3000),
+    ps: String(body.ps || '').slice(0, 1500),
   };
   if (!source.story?.trim()) return NextResponse.json({ error: 'Escreva a história primeiro.' }, { status: 400 });
 

@@ -25,7 +25,7 @@ export const LETTER_LANG_NAMES: Record<LetterLang, string> = {
 export const LETTER_LANG_FLAGS: Record<LetterLang, string> = { pt: '🇧🇷', en: '🇬🇧', nl: '🇧🇪', de: '🇩🇪', es: '🇪🇸' };
 
 /** The words that get translated. Photos, button page and everything else are shared. */
-export const TRANSLATED_FIELDS = ['title', 'story', 'tipTitle', 'tip', 'ctaLabel'] as const;
+export const TRANSLATED_FIELDS = ['title', 'story', 'tipTitle', 'tip', 'ctaLabel', 'pitch', 'ps'] as const;
 export type LetterText = Partial<Record<(typeof TRANSLATED_FIELDS)[number], string>>;
 
 export const isLetterLang = (l: unknown): l is LetterLang => LETTER_LANGS.includes(l as LetterLang);
@@ -82,6 +82,10 @@ export function letterVersions(v: CampaignValues): Partial<Record<LetterLang, Ca
       tip: (v.tip || '').trim() ? (t.tip || v.tip) : '',
       tipTitle: (v.tipTitle || '').trim() ? (t.tipTitle || v.tipTitle) : '',
       ctaLabel: (v.ctaLabel || '').trim() ? (t.ctaLabel || v.ctaLabel) : '',
+      // Without its own translation, the pitch and P.S. are dropped (a lone English paragraph reads like a mistake);
+      // the default P.S. in the reader's language takes over.
+      pitch: (v.pitch || '').trim() ? (t.pitch || '') : '',
+      ps: (v.ps || '').trim() ? (t.ps || '') : '',
       ctaPath: isFreeRecipes(v.ctaPath) ? FREE_RECIPES[lang] : v.ctaPath,
     };
   }

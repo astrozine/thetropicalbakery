@@ -45,7 +45,7 @@ Rules:
 - Never write "gluten-free", "sugar-free" or their equivalents in any language, even if the source does; use "wheat-free" (sem trigo / tarwevrij / weizenfrei / sin trigo) or leave the claim out.
 - Plain text only: no Markdown, no quotes around the answer.
 
-Answer with one JSON object only, with exactly the keys you were given (title, story, tipTitle, tip, ctaLabel), each a string. Leave a key as "" when its source is empty.`;
+Answer with one JSON object only, with exactly the keys you were given (title, story, tipTitle, tip, ctaLabel, pitch, ps), each a string. Leave a key as "" when its source is empty.`;
 
 function authToken(req?: Request): string {
   return process.env.AI_GATEWAY_API_KEY || req?.headers.get('x-vercel-oidc-token') || process.env.VERCEL_OIDC_TOKEN || '';

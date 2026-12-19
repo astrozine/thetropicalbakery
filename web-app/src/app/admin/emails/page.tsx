@@ -135,7 +135,7 @@ export default function AdminEmailsPage() {
       const res = await fetch('/api/carta/translate', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${session?.access_token ?? ''}` },
-        body: JSON.stringify({ lang: letterSourceLang(from), title: from.title, story: from.story, tipTitle: from.tipTitle, tip: from.tip, ctaLabel: from.ctaLabel }),
+        body: JSON.stringify({ lang: letterSourceLang(from), title: from.title, story: from.story, tipTitle: from.tipTitle, tip: from.tip, ctaLabel: from.ctaLabel, pitch: from.pitch, ps: from.ps }),
       });
       const json = await res.json();
       if (!res.ok) throw new Error(json.error || 'Falha na tradução');
