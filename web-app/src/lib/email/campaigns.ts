@@ -44,6 +44,8 @@ export interface CampaignContent {
 
 export interface Campaign {
   id: string;
+  /** Where a reader's reply goes (the From address is a no-reply). Only for e-mails that invite an answer. */
+  replyTo?: string;
   name: string;
   emoji: string;
   /** Topic id from emailTopics.ts — decides who may receive it. */
