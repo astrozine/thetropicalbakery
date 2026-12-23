@@ -150,3 +150,19 @@ html[data-cookie-top] .ca-body { padding-top: 7.4rem; } /* the cookie notice sit
 .ca-wa { margin-top: 1rem; display: inline-flex; align-items: center; justify-content: center; gap: .55rem; width: 100%; max-width: 26rem; min-height: 54px; padding: .6rem 1rem; border-radius: 999px; background: #1f7a4d; color: #fff; font-size: 1.04rem; font-weight: 700; text-decoration: none; box-shadow: 0 6px 16px rgba(31, 122, 77, .25); }
 .ca-wa:active { transform: translateY(1px); }
 .ca-left .ca-wa { align-self: stretch; }
+
+/* /cursos on phones, Burle Marx look (2026-12-23): a garden border on top, facts and classes as flat beds */
+.ca-top { background: #2a1a12; overflow: hidden; }
+.ca-page .ca-faq details { border: 0; background: #f3e9d6; border-radius: 18px; }
+.ca-top > div:last-child { padding: .3rem 1.25rem .9rem; }
+.ca-top .ca-h1 { color: #fbf4e8; font-size: clamp(2rem, 9.6vw, 2.7rem); line-height: 1.05; letter-spacing: -.025em; margin: 0; }
+.ca-top .gd-kicker { margin-bottom: .2rem; }
+.ca-page .ca-facts { background: #f3e9d6; border: 0; border-radius: 34px 22px 38px 24px; padding: .5rem .6rem; }
+.ca-page .ca-facts > div + div { border-top-color: #e2d3b2; }
+.ca-page .ca-card { grid-template-columns: 116px minmax(0, 1fr); gap: 1rem; padding: .7rem 0; background: none; border: 0; border-radius: 0; }
+.ca-page .ca-card img { width: 108px; height: 108px; margin: 5px; border-radius: 58% 42% 46% 54% / 44% 52% 48% 56%; box-shadow: 0 0 0 3px #faf5ec, 0 0 0 5px #c9a257; }
+.ca-page .ca-card:nth-child(3n+2) img { border-radius: 40% 60% 56% 44% / 58% 42% 58% 42%; }
+.ca-page .ca-card:nth-child(3n) img { border-radius: 52% 48% 38% 62% / 40% 58% 42% 60%; }
+.ca-page .ca-card strong { font-size: 1.35rem; font-weight: 500; line-height: 1.12; }
+.ca-page .ca-card-text { font-size: 1.02rem; }
+.ca-page .ca-badge { background: #ee8c9c; color: #2a1a12; border-radius: 999px; padding: .15rem .7rem; }

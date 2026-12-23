@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { GardenEdge } from '@/components/garden/GardenPlan';
 import { supabase } from '@/lib/supabase';
 import { thumb } from '@/lib/thumbs';
 import { usePageLang } from '@/lib/usePageLang';
@@ -58,7 +59,10 @@ export default function GlobalMenuTeaser({ inPage = false }: { inPage?: boolean 
     return () => io.disconnect();
   }, [teaserItems.length]);
 
-  if (!visible || teaserItems.length === 0) return null;
+  if (!visible) return null;
+  // The strip closes the page, so it also carries the winding border into the footer.
+  const end = <GardenEdge from="#faf5ec" band="#ee8c9c" to="#2a1a12" shape="c" />;
+  if (teaserItems.length === 0) return end;
 
   // A short menu is repeated until one half of the track is wider than a screen, so the loop never shows a gap.
   const loop = Array.from({ length: Math.max(teaserItems.length, Math.ceil(8 / teaserItems.length) * teaserItems.length) }, (_, i) => teaserItems[i % teaserItems.length]);
@@ -72,8 +76,9 @@ export default function GlobalMenuTeaser({ inPage = false }: { inPage?: boolean 
 
 
   return (
+    <>
     <section className="events-teaser">
-      <span className="events-teaser__eyebrow" data-sign="🍰">{texts.subtitle}</span>
+      <span className="events-teaser__eyebrow">{texts.subtitle}</span>
       <h2 className="events-teaser__title">{texts.title}</h2>
       <p className="events-teaser__text">{texts.description}</p>
 
@@ -100,18 +105,19 @@ export default function GlobalMenuTeaser({ inPage = false }: { inPage?: boolean 
       </div>
 
       <div className="events-teaser__cta">
-        <Link href={isSpanish ? "/es/menu" : "/menu"} className="btn btn-primary" style={{ padding: '1rem 3rem', fontSize: '1.1rem' }}>
+        <Link href={isSpanish ? "/es/menu" : "/menu"} className="gd-btn gd-btn--ink">
           {texts.btn}
         </Link>
       </div>
 
       <style dangerouslySetInnerHTML={{__html: `
-        .events-teaser { padding: 4rem 0; background: var(--color-background); border-top: 1px solid rgba(212,175,55,0.2); text-align: center; overflow: hidden; }
-        .events-teaser__eyebrow { color: #c9a257; letter-spacing: 3px; text-transform: uppercase; font-size: 0.95rem; font-weight: 600; display: block; margin-bottom: 1rem; }
-        .events-teaser__title { font-size: clamp(2rem, 4vw, 3rem); font-family: var(--font-heading); color: var(--color-primary); margin-bottom: 1rem; padding: 0 1rem; }
+        .events-teaser { padding: 2rem 0 1rem; background: var(--color-background); text-align: center; overflow: hidden; }
+        .events-teaser__eyebrow { color: #86651a; letter-spacing: 0.04em; font-size: 1rem; font-weight: 600; display: block; margin-bottom: 1rem; }
+        .events-teaser__title { font-size: clamp(2.1rem, 4vw, 3.2rem); font-weight: 500; line-height: 1.06; letter-spacing: -0.02em; font-family: var(--font-heading); color: var(--color-primary); margin-bottom: 1rem; padding: 0 1rem; }
         .events-teaser__text { font-size: 1.1rem; color: #594a42; margin-bottom: 3rem; padding: 0 1rem; }
-        .events-teaser__track { display: flex; width: max-content; animation: scrollGallery 40s linear infinite; }
-        .events-teaser__item { width: clamp(200px, 20vw, 280px); height: clamp(200px, 20vw, 280px); margin: 0 1rem; flex-shrink: 0; border-radius: 16px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.1); display: block; }
+        .events-teaser__track { display: flex; width: max-content; padding: 8px 0; animation: scrollGallery 40s linear infinite; }
+        .events-teaser__item { width: clamp(200px, 20vw, 280px); height: clamp(200px, 20vw, 280px); margin: 0 1rem; flex-shrink: 0; border-radius: 58% 42% 46% 54% / 44% 52% 48% 56%; overflow: hidden; box-shadow: 0 0 0 4px #faf5ec, 0 0 0 6px #c9a257; display: block; }
+        .events-teaser__item:nth-child(even) { border-radius: 40% 60% 56% 44% / 58% 42% 58% 42%; }
         .events-teaser__item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s ease; }
         .events-teaser__item:hover img { transform: scale(1.05); }
         .events-teaser__cta { margin-top: 3rem; }
@@ -123,14 +129,15 @@ export default function GlobalMenuTeaser({ inPage = false }: { inPage?: boolean 
         @media (max-width: 767px) {
           .events-teaser { padding: 2rem 0 1.75rem; }
           .events-teaser__eyebrow { margin-bottom: 0.5rem; }
-          .events-teaser__title { font-size: 1.5rem; margin-bottom: 1.1rem; }
+          .events-teaser__title { font-size: 2rem; margin-bottom: 1.1rem; }
           .events-teaser__text { display: none; }
-          .events-teaser__item { width: 132px; height: 132px; margin: 0 0.4rem; border-radius: 12px; box-shadow: 0 6px 16px rgba(0,0,0,0.1); }
+          .events-teaser__item { width: 132px; height: 132px; margin: 0 0.6rem; }
           .events-teaser__cta { margin-top: 1.4rem; }
-          .events-teaser__cta .btn { padding: 0.85rem 2rem !important; font-size: 1rem !important; }
         }
         @media (prefers-reduced-motion: reduce) { .events-teaser__track { animation: none; } }
       `}} />
     </section>
+    {end}
+    </>
   );
 }
