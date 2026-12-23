@@ -18,9 +18,9 @@ import { SP_WORKSHOP_ON } from '@/lib/spWorkshop';
 
 // The boxes Dolly has already made: real photos, shown as a showcase only.
 const BOXES = [
-  { src: '/treats/media_1789712972031.jpg', alt: 'Caixa da The Tropical Bakery aberta, com quatro doces' },
-  { src: '/treats/media_1789712777199.jpg', alt: 'Tampa da caixa com o selo dourado da The Tropical Bakery' },
-  { src: '/treats/media_1789713033533.jpg', alt: 'Doces na caixa com papel listrado' },
+  { src: '/juicy/box-seal-open.webp', alt: 'Caixa da The Tropical Bakery aberta, com quatro doces' },
+  { src: '/juicy/box-lid.webp', alt: 'Tampa da caixa com o selo dourado da The Tropical Bakery' },
+  { src: '/juicy/box-four.webp', alt: 'Doces na caixa com papel listrado' },
 ];
 
 // Everything on the site. The four with a `cut` are the big doors under the hero (a cut-out photo standing in front of
@@ -100,10 +100,10 @@ const COPY = {
 // Hero photos are shown no bigger than their real size (the originals are ~1000px phone photos;
 // stretching one across the whole screen made it look pixelated).
 const HERO = [
-  { src: '/treats/media_1789712796150.jpg', alt: 'Caixa da Dolly com doces de frutas vermelhas, chocolate e cookies' },
-  { src: '/treats/media_1789712998942.jpg', alt: 'Caixa de doces com bombom branco, tortinha de banana e gergelim' },
-  { src: '/treats/media_1789712814475.jpg', alt: 'Caixa aberta com o selo da The Tropical Bakery' },
-  { src: '/treats/media_1789712835955.jpg', alt: 'Doce de frutas vermelhas com coco na caixa listrada' },
+  { src: '/juicy/box-pink-close.webp', alt: 'Caixa da Dolly com doces de frutas vermelhas, chocolate e cookies' },
+  { src: '/juicy/box-white-close.webp', alt: 'Caixa de doces com bombom branco, tortinha de banana e gergelim' },
+  { src: '/juicy/box-pink-open.webp', alt: 'Caixa aberta com o selo da The Tropical Bakery' },
+  { src: '/juicy/box-pink-side.webp', alt: 'Doce de frutas vermelhas com coco na caixa listrada' },
 ];
 
 /** Cut-outs of Dolly's own photos (public/cut), so the things on the page stand in front of the garden. */
