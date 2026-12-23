@@ -1,0 +1,18 @@
+/* Burle Marx garden plans (components/garden/GardenPlan.tsx, 2026-12-23). Prefix gp-. */
+.gp { position: relative; width: 100%; }
+.gp svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; overflow: visible; pointer-events: none; }
+.gp-bed--teal { fill: #1e5d54; }
+.gp-bed--guava { fill: #ee8c9c; }
+.gp-bed--mango { fill: #e2b04a; }
+.gp-bed--leaf { fill: #6f8f4e; }
+.gp-bed--linen { fill: #faf5ec; }
+.gp-photo { position: absolute; overflow: hidden; background: #3a271c; }
+.gp-photo img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1); }
+.gp-lines path { fill: none; stroke: #c9a257; stroke-width: 3.5; vector-effect: none; }
+@media (hover: hover) { .gp-photo:hover img { transform: scale(1.05); } }
+.gp-edge { display: block; width: 100%; height: clamp(64px, 10vw, 150px); margin-bottom: -1px; }
+/* The gold contours are drawn once, like a pen going around each bed. */
+@media (prefers-reduced-motion: no-preference) {
+  .gp--draw .gp-lines path { animation: gp-draw 1.9s cubic-bezier(0.5, 0, 0.2, 1) both; }
+}
+@keyframes gp-draw { from { stroke-dasharray: 1.02 1; stroke-dashoffset: 1.02; } 99% { stroke-dasharray: 1.02 1; stroke-dashoffset: 0; } to { stroke-dasharray: none; stroke-dashoffset: 0; } }

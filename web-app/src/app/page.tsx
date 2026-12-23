@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { optimizedSrc } from '@/lib/thumbs';
 import { useTranslateLang } from '@/lib/useTranslateLang';
 import { shellHref, type ShellLang } from '@/lib/shellCopy';
+import GardenPlan, { GardenEdge } from '@/components/garden/GardenPlan';
 import SpEventCard from '@/components/sp/SpEventCard';
 
 /*
@@ -24,14 +25,14 @@ const BOXES = [
 
 // Close-ups that make people hungry.
 const TREATS = [
-  '/menu-items/Screenshot_20260513_114809_Edits.jpg',
-  '/menu-items/20250823_121752.jpg',
-  '/menu-items/20260620_163438.jpg',
-  '/menu-items/Screenshot_20260810_135948_Photos.jpg',
-  '/menu-items/1000240473 - Edited (1).jpg',
-  '/menu-items/Screenshot_20260708_144013_Gallery.jpg',
-  '/menu-items/20250907_143728.jpg',
-  '/menu-items/Screenshot_20260415_110305_Gallery.jpg',
+  { src: '/menu-items/Screenshot_20260513_114809_Edits.jpg', alt: 'Doce vegano da The Tropical Bakery' },
+  { src: '/menu-items/20250823_121752.jpg', alt: 'Doce vegano da The Tropical Bakery' },
+  { src: '/menu-items/20260620_163438.jpg', alt: 'Doce vegano da The Tropical Bakery' },
+  { src: '/menu-items/Screenshot_20260810_135948_Photos.jpg', alt: 'Doce vegano da The Tropical Bakery' },
+  { src: '/menu-items/1000240473 - Edited (1).jpg', alt: 'Doce vegano da The Tropical Bakery' },
+  { src: '/menu-items/Screenshot_20260708_144013_Gallery.jpg', alt: 'Doce vegano da The Tropical Bakery' },
+  { src: '/menu-items/20250907_143728.jpg', alt: 'Doce vegano da The Tropical Bakery' },
+  { src: '/menu-items/Screenshot_20260415_110305_Gallery.jpg', alt: 'Doce vegano da The Tropical Bakery' },
 ];
 
 // Quick look at everything on the site, shown right under the hero as a swipe row.
@@ -47,7 +48,7 @@ const OFFERS: { href: string; img: string; title: string; text: string; t: L4; x
   { href: '/menu', img: '/menu-items/Screenshot_20260518_122444_Gallery.jpg', title: 'Doces para eventos', text: 'Festas, mesas e presentes',
     t: { en: 'Treats for events', es: 'Dulces para eventos', nl: 'Lekkernijen voor events', de: 'Süßes für Events' },
     x: { en: 'Parties, tables and gifts', es: 'Fiestas, mesas y regalos', nl: 'Feesten, tafels en cadeaus', de: 'Feiern, Buffets und Geschenke' } },
-  { href: '/brunch', img: '/brunch/brunch-mesa.webp', title: 'Brunch com a Dolly', text: 'Uma manhã à mesa',
+  { href: '/brunch', img: '/menu-items/20260724_154636.jpg', title: 'Brunch com a Dolly', text: 'Uma manhã à mesa',
     t: { en: 'Brunch with Dolly', es: 'Brunch con Dolly', nl: 'Brunch met Dolly', de: 'Brunch mit Dolly' },
     x: { en: 'A morning at the table', es: 'Una mañana a la mesa', nl: 'Een ochtend aan tafel', de: 'Ein Vormittag am Tisch' } },
   { href: '/cursos', img: '/menu-items/20250914_132214.jpg', title: 'Cursos', text: 'Aprenda a fazer',
@@ -59,7 +60,7 @@ const OFFERS: { href: string; img: string; title: string; text: string; t: L4; x
   { href: '/coaching', img: '/coaching/dolly-hero.webp', title: 'Coaching', text: 'Comer melhor, com a Dolly',
     t: { en: 'Coaching', es: 'Coaching', nl: 'Coaching', de: 'Coaching' },
     x: { en: 'Eat better, with Dolly', es: 'Come mejor, con Dolly', nl: 'Beter eten, met Dolly', de: 'Besser essen, mit Dolly' } },
-  { href: '/vontade', img: '/vontade/dolly-tray.webp', title: 'App Bateu Vontade', text: 'Doce saudável na hora',
+  { href: '/vontade', img: '/menu-items/Screenshot_20260412_123155_Edits.jpg', title: 'App Bateu Vontade', text: 'Doce saudável na hora',
     t: { en: 'App “Bateu Vontade”', es: 'App “Bateu Vontade”', nl: 'App “Bateu Vontade”', de: 'App „Bateu Vontade“' },
     x: { en: 'A healthy treat, right now', es: 'Un dulce sano al instante', nl: 'Gezonde zoetigheid, meteen', de: 'Gesundes Süßes, sofort' } },
   { href: '/b2b', img: '/b2b-hero/treat-3.jpg', title: 'Parcerias', text: 'Para cafés e hotéis',
@@ -142,42 +143,41 @@ export default function Home() {
     <main key={lang} className={own ? 'hm notranslate' : 'hm'} translate={own ? 'no' : undefined} lang={own ? lang : undefined}>
       <style>{CSS}</style>
 
-      {/* Hero: one line, two buttons, and four sharp photos (never stretched past their real size) */}
+      {/* Hero: one line, two buttons, and Dolly's four treats planted in a Burle Marx garden plan */}
       <section className="hm-hero">
         <div className="hm-hero__inner">
           <div className="hm-hero__copy">
-          <img className="hm-hero__logo" src="/hero-logo-transparent.png" alt="The Tropical Bakery" />
-          <p className="hm-kicker">Itamambuca · Ubatuba</p>
-          <h1 className="hm-hero__title">{c.title[0]}<em>{c.title[1]}</em>{c.title[2]}</h1>
-          <p className="hm-hero__text">{c.text}</p>
-          <ul className="hm-pills">
-            {c.pills.map(p => <li key={p}>{p}</li>)}
-          </ul>
-          <div className="hm-hero__ctas">
-            <a href="#caixas" className="hm-btn hm-btn--dark">{c.see}</a>
-            <Link href={shellHref('/receitas', lang)} className="hm-btn hm-btn--ghost">{c.free}</Link>
+            <img className="hm-hero__logo" src="/hero-logo-transparent.png" alt="The Tropical Bakery" />
+            <p className="hm-kicker">Itamambuca · Ubatuba</p>
+            <h1 className="hm-hero__title">{c.title[0]}<em>{c.title[1]}</em>{c.title[2]}</h1>
+            <p className="hm-hero__text">{c.text}</p>
+            <div className="hm-hero__ctas">
+              <a href="#caixas" className="hm-btn hm-btn--dark">{c.see}</a>
+              <Link href={shellHref('/receitas', lang)} className="hm-btn hm-btn--ghost">{c.free}</Link>
+            </div>
+            <ul className="hm-pills">
+              {c.pills.map(p => <li key={p}>{p}</li>)}
+            </ul>
           </div>
-          </div>
-          <div className="hm-hero__photos">
-            {HERO.map((h, i) => (
-              <img key={h.src} src={optimizedSrc(h.src, 640)} alt={h.alt} fetchPriority={i < 2 ? 'high' : undefined} />
-            ))}
-            {/* Phones only: the pineapple seal arrives over the four treats, sways once like a hanging sign, then settles in the middle */}
-            <span className="hm-seal" aria-hidden="true"><span className="hm-seal__pop"><img src="/hero-logo-transparent.png" alt="" /></span></span>
+          <div className="hm-hero__garden">
+            <GardenPlan plan="heroDesk" photos={HERO} className="gp--draw hm-desk" eager />
+            <GardenPlan plan="heroPhone" photos={HERO} className="gp--draw hm-phone" eager>
+              {/* Phones only: the pineapple seal arrives over the four treats, sways once like a hanging sign, then settles in the middle */}
+              <span className="hm-seal" aria-hidden="true"><span className="hm-seal__pop"><img src="/hero-logo-transparent.png" alt="" /></span></span>
+            </GardenPlan>
           </div>
         </div>
       </section>
-
       {/* The Copacabana promenade wave (Burle Marx) closes the dark hero */}
       <div className="bm-calcadao" aria-hidden="true" />
 
       {/* News (Dolly, 2026-12-08): the Dec 26 São Paulo class. Hides itself after the day. */}
-      <section className="hm-wrap" style={{ paddingTop: '1.4rem' }} aria-label="Novidade"><SpEventCard variant="news" /></section>
+      <section className="hm-wrap hm-news" aria-label="Novidade"><SpEventCard variant="news" /></section>
 
-      {/* Everything on the site at a glance: a short swipe row */}
+      {/* Everything on the site at a glance: all nine, nothing hidden behind a swipe */}
       <section className="hm-offers" aria-label={c.offers}>
         <div className="hm-wrap">
-          <p className="hm-kicker">{c.offers}</p>
+          <h2 className="hm-h2 hm-h2--center">{c.offers}</h2>
           <div className="hm-offers__row">
             {OFFERS.map(o => (
               <Link key={o.href} href={shellHref(o.href, lang)} className="hm-offer">
@@ -191,112 +191,108 @@ export default function Home() {
       </section>
 
       {/* The boxes Dolly has made: the look and style, nothing to buy */}
-      <section id="caixas" className="hm-sec">
+      <GardenEdge from="#faf5ec" band="#ee8c9c" to="#1e5d54" shape="b" />
+      <section id="caixas" className="hm-sec hm-sec--teal">
         <div className="hm-wrap">
-          <p className="hm-kicker">{c.boxKicker}</p>
-          <h2 className="hm-h2">{c.boxTitle}</h2>
-          <p className="hm-lead">{c.boxLead}</p>
-          <div className="hm-boxes">
-            {BOXES.map((b, i) => (
-              <figure key={b.src} className={`hm-box hm-box--${i}`}>
-                <img src={optimizedSrc(b.src, i === 0 ? 1080 : 750)} alt={b.alt} loading="lazy" />
-              </figure>
-            ))}
+          <div className="hm-head">
+            <p className="hm-kicker hm-kicker--light">{c.boxKicker}</p>
+            <h2 className="hm-h2 hm-h2--light">{c.boxTitle}</h2>
+            <p className="hm-lead hm-lead--light">{c.boxLead}</p>
           </div>
+          <GardenPlan plan="boxesDesk" photos={BOXES} className="hm-desk" />
+          <GardenPlan plan="boxesPhone" photos={BOXES} className="hm-phone" />
         </div>
       </section>
 
-      {/* Close-ups: a swipe row on phones, a grid on desktop */}
+      {/* Close-ups: one winding border of eight beds. Phones swipe along it, desktop sees it whole */}
+      <GardenEdge from="#1e5d54" band="#e2b04a" to="#2a1a12" shape="c" />
       <section className="hm-sec hm-sec--dark">
-        <div className="hm-wrap">
+        <div className="hm-wrap hm-head">
           <p className="hm-kicker hm-kicker--light">{c.treatsKicker}</p>
           <h2 className="hm-h2 hm-h2--light">{c.treatsTitle}</h2>
         </div>
         <div className="hm-treats">
-          {TREATS.map(src => (
-            <img key={src} src={optimizedSrc(src, 640)} alt="Doce vegano da The Tropical Bakery" loading="lazy" />
-          ))}
+          <GardenPlan plan="treats" photos={TREATS} />
         </div>
       </section>
 
       {/* Who makes it */}
-      <section className="hm-sec">
+      <GardenEdge from="#2a1a12" band="#ee8c9c" to="#faf5ec" shape="a" />
+      <section className="hm-sec hm-sec--who">
         <div className="hm-wrap hm-dolly">
-          <img src={optimizedSrc('/dolly/dolly-portrait.jpg', 750)} alt="Dolly, a confeiteira da The Tropical Bakery" loading="lazy" />
+          <GardenPlan plan="dolly" photos={[{ src: '/dolly/dolly-portrait.jpg', alt: 'Dolly, a confeiteira da The Tropical Bakery', pos: '50% 40%', w: 1080 }]} />
           <div>
             <p className="hm-kicker">{c.whoKicker}</p>
             <h2 className="hm-h2">{c.whoTitle}</h2>
             <p className="hm-lead hm-lead--left">{c.whoText}</p>
-            <Link href="/dolly" className="hm-link">{c.meet}</Link>
+            <Link href="/dolly" className="hm-btn hm-btn--ink">{c.meet}</Link>
           </div>
         </div>
       </section>
+      {/* The page's ground runs into the footer the same way (covers the layout's 80px strip above it) */}
+      <div className="hm-end"><GardenEdge from="#faf5ec" band="#1e5d54" to="#2a1a12" shape="b" /></div>
 
     </main>
   );
 }
 
 const CSS = `
-.hm { background: #faf5ec; color: #2a1a12; }
-.hm-wrap { max-width: 1120px; margin: 0 auto; padding: 0 1.25rem; }
-.hm-kicker { margin: 0 0 0.5rem; font-size: 0.93rem; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: #a8843f; }
-.hm-kicker--light { color: #e8c77e; }
-.hm-h2 { margin: 0 0 0.6rem; font-family: var(--font-heading); font-weight: 500; font-size: clamp(2.1rem, 5.6vw, 3.4rem); line-height: 1.08; color: #2a1a12; text-wrap: balance; }
+.hm { background: #faf5ec; color: #2a1a12; overflow-x: clip; }
+.hm-wrap { max-width: 1200px; margin: 0 auto; padding: 0 1.25rem; }
+.hm-kicker { margin: 0 0 0.6rem; font-size: 1rem; font-weight: 600; letter-spacing: 0.04em; color: #86651a; }
+.hm-kicker--light { color: #f0cf6a; }
+.hm-h2 { margin: 0 0 0.7rem; font-family: var(--font-heading); font-weight: 500; font-size: clamp(2.3rem, 5.4vw, 4.25rem); line-height: 1.04; letter-spacing: -0.02em; color: #2a1a12; text-wrap: balance; }
 .hm-h2--light { color: #faf5ec; }
-.hm-h2 em { font-style: italic; color: #1e5d54; }
-.hm-h2--light em { color: #ee8c9c; }
-.hm-lead { margin: 0 0 1.75rem; max-width: 560px; color: #594a42; font-size: 1.05rem; line-height: 1.65; }
-.hm-lead--left { margin-bottom: 1.1rem; }
-.hm-sec { padding: clamp(3rem, 8vw, 6rem) 0; }
-.hm-sec--dark { background: #2a1a12; }
-.hm-sec--soft { background: #f6eedf; }
+.hm-h2--center { text-align: center; font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 1.6rem; }
+.hm-lead { margin: 0; max-width: 34ch; color: #594a42; font-size: clamp(1.1rem, 1.6vw, 1.3rem); line-height: 1.55; text-wrap: pretty; }
+.hm-lead--light { color: #e6efe9; }
+.hm-lead--left { max-width: 44ch; margin-bottom: 1.8rem; }
+.hm-head { margin-bottom: clamp(1.5rem, 3vw, 2.5rem); }
+.hm-sec { padding: clamp(1.5rem, 4vw, 3.5rem) 0; }
+.hm-sec--teal { background: #1e5d54; }
+.hm-sec--dark { background: #2a1a12; overflow: hidden; }
+.hm-desk { display: none; }
+@media (min-width: 760px) { .hm-desk { display: block; } .hm-phone { display: none; } }
 
-/* hero */
-.hm-hero { background: #2a1a12; color: #faf5ec; padding: clamp(1.5rem, 5vw, 4rem) 0 clamp(2.75rem, 6vw, 5rem); overflow: hidden; }
-.hm-hero__inner { max-width: 1120px; margin: 0 auto; padding: 0 1.25rem; display: grid; gap: 1.75rem; align-items: center; }
-@media (min-width: 900px) { .hm-hero__inner { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3.5rem; } }
-.hm-hero__logo { display: block; width: clamp(110px, 13vw, 160px); height: auto; margin: 0 0 1.5rem; transform: rotate(-4deg); filter: drop-shadow(0 14px 22px rgba(0,0,0,0.45)); }
-.hm-hero .hm-kicker { color: #c9a257; }
-@media (max-width: 899px) { .hm-hero__logo { display: none; } }
-.hm-hero__copy { min-width: 0; container-type: inline-size; }
-.hm-hero__title { margin: 0 0 0.9rem; font-family: var(--font-heading); font-weight: 500; font-size: clamp(2.5rem, 12cqi, 5rem); line-height: 1.02; letter-spacing: -0.015em; color: #fbf4e8; text-wrap: balance; overflow-wrap: break-word; }
-.hm-hero__title em { font-style: italic; color: #ee8c9c; }
-.hm-hero__text { margin: 0 0 1.3rem; max-width: 36ch; color: #dccdb8; font-size: clamp(1.05rem, 2.4vw, 1.25rem); line-height: 1.5; }
-.hm-pills { list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem 1.1rem; margin: 0 0 1.75rem; padding: 0; }
-.hm-pills li { color: #c9a257; font-size: 0.92rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; }
-.hm-pills li + li::before { content: ''; display: inline-block; width: 5px; height: 5px; border-radius: 50%; background: #ee8c9c; margin-right: 1.1rem; vertical-align: middle; }
-.hm-hero__ctas { display: flex; flex-wrap: wrap; gap: 0.7rem; }
-.hm-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 1.7rem; border-radius: 0; font-weight: 600; font-size: 0.95rem; letter-spacing: 0.18em; text-transform: uppercase; text-decoration: none; transition: background .2s, color .2s; }
+/* buttons */
+.hm-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 58px; padding: 0 1.7rem; font-weight: 600; font-size: 1.05rem; letter-spacing: 0.03em; text-decoration: none; transition: background .2s, color .2s, border-color .2s; }
 .hm-btn--dark { background: #c9a257; color: #2a1a12; }
 .hm-btn--dark:hover { background: #e2c27a; }
-.hm-btn--ghost { border: 1px solid rgba(250,245,236,0.55); color: #faf5ec; }
-.hm-btn--ghost:hover { border-color: #c9a257; color: #e2c27a; }
-/* Burle Marx garden plan: the four photos sit in hard-edged beds with a second gold contour, over flat colour beds
-   (teal with the Copacabana wave, guava stripes, mango) like his gouache plans. */
-.hm-hero__photos { position: relative; isolation: isolate; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem; max-width: 560px; width: 100%; justify-self: center; padding: 0.6rem; }
-.hm-hero__photos::before, .hm-hero__photos::after { content: ''; position: absolute; z-index: -1; box-shadow: 0 0 0 4px #2a1a12, 0 0 0 6px #faf5ec; }
-.hm-hero__photos::before { width: 58%; height: 46%; left: -9%; top: -5%; background-color: #1e5d54;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='14'%3E%3Cpath d='M0 7Q10 0 20 7T40 7' fill='none' stroke='%23faf5ec' stroke-width='2.2'/%3E%3C/svg%3E");
-  border-radius: 62% 38% 55% 45% / 48% 60% 40% 52%; }
-.hm-hero__photos::after { width: 46%; height: 40%; right: -8%; bottom: -9%;
-  background: repeating-linear-gradient(62deg, #ee8c9c 0 7px, #2a1a12 7px 11px);
-  border-radius: 45% 55% 38% 62% / 60% 40% 60% 40%; }
-.hm-hero__photos > img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; box-shadow: 0 0 0 4px #2a1a12, 0 0 0 6px #c9a257; }
-.hm-hero__photos > img:nth-child(1) { border-radius: 9999px 9999px 14px 14px; }
-.hm-hero__photos > img:nth-child(2) { border-radius: 58% 42% 46% 54% / 44% 52% 48% 56%; }
-.hm-hero__photos > img:nth-child(3) { border-radius: 38% 62% 55% 45% / 55% 40% 60% 45%; }
-.hm-hero__photos > img:nth-child(4) { border-radius: 14px 14px 9999px 9999px; }
-.hm-hero__photos > img:nth-child(even) { transform: translateY(1.5rem); }
-@media (max-width: 899px) { .hm-hero__photos { order: -1; } .hm-hero__photos > img { aspect-ratio: 1; } .hm-hero__photos > img:nth-child(even) { transform: none; } }
+.hm-btn--ghost { border: 1.5px solid rgba(250,245,236,0.6); color: #faf5ec; }
+.hm-btn--ghost:hover { border-color: #f0cf6a; color: #f0cf6a; }
+.hm-btn--ink { background: #2a1a12; color: #faf5ec; }
+.hm-btn--ink:hover { background: #1e5d54; }
+
+/* hero */
+.hm-hero { background: #2a1a12; color: #faf5ec; overflow: hidden; padding-bottom: 1.2rem; }
+@media (min-width: 760px) { .hm-hero { padding-bottom: 0; } }
+.hm-hero__copy { min-width: 0; container-type: inline-size; padding: 0.9rem 1.25rem 1.2rem; }
+.hm-hero__logo { display: none; }
+.hm-hero .hm-kicker { color: #f0cf6a; margin-bottom: 0.35rem; }
+.hm-hero__title { margin: 0 0 0.9rem; font-family: var(--font-heading); font-weight: 500; font-size: clamp(2.7rem, 15cqi, 6.25rem); line-height: 0.98; letter-spacing: -0.025em; color: #fbf4e8; text-wrap: balance; overflow-wrap: break-word; }
+.hm-hero__title em { font-style: italic; color: #ee8c9c; }
+.hm-hero__text { margin: 0 0 1.15rem; max-width: 32ch; color: #eadfcb; font-size: clamp(1.12rem, 1.7vw, 1.35rem); line-height: 1.5; text-wrap: pretty; }
+.hm-hero__ctas { display: flex; flex-wrap: wrap; gap: 0.7rem; }
+.hm-pills { list-style: none; display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; margin: 1.3rem 0 0; padding: 0; }
+.hm-pills li { color: #eadfcb; font-size: 1rem; }
+.hm-pills li::before { content: ''; display: inline-block; width: 9px; height: 7px; border-radius: 58% 42% 46% 54% / 44% 52% 48% 56%; background: #ee8c9c; margin-right: 0.5rem; vertical-align: middle; }
+@media (max-width: 759px) { .hm-hero__inner { display: flex; flex-direction: column-reverse; } .hm-hero__ctas .hm-btn { flex: 1 1 auto; } }
+@media (min-width: 760px) {
+  .hm-hero__inner { display: grid; grid-template-columns: minmax(0, 42fr) minmax(0, 58fr); align-items: center; }
+  /* The garden always fills the hero's height; when the words need more room it grows off the right edge. */
+  .hm-hero__garden { position: relative; align-self: stretch; min-height: min(52.2vw, 900px); }
+  .hm-hero__garden .gp { position: absolute; left: 0; top: 0; width: auto; height: 100%; }
+  .hm-hero__copy { padding: 2rem 1.5rem 2rem max(1.5rem, calc((100vw - 1160px) / 2)); }
+  .hm-hero__logo { display: block; width: clamp(84px, 9vw, 140px); height: auto; margin: 0 0 1.5rem; filter: drop-shadow(0 14px 22px rgba(0,0,0,0.45)); }
+}
+/* Very wide screens: the garden stops growing (sharp photos, headline still on the first screen) and keeps to the right edge. */
+@media (min-width: 1720px) { .hm-hero__inner { grid-template-columns: minmax(0, 1fr) 1000px; } }
 
 /* Phone hero seal (Andrew, 2026-11-22): the four treats show first, then the pineapple logo rises over them,
    sways once like a hanging shop sign and settles as a seal in the middle of the photos. Desktop keeps the logo above the title. */
 .hm-seal { display: none; }
-@media (max-width: 899px) {
+@media (max-width: 759px) {
   .hm-seal { display: grid; place-items: center; position: absolute; inset: 0; pointer-events: none; }
-  .hm-seal::before { content: ''; position: absolute; inset: -2px; border-radius: 20px;
-    background: radial-gradient(circle at 50% 50%, rgba(253,250,243,0.92) 0%, rgba(253,250,243,0.55) 45%, rgba(253,250,243,0) 75%);
-    opacity: 0; animation: hm-veil 4.2s ease 0.7s both; }
   .hm-seal__pop { position: relative; display: grid; place-items: center; width: 34%; max-width: 190px; animation: hm-seal-pop 4.2s linear 0.7s both; }
   .hm-seal img { display: block; width: 100%; height: auto; transform-origin: 50% 3%;
     filter: drop-shadow(0 14px 22px rgba(42,26,18,0.35)) drop-shadow(0 2px 4px rgba(42,26,18,0.25));
@@ -554,45 +550,36 @@ const CSS = `
   .hm-seal::before { opacity: 0.35; }
 }
 
-/* boxes showcase */
-.hm-boxes { display: grid; gap: 0.6rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.hm-box { margin: 0; border-radius: 6px; overflow: hidden; background: #efe4cf; }
-.hm-box--0 { border-radius: 9999px 9999px 6px 6px; }
-.hm-box img { display: block; width: 100%; height: 100%; aspect-ratio: 1; object-fit: cover; transition: transform .5s ease; }
-.hm-box--0 { grid-column: 1 / -1; }
-.hm-box--0 img { aspect-ratio: 4 / 3; }
+/* news + offers */
+.hm-news { padding-top: 1.6rem; }
+.hm-offers { padding: clamp(2.2rem, 5vw, 4rem) 0 1rem; }
+.hm-offers__row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.3rem 0.8rem; }
+.hm-offer { display: block; text-align: center; text-decoration: none; color: #2a1a12; }
+.hm:lang(de) .hm-offer, .hm:lang(nl) .hm-offer { hyphens: auto; }
+.hm-offer:nth-child(2) img, .hm-offer:nth-child(3) img { object-position: center top; }
+.hm-offer img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; object-position: center 30%; border-radius: 58% 42% 46% 54% / 44% 52% 48% 56%; margin: 0 0 0.75rem; background: #f3ece0; box-shadow: 0 0 0 3px #faf5ec, 0 0 0 5px #c9a257; transition: border-radius .7s cubic-bezier(0.16, 1, 0.3, 1); }
+.hm-offer:nth-child(3n+2) img { border-radius: 40% 60% 56% 44% / 58% 42% 58% 42%; }
+.hm-offer:nth-child(3n) img { border-radius: 52% 48% 38% 62% / 40% 58% 42% 60%; }
+.hm-offer:hover img { border-radius: 44% 56% 60% 40% / 56% 44% 56% 44%; }
+.hm-offer b { display: block; font-family: var(--font-heading); font-weight: 600; font-size: clamp(1.02rem, 1.5vw, 1.25rem); line-height: 1.15; }
+.hm-offer small { display: block; margin-top: 0.25rem; color: #594a42; font-size: clamp(0.95rem, 1.2vw, 1.05rem); line-height: 1.3; }
 @media (min-width: 760px) {
-  .hm-boxes { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.9rem; }
-  .hm-box--0 { grid-column: span 2; grid-row: span 2; }
-  .hm-box--0 img { aspect-ratio: auto; }
-  .hm-box:hover img { transform: scale(1.04); }
+  .hm-offers__row { display: flex; flex-wrap: wrap; justify-content: center; gap: 2.2rem 2.4rem; }
+  .hm-offer { width: calc((100% - 9.6rem) / 5); }
 }
 
-/* treats row */
-.hm-treats { display: flex; gap: 0.7rem; overflow-x: auto; scroll-snap-type: x mandatory; padding: 0.4rem 1.25rem 0.2rem; scrollbar-width: none; max-width: 1120px; margin: 1rem auto 0; }
+/* boxes: the teal ground is the path between the beds here */
+.hm-sec--teal .gp-lines path { stroke: #f0cf6a; }
+@media (min-width: 760px) { .hm-sec--teal .hm-head { display: grid; grid-template-columns: auto minmax(0, 30ch); justify-content: space-between; align-items: end; } .hm-sec--teal .hm-head .hm-kicker { grid-column: 1 / -1; } .hm-sec--teal .hm-h2 { margin: 0; } }
+
+/* treats border */
+.hm-treats { overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
 .hm-treats::-webkit-scrollbar { display: none; }
-.hm-treats { padding-top: 0.8rem; padding-bottom: 0.8rem; }
-.hm-treats img { flex: 0 0 62%; width: 62%; min-width: 0; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 9999px 9999px 14px 14px; scroll-snap-align: start; box-shadow: 0 0 0 4px #2a1a12, 0 0 0 6px #c9a257; }
-.hm-treats img:nth-child(3n+2) { border-radius: 58% 42% 46% 54% / 44% 52% 48% 56%; }
-.hm-treats img:nth-child(3n+3) { border-radius: 38% 62% 55% 45% / 55% 40% 60% 45%; }
-@media (min-width: 760px) { .hm-treats img { flex-basis: 23%; width: 23%; } }
+.hm-treats .gp { width: max(100%, 1180px); }
 
 /* Dolly */
-.hm-dolly { display: grid; gap: 1.5rem; align-items: center; }
-.hm-dolly img { width: min(260px, 70%); aspect-ratio: 4 / 5; object-fit: cover; border-radius: 9999px 9999px 18px 18px; box-shadow: 0 0 0 6px #faf5ec, 0 0 0 8px #c9a257, 22px 22px 0 8px #e2b04a; margin: 0 0 1rem; }
-@media (min-width: 760px) { .hm-dolly { grid-template-columns: 300px minmax(0, 1fr); gap: 3rem; } .hm-dolly img { width: 100%; } }
-.hm-link { font-weight: 600; font-size: 0.95rem; letter-spacing: 0.18em; text-transform: uppercase; color: #2a1a12; text-decoration: none; border-bottom: 1px solid #c9a257; padding-bottom: 3px; }
-
-/* offers swipe row */
-.hm-offers { background: #faf5ec; padding: 1.5rem 0 1.6rem; }
-.hm-offers .hm-kicker { margin: 0 0 0.7rem; }
-.hm-offers__row { display: flex; gap: 0.75rem; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 0.4rem; scrollbar-width: thin; -webkit-overflow-scrolling: touch; }
-.hm-offer { flex: 0 0 132px; scroll-snap-align: start; display: grid; align-content: start; gap: 0.15rem; text-decoration: none; color: #2a1a12; }
-.hm-offer img { width: 132px; height: 132px; object-fit: cover; object-position: center top; border-radius: 58% 42% 46% 54% / 44% 52% 48% 56%; margin: 4px 4px 0.5rem; background: #f3ece0; box-shadow: 0 0 0 3px #faf5ec, 0 0 0 4.5px #c9a257; }
-.hm-offer:nth-child(even) img { border-radius: 9999px 9999px 12px 12px; }
-.hm-offer b { font-family: var(--font-heading); font-weight: 600; font-size: 1.05rem; line-height: 1.15; }
-.hm-offer small { color: #7a6a61; font-size: 0.94rem; line-height: 1.3; }
-.hm-offer:hover img { transform: translateY(-2px); }
-.hm-offer img { transition: transform .2s, box-shadow .2s; }
-@media (min-width: 900px) { .hm-offer { flex-basis: 150px; } .hm-offer img { width: 150px; height: 150px; } }
+.hm-dolly { display: grid; gap: 1.8rem; align-items: center; }
+.hm-dolly .gp { width: calc(100% + 1.25rem); margin-left: -1.25rem; }
+@media (min-width: 760px) { .hm-dolly { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 4.5rem; } .hm-dolly .gp { width: 100%; margin: 0; } }
+.hm-end { margin-bottom: -80px; }
 `;
