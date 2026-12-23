@@ -7,7 +7,7 @@ import { COURSE_CONTENT, PRICE_FAQ } from '@/lib/courseContent';
 import { courseIsShown, useShownCourses } from '@/lib/useShownCourses';
 import {
   WORKSHOP_BREAK, WORKSHOP_HOURS, WORKSHOP_MAX_GUESTS, WORKSHOP_MIN_GUESTS, WORKSHOP_PRICE_BRL, WORKSHOP_START,
-  WORKSHOP_WHEN_LONG, todayIso,
+  WORKSHOP_WHEN_LONG, todayIso, workshopBreakLine,
 } from '@/lib/workshopDates';
 import './courseApp.css';
 import SpEventCard from '@/components/sp/SpEventCard';
@@ -31,7 +31,10 @@ export default function CursosPhone() {
   const shown = useShownCourses();
   const courses = COURSE_CONTENT.filter(c => courseIsShown(shown, c.slug));
   const [lastDay, setLastDay] = useState('');
+  const [away, setAway] = useState('');
   useEffect(() => {
+    // During the break only: before it, "Última aula do ano" says it; after it, the line is empty.
+    if (WORKSHOP_BREAK && todayIso() > WORKSHOP_BREAK.lastDayBefore) setAway(workshopBreakLine());
     if (WORKSHOP_BREAK && todayIso() <= WORKSHOP_BREAK.lastDayBefore) {
       const [, m, d] = WORKSHOP_BREAK.lastDayBefore.split('-');
       setLastDay(`${Number(d)}/${Number(m)}`);
@@ -44,6 +47,7 @@ export default function CursosPhone() {
         {SP_WORKSHOP_ON && <div style={{ marginBottom: '1.1rem' }}><SpEventCard /></div>}
         <span className="ca-label">Aulas de confeitaria vegana com a Chef Dolly</span>
         <h1 className="ca-h1">Escolha a sua aula</h1>
+        {away && <p className="ca-away" role="note">{away} <span>Você já pode reservar a partir dessa data.</span></p>}
         <dl className="ca-facts">
           <div><dt>Quando</dt><dd>Todos os dias, {WORKSHOP_START} às {END_HOUR}{lastDay && <small>Última aula do ano: {lastDay}</small>}</dd></div>
           <div><dt>Preço</dt><dd>R$ {WORKSHOP_PRICE_BRL} por pessoa<small>Grupos de {WORKSHOP_MIN_GUESTS} a {WORKSHOP_MAX_GUESTS} pessoas</small></dd></div>
