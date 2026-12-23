@@ -1,3 +1,4 @@
+import { useId } from 'react';
 import { PLANS, type PlanName } from './plans';
 import { optimizedSrc, type OptimizedWidth } from '@/lib/thumbs';
 import './garden.css';
@@ -12,7 +13,9 @@ export default function GardenPlan({ plan, photos, className = '', eager = false
   plan: PlanName; photos: GardenPhoto[]; className?: string; eager?: boolean; children?: React.ReactNode;
 }) {
   const P = PLANS[plan];
-  const id = (i: number) => `gp-${plan}-${i}`;
+  // Unique per drawing: the same plan can be on a page twice (phone and desktop versions), and a hidden twin's shapes don't clip.
+  const uid = useId().replace(/[^\w-]/g, '');
+  const id = (i: number) => `gp-${uid}-${i}`;
   const pct = (v: number, of: number) => `${(v / of) * 100}%`;
   const photoBeds = P.beds.map((b, i) => ({ ...b, i })).filter(b => b.k === 'ph');
   return (
@@ -64,10 +67,41 @@ const EDGES = {
 export function GardenEdge({ from, to, band, shape = 'a' }: { from: string; to: string; band: string; shape?: keyof typeof EDGES }) {
   const [outer, inner] = EDGES[shape];
   return (
-    <svg className="gp-edge" viewBox="0 0 1440 150" preserveAspectRatio="none" aria-hidden="true" focusable="false" style={{ background: from }}>
+    <svg className="gp-edge" viewBox="0 0 1440 150" preserveAspectRatio="none" aria-hidden="true" focusable="false" style={{ background: `linear-gradient(${from} 94%, ${to} 94%)` }}>
       <path fill={band} d={`${outer}V151H0Z`} />
       <path fill={to} d={`${inner}V151H0Z`} />
       <path fill="none" stroke="#c9a257" strokeWidth="2.5" vectorEffect="non-scaling-stroke" d={inner} />
     </svg>
+  );
+}
+
+/** The last edge of a page: its ground runs into whatever follows, usually the dark footer (and covers the layout's 80px strip above it). */
+export function GardenEnd({ from, to = '#2a1a12', band = '#1e5d54', shape = 'b' }: { from: string; to?: string; band?: string; shape?: keyof typeof EDGES }) {
+  return <div className="gp-end"><GardenEdge from={from} band={band} to={to} shape={shape} /></div>;
+}
+
+/**
+ * The dark opening of a page, like the home page's: words on the left, a garden of photos running off the right edge.
+ * Phones get their own drawing of the garden above the words.
+ */
+export function GardenHero({ kicker, title, text, desk, phone, photos, children }: {
+  kicker: React.ReactNode; title: React.ReactNode; text?: React.ReactNode; desk: PlanName; phone: PlanName; photos: GardenPhoto[]; children?: React.ReactNode;
+}) {
+  return (
+    <>
+      <section className="gh">
+        <div className="gh-garden">
+          <GardenPlan plan={desk} photos={photos} className="gp--draw gp-desk" eager />
+          <GardenPlan plan={phone} photos={photos} className="gp--draw gp-phone" eager />
+        </div>
+        <div className="gh-copy">
+          <p className="gd-kicker gd-kicker--light">{kicker}</p>
+          <h1 className="gh-title">{title}</h1>
+          {text && <p className="gh-text">{text}</p>}
+          {children}
+        </div>
+      </section>
+      <div className="bm-calcadao" aria-hidden="true" />
+    </>
   );
 }

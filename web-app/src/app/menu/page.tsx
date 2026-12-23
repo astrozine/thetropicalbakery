@@ -1,13 +1,11 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import { OriginSeal } from '@/components/BelgiumBrazil';
 import { supabase } from '@/lib/supabase';
 import ScrollReveal from '@/components/ScrollReveal';
 import MenuCard from '@/components/MenuCard';
 import TreatPicker, { type PickableTreat } from '@/components/TreatPicker';
-import SquiggleArrows from '@/components/SquiggleArrows';
-import EventQuoteDecor from '@/components/EventQuoteDecor';
+import GardenPlan, { GardenEdge, GardenEnd, GardenHero } from '@/components/garden/GardenPlan';
 import EventOrderSheet, { EventQuoteForm } from '@/components/EventOrder';
 import { useCart } from '@/context/CartContext';
 import TreatRefineMenu, { emptyRefine, matchesRefine, refineCount, type RefineState } from '@/components/TreatRefineMenu';
@@ -35,6 +33,14 @@ interface Treat {
   sugars?: string[] | null;
   caffeine?: string | null;
 }
+
+// Dolly's own treats, planted in the garden at the top of the page.
+const HERO = [
+  { src: '/menu-items/Screenshot_20260415_110305_Gallery.jpg', alt: 'Doces com creme rosa de pitaya em pratinhos dourados', w: 1080 as const },
+  { src: '/menu-items/Screenshot_20260221_093613_Photos.jpg', alt: 'Bandeja de doces cobertos de chocolate', w: 1080 as const },
+  { src: '/menu-items/1000240473 - Edited (1).jpg', alt: 'Doces de caramelo com castanhas e flor' },
+  { src: '/menu-items/Screenshot_20260818_075043_Gallery.jpg', alt: 'Bolo de camadas com cereja no topo', pos: '50% 60%' },
+];
 
 export default function MenuPage() {
   // The categories Dolly edits (migration 37): re-render when they load.
@@ -86,36 +92,23 @@ export default function MenuPage() {
   const visibleItems = menuItems.filter(t => matchesRefine(t, refine, { hideUnknownWhenFree: true }));
 
   return (
-    <main style={{ minHeight: '100vh', background: 'var(--color-background)', paddingBottom: 'max(6rem, calc(90px + env(safe-area-inset-bottom, 0px) + 80px))', overflowX: 'clip' }}>
+    <main style={{ minHeight: '100vh', background: 'var(--color-background)', overflowX: 'clip' }}>
       
-      {/* Header Section */}
-      <section style={{ 
-        padding: 'clamp(2rem, 5vw, 6rem) 1rem', 
-        background: '#faf5ec',
-        maxWidth: '1400px',
-        margin: '0 auto'
-      }}>
-        <div className="menu-hero" style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '3rem' }}>
-          
-          {/* Image Column */}
-          <div style={{ flex: '1 1 400px', position: 'relative' }}>
-            <img 
-              src="/event_hero.jpg" 
-              alt="Menu de Eventos The Tropical Bakery" 
-              style={{ width: '100%', height: 'auto', borderRadius: '999px 6px 6px 6px / 60% 6px 6px 6px', boxShadow: '0 0 0 4px #faf5ec, 0 0 0 6px #c9a257', objectFit: 'cover' }} 
-            />
-          </div>
+      <GardenHero
+        kicker="Atacado e casamentos"
+        title="Menu para eventos"
+        text="Confeitaria de luxo com técnica belga, 100% vegetal e sem trigo."
+        desk="eventsDesk" phone="bandPhone"
+        photos={HERO}
+      >
+        <div className="gh-actions menu-hero-cta">
+          <a href="#portfolio" className="gd-btn gd-btn--gold">Ver todos os doces</a>
+          <a href="#orcamento" className="gd-btn gd-btn--ghost">Pedir um orçamento</a>
+        </div>
+      </GardenHero>
 
-          {/* Content Column */}
-          <div style={{ flex: '1 1 400px' }}>
-            <span style={{ color: '#c9a257', letterSpacing: '4px', textTransform: 'uppercase', fontSize: '0.975rem', fontWeight: 600, display: 'block', marginBottom: '1.5rem' }}>
-              Atacado &amp; Casamentos
-            </span>
-            <h1 style={{ fontSize: 'clamp(1.95rem, 6vw, 4.5rem)', fontFamily: 'var(--font-heading)', lineHeight: '1.1', marginBottom: '1.5rem', color: '#2a1a12' }}>
-              Menu para Eventos
-            </h1>
-            <OriginSeal text="Confeitaria de luxo · Técnica belga" style={{ marginBottom: '1.5rem' }} />
-            
+      {/* Quick pick (phones) and the practical words */}
+      <section style={{ padding: 'clamp(1.25rem, 3vw, 2.5rem) 1.25rem 0.5rem', maxWidth: '1160px', margin: '0 auto' }}>
             {/* PHONE HERO: tapping photos beats reading a paragraph. By the time
                 someone has picked four treats they have already decided they want
                 something — the button only has to catch that. Desktop keeps its
@@ -136,7 +129,7 @@ export default function MenuPage() {
             <p style={{ margin: '0 0 1rem', fontSize: '1rem', color: '#594a42', lineHeight: 1.5 }}>
               Entregamos em Itamambuca, Ubatuba e região. Paraty: pedidos a partir de R$ 600.
             </p>
-            <details style={{ marginBottom: '2.5rem', cursor: 'pointer' }}>
+            <details style={{ maxWidth: '760px', marginBottom: '1rem', cursor: 'pointer' }}>
               <summary style={{ fontSize: '1.15rem', color: '#594a42', fontWeight: 600, padding: '0.5rem 0', borderBottom: '1px solid rgba(0,0,0,0.1)' }}>
                 Ler sobre nossa proposta para eventos...
               </summary>
@@ -146,15 +139,13 @@ export default function MenuPage() {
                 Todos os itens abaixo são para <strong>encomendas em grandes quantidades</strong>. Entre em contato conosco via WhatsApp para organizarmos os detalhes, quantidades e a data de entrega do seu evento!
               </div>
             </details>
-            
-          </div>
-        </div>
       </section>
+      <GardenEdge from="#faf5ec" band="#ee8c9c" to="#2a1a12" shape="b" />
 
       {/* Gallery / Events Menu Section */}
-      <section id="portfolio" className="menu-detailed" style={{ padding: 'clamp(2rem, 6vw, 5rem) 2rem' }}>
+      <section id="portfolio" className="menu-detailed" style={{ padding: 'clamp(1rem, 3vw, 2rem) 2rem' }}>
         <div className="menu-detailed-head">
-          <span className="menu-detailed-kicker" data-sign="🔍">Busca detalhada</span>
+          <span className="menu-detailed-kicker" >Busca detalhada</span>
           <h2>Todos os doces, com filtros</h2>
           <p>
             Precisa evitar um alérgeno ou procurar por ingrediente? Aqui está o catálogo inteiro,
@@ -327,15 +318,15 @@ export default function MenuPage() {
       </section>
 
       {/* Last stop for anyone who browsed the catalogue instead of tapping photos: the same "build it together" path. */}
-      <section id="orcamento" style={{ padding: 'clamp(4rem, 8vw, 5rem) 1rem clamp(2.25rem, 6vw, 5rem)', background: '#faf5ec' }}>
-        <div style={{ position: 'relative', width: '100%', maxWidth: '600px', margin: '0 auto' }}>
-          <SquiggleArrows />
-          <EventQuoteDecor />
-          <div style={{ position: 'relative', zIndex: 11, background: 'rgba(253,250,243,0.96)', border: '1px solid rgba(212,175,55,0.45)', borderRadius: '22px', padding: 'clamp(1.25rem, 4vw, 2rem)', boxShadow: '0 12px 34px rgba(42,26,18,0.12)', color: '#2a1a12' }}>
-            <h2 data-sign-top="💬" style={{ fontFamily: 'var(--font-heading)', fontSize: 'clamp(1.4rem, 4.5vw, 1.9rem)', lineHeight: 1.15, marginBottom: '0.5rem', textAlign: 'center' }}>
+      <GardenEdge from="#2a1a12" band="#e2b04a" to="#faf5ec" shape="c" />
+      <section id="orcamento" style={{ padding: '1rem 1.25rem 2rem', background: '#faf5ec' }}>
+        <div className="menu-quote">
+          <GardenPlan plan="photoRight" photos={[{ src: '/menu-items/20260620_163438.jpg', alt: 'Torta rosada com flores brancas', w: 1080 }]} />
+          <div>
+            <h2 className="gd-h2">
               Quer ajuda para montar o seu evento?
             </h2>
-            <p style={{ color: '#594a42', lineHeight: 1.65, textAlign: 'center', fontSize: '1rem', marginBottom: '1.25rem' }}>
+            <p style={{ color: '#594a42', lineHeight: 1.55, fontSize: '1.12rem', marginBottom: '1.25rem' }}>
               {cartNames.length > 0
                 ? `Você já separou ${cartNames.length} ${cartNames.length === 1 ? 'doce' : 'doces'} no carrinho. Pode finalizar por lá, ou deixar o seu contato que a Dolly monta o orçamento com você.`
                 : 'Deixe seu contato e a Dolly monta o orçamento com você. Se preferir pedir direto, é só adicionar os doces ao carrinho.'}
@@ -345,6 +336,7 @@ export default function MenuPage() {
         </div>
       </section>
 
+      <GardenEnd from="#faf5ec" />
       {sheetPicks && <EventOrderSheet picks={sheetPicks} onClose={() => setSheetPicks(null)} />}
 
     </main>

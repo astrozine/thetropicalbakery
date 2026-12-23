@@ -1227,17 +1227,6 @@ body {
   .mobile-header-nav .glass-pill { transition: none; }
 }
 
-/* /menu on a phone: the words and the treat picker come before the big photo,
-   so the first thing you can do is tap a doce rather than read about one. */
-@media (max-width: 767px) {
-  .menu-hero { flex-direction: column-reverse; gap: 1rem !important; }
-  /* line-height:0 kills the few pixels an inline <img> leaves under itself,
-     which was showing as a band of empty cream before the dark half. */
-  .menu-hero > div:first-child { line-height: 0; }
-  .menu-hero > div:first-child img { max-height: 30vh; object-fit: cover; }
-  .menu-detailed { padding-top: 2rem !important; }
-}
-
 /* Home hero on a phone: the logo plaque and the photo strip together ran to
    1.4 screens, which pushed the first thing you can actually do below the fold.
    Trimmed so the treat picker lands within the first screen and a bit. */
@@ -1313,22 +1302,23 @@ body {
        ingredient filters, for people who arrive with a restriction in mind.
    The change of background is what tells you it is a different room. */
 .menu-detailed {
-  background: linear-gradient(180deg, #2a1a12 0%, #33241c 100%);
+  background: #2a1a12;
   max-width: none;
   margin: 0;
 }
 .menu-detailed-head { text-align: center; max-width: 720px; margin: 0 auto 2.5rem; }
-.menu-detailed-kicker {
-  display: inline-block; margin-bottom: 0.7rem; padding: 0.3rem 1rem; border-radius: 999px;
-  background: rgba(212,175,55,0.18); border: 1px solid rgba(212,175,55,0.55);
-  color: #f4c542; font-size: 0.94rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase;
-}
+.menu-detailed-kicker { display: block; margin-bottom: 0.6rem; color: #f0cf6a; font-size: 1rem; font-weight: 600; letter-spacing: 0.04em; }
 .menu-detailed-head h2 {
-  font-family: var(--font-heading); color: #faf5ec; line-height: 1.12;
-  font-size: clamp(1.5rem, 4vw, 2.6rem); margin-bottom: 0.75rem;
+  font-family: var(--font-heading); color: #faf5ec; line-height: 1.06; font-weight: 500; letter-spacing: -0.02em;
+  font-size: clamp(2.1rem, 4.6vw, 3.6rem); margin-bottom: 0.75rem;
 }
 .menu-detailed-head p { color: rgba(253,250,243,0.78); font-size: 1rem; line-height: 1.7; }
-.menu-detailed-head strong { color: #f4c542; }
+.menu-detailed-head strong { color: #f0cf6a; }
+/* The quote form beside one garden photo (desktop); phones go straight to the form. */
+.menu-quote { max-width: 1160px; margin: 0 auto; }
+.menu-quote > .gp { display: none; }
+@media (min-width: 900px) { .menu-quote { display: grid; grid-template-columns: 1fr 1fr; gap: 4.5rem; align-items: center; } .menu-quote > .gp { display: block; } }
+@media (max-width: 767px) { .gh-actions.menu-hero-cta { display: none; } }
 /* The treat cards and the closing note sit on dark now. */
 .menu-detailed .menu-main > p,
 .menu-detailed > p { color: rgba(253,250,243,0.66) !important; }

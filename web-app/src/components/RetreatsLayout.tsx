@@ -1,8 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import ScrollReveal from '@/components/ScrollReveal';
-import ZoomableImage from '@/components/ZoomableImage';
+import GardenPlan, { GardenEdge, GardenEnd, GardenHero } from '@/components/garden/GardenPlan';
 import CrmRegistrationModal from '@/components/CrmRegistrationModal';
 import RetreatPricingCalculator from '@/components/RetreatPricingCalculator';
 import MobileBuyBar from '@/components/MobileBuyBar';
@@ -32,7 +31,16 @@ export interface RetreatsLayoutProps {
   }
 }
 
-/** The little "how far is it" cards that hang off the bottom of the photos. */
+/** Photos of the place, in the order of the garden plan's beds. */
+const PLACE = [
+  { src: '/retreats/Palmtrees frog view.webp', alt: '', w: 1080 as const },
+  { src: '/retreats/Surfer girl.webp', alt: '' },
+  { src: '/retreats/Kolibrie.webp', alt: '' },
+  { src: '/retreats/Evening shot Itamabuca beach.webp', alt: '' },
+  { src: '/retreats/Wave.webp', alt: '' },
+];
+
+/** How far things are from the house, under the words of the hero. */
 const NEARBY = {
   pt: {
     beach: { num: '100 m', label: 'da casa até a areia de Itamambuca', extra: 'Aulas de surfe à parte' },
@@ -128,175 +136,76 @@ export default function RetreatsLayout({ texts, locale = 'pt' }: RetreatsLayoutP
   return (
     <main style={{ minHeight: '100vh' }}>
 
-      {/* ══════════════════════════════════════════════════════════════
-          HERO — Full-screen cinematic with overlapping images
-      ══════════════════════════════════════════════════════════════ */}
-      <section className="rh">
-        {/* Background — drone shot */}
-        <div className="rh__bg" />
-
-        {/* The photos. Wide screens: scattered over the whole hero. Phones: their own collage above
-            the text, so a photo can never land on top of the words (a phone is tall and narrow, and
-            the text fills most of it). */}
-        <div className="rh__photos">
-          <ZoomableImage className="rh__ph rh__ph--bundt" src="/menu-items/1000215018.jpg" alt="Tropical Treats" />
-          <ZoomableImage className="rh__ph rh__ph--cake" src="/menu-items/Screenshot_20260513_114809_Edits.jpg" alt="Tropical Treats" />
-          <div className="rh__ph rh__ph--coast">
-            <img src="/retreats/real-itamambuca-coast.jpg" alt={copy.altCoast} />
-            <div className="rh__card">
-              <b className="rh__num">{nearby.beach.num}</b>
-              <span className="rh__lbl">{nearby.beach.label}</span>
-              <span className="rh__extra"><span aria-hidden>✦</span> {nearby.beach.extra}</span>
-            </div>
-          </div>
-          <div className="rh__ph rh__ph--island">
-            <img src="/retreats/real-prumirim-island.jpg" alt={copy.altIsland} />
-            <div className="rh__card rh__card--right">
-              <b className="rh__num">{nearby.island.num}</b>
-              <span className="rh__lbl">{nearby.island.label}</span>
-            </div>
-          </div>
-        </div>
-
-        {/* Center Content */}
-        <div className="rh__content">
-          <img
-            className="rh__ribbon"
-            src="/itamambuca-ribbon.png"
-            alt="Itamambuca"
-          />
-          <span className="rh__location">
-            {texts.hero.location}
-          </span>
-          <h1 className="rh__title">
-            {texts.hero.title}
-          </h1>
-          <p className="rh__text">
-            {texts.hero.description}
-          </p>
+      {/* The beach from above is the big bed of the garden; the three distances sit under the words. */}
+      <GardenHero
+        kicker={texts.hero.location}
+        title={texts.hero.title}
+        text={texts.hero.description}
+        desk="coastDesk" phone="coastPhone"
+        photos={[
+          { src: '/retreats/real-itamambuca-coast.jpg', alt: copy.altCoast, pos: '55% 60%', w: 1080 },
+          { src: '/retreats/real-prumirim-island.jpg', alt: copy.altIsland, pos: '50% 55%' },
+          { src: '/menu-items/1000215018.jpg', alt: copy.altTreats, pos: '50% 40%' },
+        ]}
+      >
+        <div className="gh-actions">
           <button
+            type="button"
             onClick={() => { setSelectedInterest(typeof texts.hero.title === 'string' ? texts.hero.title : copy.heroInterest); setIsModalOpen(true); }}
-            className="btn btn-secondary rh__cta"
+            className="gd-btn gd-btn--gold"
           >
             {texts.hero.cta}
           </button>
         </div>
-
-        <style dangerouslySetInnerHTML={{ __html: `
-          .rh { position: relative; min-height: 100vh; display: flex; align-items: center; justify-content: center; overflow: hidden; background: #1a1a1a; }
-          .rh__bg { position: absolute; inset: 0; background-image: url("/retreats/real-itamambuca-aerial.jpg"); background-size: cover; background-position: center; filter: brightness(0.45); transform: scale(1.05); }
-          .rh__photos { position: absolute; inset: 0; pointer-events: none; }
-          .rh__ph { position: absolute; pointer-events: auto; }
-          .rh__ph--bundt { top: 15%; right: 12%; width: clamp(90px, 16vw, 220px); border-radius: 12px; transform: rotate(12deg); box-shadow: 0 20px 40px rgba(0,0,0,0.5); z-index: 4; }
-          .rh__ph--cake  { bottom: 20%; left: 15%; width: clamp(90px, 15vw, 210px); border-radius: 12px; transform: rotate(-10deg); box-shadow: 0 20px 40px rgba(0,0,0,0.5); z-index: 2; }
-          .rh__ph--coast { top: 15%; left: 8%; width: clamp(250px, 40vw, 550px); z-index: 3; transform: rotate(-4deg); }
-          .rh__ph--island { bottom: 21%; right: 8%; width: clamp(250px, 40vw, 550px); z-index: 3; transform: rotate(4deg); }
-          .rh__ph--coast img, .rh__ph--island img { display: block; width: 100%; border-radius: 24px; box-shadow: 0 30px 60px rgba(0,0,0,0.5); object-fit: cover; opacity: 0.9; }
-          /* The "how far" cards: cream, gold-edged, hanging off the bottom of the photo like a name tag. */
-          .rh__card { position: absolute; left: 1.25rem; bottom: -1.3rem; z-index: 3; display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 0.85rem; max-width: min(88%, 340px); padding: 0.7rem 1.05rem 0.7rem 0.95rem; background: rgba(253,250,243,0.97); color: #2a1a12; border: 1px solid rgba(212,175,55,0.6); border-radius: 14px; box-shadow: 0 16px 34px rgba(0,0,0,0.4); }
-          .rh__card--right { left: auto; right: 1.25rem; }
-          .rh__num { font-family: var(--font-heading); font-size: clamp(1.3rem, 2.1vw, 1.85rem); line-height: 1; color: #b8921f; white-space: nowrap; }
-          .rh__lbl { font-size: 0.96rem; line-height: 1.3; color: #594a42; }
-          .rh__extra { grid-column: 1 / -1; margin-top: 0.5rem; padding-top: 0.5rem; border-top: 1px dashed rgba(212,175,55,0.7); font-size: 0.89rem; font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase; color: #2a1a12; }
-          .rh__extra span { color: #c9a257; }
-          .rh__content { position: relative; z-index: 10; text-align: center; padding: 0 2rem; max-width: 800px; }
-          .rh__ribbon { width: clamp(140px, 20vw, 220px); margin: 0 auto 1rem; filter: drop-shadow(0 6px 16px rgba(0,0,0,0.4)); }
-          .rh__location { display: inline-block; color: #c9a257; letter-spacing: 4px; text-transform: uppercase; font-size: 0.975rem; font-weight: 600; margin-bottom: 1.5rem; border-bottom: 1px solid rgba(212,175,55,0.4); padding-bottom: 0.5rem; }
-          .rh__title { font-size: clamp(1.95rem, 7vw, 5.5rem); color: #fff; font-family: var(--font-heading); line-height: 1.1; margin-bottom: 1.5rem; text-shadow: 0 4px 30px rgba(0,0,0,0.5); }
-          .rh__text { font-size: clamp(1rem, 2.5vw, 1.3rem); color: rgba(255,255,255,0.85); line-height: 1.9; max-width: 600px; margin: 0 auto 2.5rem; font-weight: 300; }
-          .rh__cta { padding: 1rem 3rem; font-size: 1.1rem; letter-spacing: 2px; }
-
-          /* Phones: photos first, in a collage of their own; then the words. Nothing overlaps. */
-          @media (max-width: 767px) {
-            .rh { display: block; min-height: 0; padding: 1.25rem 0 3rem; }
-            /* The two place photos become polaroids: the "how far" note is written in the cream strip under the
-               picture, so it never covers the photo. The two treats float over their corners. The polaroids are
-               in the flow (their height follows the note), the treats are the only absolute pieces. */
-            .rh__photos { position: relative; inset: auto; width: min(92%, 480px); margin: 0 auto 1.25rem; padding-bottom: 0.5rem; }
-            .rh__ph--coast, .rh__ph--island { position: relative; top: auto; right: auto; bottom: auto; left: auto; padding: 6px 6px 0; background: #faf5ec; border: 1px solid rgba(212,175,55,0.55); border-radius: 16px; box-shadow: 0 18px 36px rgba(0,0,0,0.5); }
-            .rh__ph--coast  { width: 68%; transform: rotate(-3deg); }
-            .rh__ph--island { width: 64%; margin: -0.6rem 0 0 auto; transform: rotate(3deg); z-index: 2; }
-            .rh__ph--coast img, .rh__ph--island img { opacity: 1; border-radius: 11px; box-shadow: none; aspect-ratio: 4 / 3; }
-            .rh__ph--bundt  { top: -2%; right: -1%; bottom: auto; left: auto; width: 29%; transform: rotate(9deg); z-index: 4; }
-            .rh__ph--cake   { bottom: 0; left: 1%; top: auto; right: auto; width: 29%; transform: rotate(-9deg); z-index: 4; }
-            .rh__card, .rh__card--right { position: static; left: auto; right: auto; bottom: auto; max-width: none; padding: 0.5rem 0.45rem 0.6rem; column-gap: 0.55rem; background: transparent; border: 0; border-radius: 0; box-shadow: none; grid-template-columns: auto 1fr; }
-            .rh__num { font-size: 1.15rem; }
-            .rh__lbl { font-size: 0.91rem; line-height: 1.25; }
-            .rh__extra { margin-top: 0.35rem; padding-top: 0.35rem; font-size: 0.86rem; letter-spacing: 0.9px; }
-            .rh__ph--bundt, .rh__ph--cake { border-radius: 10px; box-shadow: 0 12px 26px rgba(0,0,0,0.5); }
-            .rh__content { padding: 0 1.25rem; }
-            .rh__ribbon { width: 130px; margin-bottom: 0.75rem; }
-            .rh__location { letter-spacing: 3px; font-size: 0.95rem; margin-bottom: 1.1rem; }
-            .rh__title { margin-bottom: 1.1rem; }
-            .rh__text { line-height: 1.75; margin-bottom: 1.75rem; }
-            .rh__cta { padding: 0.95rem 2.25rem; font-size: 1.05rem; letter-spacing: 1.5px; }
-          }
-          /* Shorter (2026-11-13): phones show one photo above the words instead of a four-photo collage. */
-          @media (max-width: 767px) {
-            .rh__ph--bundt, .rh__ph--cake, .rh__ph--island { display: none; }
-            .rh__ph--coast { width: 100%; transform: none; border: 0; padding: 0; background: none; box-shadow: none; }
-            .rh__ph--coast img { border-radius: 14px; aspect-ratio: 16 / 10; }
-            .rh__ph--coast .rh__card { color: #faf5ec; }
-            .rh__ph--coast .rh__lbl { color: rgba(253,250,243,0.8); }
-            .rh__ph--coast .rh__num { color: #e7c75a; }
-            .rh__ph--coast .rh__extra { color: rgba(253,250,243,0.7); border-top-color: rgba(253,250,243,0.2); }
-          }
-        ` }} />
-      </section>
+        <dl className="rh-near">
+          <div><dt>{nearby.beach.num}</dt><dd>{nearby.beach.label}. {nearby.beach.extra}.</dd></div>
+          <div><dt>{nearby.island.num}</dt><dd>{nearby.island.label}</dd></div>
+        </dl>
+      </GardenHero>
+      <style>{`
+        .rh-near { display: grid; gap: 0.9rem 1.8rem; margin: 1.7rem 0 0; }
+        .rh-near dt { font-family: var(--font-heading); font-size: 1.7rem; line-height: 1.1; color: #f0cf6a; }
+        .rh-near dd { margin: 0.2rem 0 0; color: #eadfcb; font-size: 1.05rem; line-height: 1.4; }
+        @media (min-width: 1000px) { .rh-near { grid-template-columns: 1fr 1fr; } }
+      `}</style>
 
       <RetreatStay part="intro" locale={locale} whatsappHref={whatsappLink} />
 
 
       {/* Suites Section */}
-      <section id="quartos" style={{ background: 'var(--color-background)', padding: 'clamp(2.25rem, 8vw, 8rem) clamp(1rem, 4vw, 2rem)', scrollMarginTop: '4.5rem' }}>
-        <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
-          <ScrollReveal>
-            <div style={{ textAlign: 'center', marginBottom: '3rem' }}>
-              <span style={{ color: '#c9a257', letterSpacing: '3px', textTransform: 'uppercase', fontSize: '0.95rem', fontWeight: 600, marginBottom: '1rem', display: 'block' }}>
-                {texts.suites.subtitle}
-              </span>
-              <h2 data-sign-top="🏡" style={{ fontSize: 'clamp(2rem, 4vw, 3.5rem)', fontFamily: 'var(--font-heading)', color: 'var(--color-primary)', lineHeight: '1.15', marginBottom: '1.5rem' }}>
-                {texts.suites.title}
-              </h2>
-              <p style={{ fontSize: '1.15rem', color: '#594a42', lineHeight: '1.8', maxWidth: '700px', margin: '0 auto' }}>
-                {texts.suites.description}
-              </p>
-            </div>
-          </ScrollReveal>
-
+      <GardenEdge from="#f3e9d6" band="#6f8f4e" to="#faf5ec" shape="b" />
+      <section id="quartos" className="rs rs--cream" style={{ scrollMarginTop: '4.5rem' }}>
+        <div className="rs__wrap">
+          <p className="gd-kicker">{texts.suites.subtitle}</p>
+          <h2 className="gd-h2">{texts.suites.title}</h2>
+          <p className="gd-lead" style={{ marginBottom: '2rem' }}>{texts.suites.description}</p>
           <RoomsAccordion locale={locale} onInquire={(name) => { setSelectedInterest(name); setIsModalOpen(true); }} />
         </div>
       </section>
 
 
       {/* Pricing Calculator */}
-      <section style={{ padding: 'clamp(2.25rem, 8vw, 6rem) 1.5rem', background: 'linear-gradient(180deg, #1e5d54 0%, #2a1a12 100%)' }}>
+      <GardenEdge from="#faf5ec" band="#ee8c9c" to="#1e5d54" shape="b" />
+      <section style={{ padding: 'clamp(1.5rem, 4vw, 3.5rem) 1.25rem', background: '#1e5d54' }}>
         <RetreatStay part="price" locale={locale} whatsappHref={whatsappLink} />
         <div id="pacote"><RetreatPricingCalculator whatsappNumber={WHATSAPP_NUMBER} locale={locale} /></div>
       </section>
 
-      {/* Photo Gallery — cinematic grid */}
-      <section style={{ padding: '0' }}>
-        <div className="rgal" style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(4, 1fr)',
-          gridTemplateRows: 'repeat(2, 250px)',
-          gap: '4px',
-        }}>
-          <div style={{ gridColumn: '1 / 3', gridRow: '1 / 3', backgroundImage: 'url("/retreats/Palmtrees frog view.webp")', backgroundSize: 'cover', backgroundPosition: 'center' }} />
-          <div style={{ backgroundImage: 'url("/retreats/Surfer girl.webp")', backgroundSize: 'cover', backgroundPosition: 'center' }} />
-          <div style={{ backgroundImage: 'url("/retreats/Evening shot Itamabuca beach.webp")', backgroundSize: 'cover', backgroundPosition: 'center' }} />
-          <div style={{ backgroundImage: 'url("/retreats/Kolibrie.webp")', backgroundSize: 'cover', backgroundPosition: 'center' }} />
-          <div style={{ backgroundImage: 'url("/retreats/Wave.webp")', backgroundSize: 'cover', backgroundPosition: 'center' }} />
+      {/* Photos of the place: one garden plan */}
+      <GardenEdge from="#1e5d54" band="#e2b04a" to="#2a1a12" shape="c" />
+      <section style={{ background: '#2a1a12', padding: '0.5rem 0' }}>
+        <div className="rs__wrap" style={{ padding: '0 1.25rem' }}>
+          <GardenPlan plan="boxesDesk" photos={PLACE} className="gp-desk" />
+          <GardenPlan plan="boxesPhone" photos={PLACE} className="gp-phone" />
         </div>
       </section>
+      <GardenEdge from="#2a1a12" band="#1e5d54" to="#faf5ec" shape="a" />
 
       <RetreatStay part="after" locale={locale} whatsappHref={whatsappLink} />
+      {/* Portuguese and English are followed by the events strip, which closes the page itself (GlobalMenuTeaser). */}
+      {locale === 'es' && <GardenEnd from="#faf5ec" band="#ee8c9c" />}
 
 
-      <style dangerouslySetInnerHTML={{ __html: `
-        @media (max-width: 767px) { .rgal { grid-template-rows: repeat(2, 110px) !important; } }
-      ` }} />
       <CrmRegistrationModal 
         isOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}
