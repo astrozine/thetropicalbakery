@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
+import { redirect } from 'next/navigation';
 import SpFlow from '@/components/sp/SpFlow';
-import { SP_WORKSHOP as W } from '@/lib/spWorkshop';
+import { SP_WORKSHOP as W, SP_WORKSHOP_ON } from '@/lib/spWorkshop';
 
 export const metadata: Metadata = {
   title: `Oficina pós-Natal de doces veganos com a Chef Dolly · São Paulo, 26/12 · The Tropical Bakery`,
@@ -16,5 +17,6 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
+  if (!SP_WORKSHOP_ON) redirect('/cursos');
   return <SpFlow />;
 }

@@ -3,6 +3,12 @@
  * Everything the page /sp promises lives here: change a line and the page follows.
  * The two recipes are the ones Dolly teaches: do not add items or change ingredients without her.
  */
+/**
+ * Cancelled (Andrew, 2026-12-23): the cards on the home page and /cursos are hidden and /sp sends people to /cursos, so
+ * nobody can book it. For a next São Paulo date: change the facts below and set this to true.
+ */
+export const SP_WORKSHOP_ON: boolean = false;
+
 export const SP_WORKSHOP = {
   /** YYYY-MM-DD */
   date: '2026-12-26',

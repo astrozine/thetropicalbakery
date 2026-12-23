@@ -11,6 +11,7 @@ import {
 } from '@/lib/workshopDates';
 import './courseApp.css';
 import SpEventCard from '@/components/sp/SpEventCard';
+import { SP_WORKSHOP_ON } from '@/lib/spWorkshop';
 
 /**
  * /cursos (2026-12-04, app-like): one job, pick your class. The facts once, three cards, and each card opens that
@@ -40,7 +41,7 @@ export default function CursosPhone() {
   return (
     <main className="ca-page">
       <section className="ca-screen">
-        <div style={{ marginBottom: '1.1rem' }}><SpEventCard /></div>
+        {SP_WORKSHOP_ON && <div style={{ marginBottom: '1.1rem' }}><SpEventCard /></div>}
         <span className="ca-label">Aulas de confeitaria vegana com a Chef Dolly</span>
         <h1 className="ca-h1">Escolha a sua aula</h1>
         <dl className="ca-facts">
