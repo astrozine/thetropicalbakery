@@ -6,6 +6,7 @@ import { optimizedSrc } from '@/lib/thumbs';
 import { useTranslateLang } from '@/lib/useTranslateLang';
 import { shellHref, type ShellLang } from '@/lib/shellCopy';
 import SpEventCard from '@/components/sp/SpEventCard';
+import GardenPlan from '@/components/garden/GardenPlan';
 import { SP_WORKSHOP_ON } from '@/lib/spWorkshop';
 
 /*
@@ -17,9 +18,9 @@ import { SP_WORKSHOP_ON } from '@/lib/spWorkshop';
 
 // The boxes Dolly has already made: real photos, shown as a showcase only.
 const BOXES = [
-  { src: '/treats/media_1789712814475.jpg', alt: 'Caixa aberta com o selo da The Tropical Bakery' },
-  { src: '/treats/media_1789712796150.jpg', alt: 'Caixa da Dolly com doces de frutas vermelhas, chocolate e cookies' },
-  { src: '/treats/media_1789712998942.jpg', alt: 'Caixa de doces com bombom branco e cookies' },
+  { src: '/treats/media_1789712972031.jpg', alt: 'Caixa da The Tropical Bakery aberta, com quatro doces' },
+  { src: '/treats/media_1789712777199.jpg', alt: 'Tampa da caixa com o selo dourado da The Tropical Bakery' },
+  { src: '/treats/media_1789713033533.jpg', alt: 'Doces na caixa com papel listrado' },
 ];
 
 // Everything on the site. The four with a `cut` are the big doors under the hero (a cut-out photo standing in front of
@@ -96,6 +97,15 @@ const COPY = {
 } satisfies Record<ShellLang, unknown>;
 
 
+// Hero photos are shown no bigger than their real size (the originals are ~1000px phone photos;
+// stretching one across the whole screen made it look pixelated).
+const HERO = [
+  { src: '/treats/media_1789712796150.jpg', alt: 'Caixa da Dolly com doces de frutas vermelhas, chocolate e cookies' },
+  { src: '/treats/media_1789712998942.jpg', alt: 'Caixa de doces com bombom branco, tortinha de banana e gergelim' },
+  { src: '/treats/media_1789712814475.jpg', alt: 'Caixa aberta com o selo da The Tropical Bakery' },
+  { src: '/treats/media_1789712835955.jpg', alt: 'Doce de frutas vermelhas com coco na caixa listrada' },
+];
+
 /** Cut-outs of Dolly's own photos (public/cut), so the things on the page stand in front of the garden. */
 const cut = (name: string) => `/cut/${name}.webp`;
 
@@ -128,7 +138,7 @@ export default function Home() {
     <main key={lang} className={own ? 'hm notranslate' : 'hm'} translate={own ? 'no' : undefined} lang={own ? lang : undefined}>
       <style>{CSS}</style>
 
-      {/* Hero: one line, two buttons, and Dolly stepping out of a niche in the garden with her tray */}
+      {/* Hero: one line, two buttons, and Dolly's boxes planted in a Burle Marx garden plan, one of them open in front */}
       <section className="hm-hero">
         <div className="hm-hero__copy">
           <img className="hm-hero__logo" src="/hero-logo-transparent.png" alt="The Tropical Bakery" />
@@ -142,11 +152,12 @@ export default function Home() {
           <ul className="hm-pills">{c.pills.map(p => <li key={p}>{p}</li>)}</ul>
         </div>
         <div className="hm-stage" ref={stage}>
-          <i className="hm-bed hm-bed--mango" /><i className="hm-bed hm-bed--guava" /><i className="hm-niche" />
-          <img className="hm-stage__dolly" src={cut('dolly')} alt="Dolly com uma tábua cheia dos seus doces" fetchPriority="high" />
-          <img className="hm-stage__slice" src={cut('slice')} alt="Fatia de torta com calda de frutas vermelhas" />
-          <img className="hm-stage__tower" src={cut('tower')} alt="Bolo de chocolate em camadas com uma cereja" />
-          {/* Phones only: the pineapple seal arrives, sways once like a hanging sign, then settles in the corner */}
+          <div className="hm-stage__garden">
+            <GardenPlan plan="heroDesk" photos={HERO} className="gp--draw gp-desk" eager />
+            <GardenPlan plan="heroPhone" photos={HERO} className="gp--draw gp-phone" eager />
+          </div>
+          <img className="hm-stage__box" src={cut('box')} alt="Caixa aberta com dois doces da Dolly" />
+          {/* Phones only: the pineapple seal arrives, sways once like a hanging sign, then settles in the middle */}
           <span className="hm-seal" aria-hidden="true"><span className="hm-seal__pop"><img src="/hero-logo-transparent.png" alt="" /></span></span>
         </div>
       </section>
@@ -202,7 +213,7 @@ const CSS = `
 .hm-btn--ghost { border: 1.5px solid rgba(250,245,236,0.6); color: #faf5ec; }
 .hm-btn--ghost:hover { border-color: #f0cf6a; color: #f0cf6a; }
 
-/* hero: words left, stage right. Depth = far beds, a carved niche, Dolly, then the treats in front of everything. */
+/* hero: words left, garden right. Depth = the beds cast shadows, and the treats stand in front of them. */
 .hm-hero { position: relative; z-index: 1; background: radial-gradient(90% 90% at 70% 40%, #4a3022 0%, #2a1a12 70%); color: #faf5ec; }
 .hm-hero__copy { min-width: 0; container-type: inline-size; padding: 1rem 1.25rem 1.4rem; }
 .hm-hero__logo { display: none; }
@@ -216,40 +227,28 @@ const CSS = `
 .hm-pills li::before { content: ''; display: inline-block; width: 9px; height: 7px; border-radius: 58% 42% 46% 54% / 44% 52% 48% 56%; background: #ee8c9c; margin-right: 0.5rem; vertical-align: middle; }
 @media (max-width: 759px) { .hm-hero { display: flex; flex-direction: column-reverse; } .hm-hero__ctas .hm-btn { flex: 1 1 auto; padding: 0 1rem; } }
 
-.hm-stage { --x: 0; --y: 0; position: relative; height: 350px; }
-.hm-stage > * { position: absolute; }
-.hm-stage img { display: block; height: auto; }
-.hm-bed { box-shadow: 0 0 0 2px #c9a257, 0 22px 34px rgba(0,0,0,0.5); transition: translate .5s cubic-bezier(0.16, 1, 0.3, 1); translate: calc(var(--x) * 4px) calc(var(--y) * 4px); }
-.hm-bed--mango { left: 7%; top: 21%; width: 34%; height: 62%; border-radius: 58% 42% 46% 54% / 44% 52% 48% 56%; background: radial-gradient(#2a1a12 2.6px, transparent 3.1px) 0 0 / 17px 17px, #e2b04a; }
-.hm-bed--guava { right: 5%; bottom: 6%; width: 38%; height: 60%; border-radius: 40% 60% 56% 44% / 58% 42% 58% 42%; background: repeating-linear-gradient(62deg, #ee8c9c 0 8px, #7c3340 8px 12px); }
-.hm-niche { left: 50%; bottom: 0; width: 52%; height: 90%; margin-left: -26%; border-radius: 999px 999px 0 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='18'%3E%3Cpath d='M0 9Q11 1 22 9T44 9' fill='none' stroke='%23faf5ec' stroke-opacity='.75' stroke-width='2.2'/%3E%3C/svg%3E"), #1e5d54;
-  box-shadow: inset 0 26px 46px rgba(0,0,0,0.62), inset 14px 0 30px rgba(0,0,0,0.35), 0 0 0 4px #2a1a12, 0 0 0 7px #c9a257, 0 24px 40px rgba(0,0,0,0.5); clip-path: inset(-40px -40px 0 -40px); }
-.hm-stage__dolly { left: 50%; bottom: 0; width: 282px; margin-left: -141px; filter: drop-shadow(0 16px 16px rgba(0,0,0,0.5)); transition: translate .5s cubic-bezier(0.16, 1, 0.3, 1); translate: calc(var(--x) * 9px) 0; clip-path: inset(-40px -40px 0 -40px); }
-.hm-stage__slice, .hm-stage__tower { transition: translate .5s cubic-bezier(0.16, 1, 0.3, 1); translate: calc(var(--x) * 20px) calc(var(--y) * 12px); filter: drop-shadow(0 14px 10px rgba(0,0,0,0.5)) drop-shadow(0 3px 3px rgba(0,0,0,0.35)); }
-.hm-stage__slice { left: 2%; bottom: -4px; width: 31%; }
-.hm-stage__tower { right: 3%; bottom: -8px; width: 22%; }
+.hm-stage { --x: 0; --y: 0; position: relative; }
+.hm-stage__garden { overflow: hidden; }
+.hm-stage .gp { filter: drop-shadow(0 12px 14px rgba(0,0,0,0.55)); transition: translate .6s cubic-bezier(0.16, 1, 0.3, 1); translate: calc(var(--x) * 5px) calc(var(--y) * 5px); }
+.hm-stage__box { position: absolute; display: block; height: auto; right: -3%; bottom: -44px; width: 43%; transition: translate .6s cubic-bezier(0.16, 1, 0.3, 1); translate: calc(var(--x) * 20px) calc(var(--y) * 12px); filter: drop-shadow(0 16px 10px rgba(0,0,0,0.5)) drop-shadow(0 3px 3px rgba(0,0,0,0.35)); }
 @media (min-width: 760px) {
-  .hm-hero { display: grid; grid-template-columns: minmax(0, 46fr) minmax(0, 54fr); align-items: stretch; min-height: min(calc(100svh - 150px), 760px); padding-right: max(0rem, calc((100vw - 1340px) / 2)); }
+  .hm-hero { display: grid; grid-template-columns: minmax(0, 46fr) minmax(0, 54fr); align-items: stretch; min-height: min(calc(100svh - 150px), 760px); padding-right: max(0rem, calc((100vw - 1500px) / 2)); }
   .hm-hero__copy { align-self: center; padding: 1.5rem 1.5rem 1.5rem max(1.5rem, calc((100vw - 1160px) / 2)); }
   .hm-hero__logo { display: block; width: clamp(76px, 7vw, 108px); height: auto; margin: 0 0 1.2rem; transform: rotate(-4deg); filter: drop-shadow(0 14px 22px rgba(0,0,0,0.5)); }
   .hm-hero__title { font-size: clamp(2.8rem, 14cqi, 5.6rem); }
   .hm-pills { display: flex; }
-  .hm-stage { height: auto; min-height: 520px; container-type: size; }
-  .hm-stage > * { --u: min(1cqh, 1.18cqw); }
-  .hm-stage .hm-stage__dolly { width: auto; height: calc(97 * var(--u)); max-width: none; margin: 0; translate: calc(-50% + var(--x) * 9px) 0; }
-  .hm-bed--mango { height: calc(62 * var(--u)); top: auto; bottom: calc(17 * var(--u)); }
-  .hm-bed--guava { height: calc(60 * var(--u)); }
-  .hm-niche { width: calc(56 * var(--u)); margin-left: calc(-28 * var(--u)); height: calc(88 * var(--u)); }
-  .hm-stage__slice { width: calc(34 * var(--u)); left: 0; bottom: -34px; }
-  .hm-stage__tower { width: calc(25 * var(--u)); right: 5%; bottom: -46px; }
+  /* The garden fills the hero's height and runs off the right edge. */
+  .hm-stage { min-height: 520px; }
+  .hm-stage__garden { position: absolute; inset: 0; right: calc(min(0px, (1500px - 100vw) / 2)); container-type: size; }
+  .hm-stage .gp { position: absolute; left: 0; bottom: 0; width: auto; height: max(100cqh, 88cqw); }
+  .hm-stage__box { width: clamp(270px, 27vw, 400px); right: 3%; bottom: -74px; }
 }
 
-/* Phone hero seal (Andrew, 2026-11-22): the pineapple logo arrives, sways once like a hanging shop sign and settles.
-   Since Dolly stands in the middle (2026-12-23) it settles in the corner. Computers keep the logo above the title. */
+/* Phone hero seal (Andrew, 2026-11-22): the pineapple logo arrives, sways once like a hanging shop sign and settles. Computers keep the logo above the title. */
 .hm-stage .hm-seal { display: none; }
 @media (max-width: 759px) {
-  .hm-stage .hm-seal { display: block; left: 5%; top: 14px; width: 74px; pointer-events: none; }
-  .hm-seal__pop { display: block; transform-origin: 0 0; animation: hm-seal-pop 4.2s linear 0.7s both; }
+  .hm-stage .hm-seal { display: grid; place-items: center; position: absolute; inset: 0; pointer-events: none; }
+  .hm-seal__pop { display: block; width: 30%; animation: hm-seal-pop 4.2s linear 0.7s both; }
   .hm-seal img { display: block; width: 100%; height: auto; transform-origin: 50% 3%;
     filter: drop-shadow(0 12px 14px rgba(0,0,0,0.45)) drop-shadow(0 2px 4px rgba(0,0,0,0.3));
     animation: hm-seal-swing 4.2s linear 0.7s both; }}
