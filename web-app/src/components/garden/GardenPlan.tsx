@@ -68,7 +68,8 @@ export function GardenEdge({ from, to, band, shape = 'a' }: { from: string; to: 
   const [outer, inner] = EDGES[shape];
   return (
     <svg className="gp-edge" viewBox="0 0 1440 150" preserveAspectRatio="none" aria-hidden="true" focusable="false" style={{ background: `linear-gradient(${from} 94%, ${to} 94%)` }}>
-      <path fill={band} d={`${outer}V151H0Z`} />
+      {/* The band stops short of the bottom, or its colour shows through as a hairline there on fractional pixel ratios. */}
+      <path fill={band} d={`${outer}V147H0Z`} />
       <path fill={to} d={`${inner}V151H0Z`} />
       <path fill="none" stroke="#c9a257" strokeWidth="2.5" vectorEffect="non-scaling-stroke" d={inner} />
     </svg>
