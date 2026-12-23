@@ -328,7 +328,7 @@ export default function RetreatPricingCalculator({ whatsappNumber, locale = 'pt'
   }));
 
   return (
-    <div style={{ maxWidth: '680px', margin: '0 auto', background: '#174a43', borderRadius: '44px 28px 48px 32px', padding: 'clamp(1.25rem, 4vw, 2.5rem)', backdropFilter: 'blur(6px)' }}>
+    <div style={{ maxWidth: '680px', margin: '0 auto', background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(212,175,55,0.35)', borderRadius: '20px', padding: 'clamp(1.25rem, 4vw, 2.5rem)', backdropFilter: 'blur(6px)' }}>
       <h3 style={{ fontFamily: 'var(--font-heading)', fontSize: '1.5rem', color: '#faf5ec', marginBottom: '0.5rem', textAlign: 'center' }}>
         {t.title}
       </h3>

@@ -3,7 +3,6 @@ import { BOX_SALE_ON } from '@/lib/boxSale';
 import Link from 'next/link';
 import ScrollReveal from '@/components/ScrollReveal';
 import ZoomableImage from '@/components/ZoomableImage';
-import GardenPlan, { GardenEdge, GardenEnd, GardenHero } from '@/components/garden/GardenPlan';
 import { Flags } from '@/components/BelgiumBrazil';
 import { optimizedSrc } from '@/lib/thumbs';
 
@@ -73,24 +72,56 @@ export default function ChefDolly() {
   return (
     <main className="cd">
 
-      {/* The playbill: one portrait and two treats in a garden plan, the billing beside it. */}
-      <GardenHero
-        kicker="The Tropical Bakery apresenta"
-        title={<>Dolly<br />Van Dam</>}
-        text={<>Eu sou Dolly — artista belga, criadora, mãe e fundadora da <em>The Tropical Bakery</em>.</>}
-        desk="portraitDesk" phone="portraitPhone"
-        photos={[
-          { src: '/dolly/dolly-spatula.jpg', alt: 'Dolly Van Dam segurando uma espátula atrás de uma tábua de doces, na mata de Itamambuca', pos: '50% 45%', w: 1080 },
-          { src: '/menu-items/Screenshot_20260415_110305_Gallery.jpg', alt: 'Doces com creme rosa de pitaya' },
-          { src: '/menu-items/20250914_132214.jpg', alt: 'Fatia coberta de pistache' },
-        ]}
-      >
-        <ul className="gh-facts">
-          <li>Bailarina</li><li>Performer</li><li>Escultora</li><li>Chef</li>
-        </ul>
-        <p className="cd-tag">Eat Art. Feel Good. Repeat.</p>
-        <p className="gh-note">Elisabeth “Dolly” Van Dam, da Bélgica para Itamambuca. Uma vida em quatro atos.</p>
-      </GardenHero>
+      {/* ══════════════════════════════════════════════════════════════
+          O PROGRAMA — the playbill. Dark stage, one portrait, gold billing.
+      ══════════════════════════════════════════════════════════════ */}
+      <section className="cd-hero">
+        <div className="cd-hero__bg" />
+        <div className="cd-hero__veil" />
+
+        <div className="cd-hero__photos">
+          {/* One stage, so the two floating treats hang off the poster itself and can never
+              drift into the billing text, however wide or narrow the screen is. */}
+          <div className="cd-hero__stage">
+            <div className="cd-hero__poster">
+              <ZoomableImage
+                src="/dolly/dolly-spatula.jpg"
+                alt="Dolly Van Dam segurando uma espátula atrás de uma tábua de doces, na mata de Itamambuca"
+                thumbWidth={1080}
+              />
+              <span className="cd-hero__plate">
+                <b>Elisabeth “Dolly” Van Dam</b>
+                <i>Bélgica → Itamambuca</i>
+              </span>
+            </div>
+            <ZoomableImage
+              className="cd-hero__chip cd-hero__chip--a"
+              src="/menu-items/Screenshot_20260415_110305_Gallery.jpg"
+              alt="Doces com creme rosa de pitaya"
+              thumbWidth={384}
+            />
+            <ZoomableImage
+              className="cd-hero__chip cd-hero__chip--b"
+              src="/menu-items/20250914_132214.jpg"
+              alt="Fatia coberta de pistache"
+              thumbWidth={384}
+            />
+          </div>
+        </div>
+
+        <div className="cd-hero__bill">
+          <span className="cd-rule" aria-hidden />
+          <span className="cd-hero__presents">The Tropical Bakery apresenta</span>
+          <h1 className="cd-hero__name">Dolly<br />Van Dam</h1>
+          <span className="cd-hero__roles">Bailarina · Performer · Escultora · Chef</span>
+          <span className="cd-rule" aria-hidden />
+          <p className="cd-hero__lead">
+            Eu sou Dolly — artista belga, criadora, mãe e fundadora da <em>The Tropical Bakery</em>.
+          </p>
+          <span className="cd-hero__tag">Eat Art. Feel Good. Repeat.</span>
+          <span className="cd-hero__cue" aria-hidden>Uma vida em quatro atos ▾</span>
+        </div>
+      </section>
 
       {/* ══════════════════════════════════════════════════════════════
           O ELENCO — the parts she has played
@@ -98,7 +129,7 @@ export default function ChefDolly() {
       <section className="cd-cast">
         <div className="cd-wrap">
           <ScrollReveal>
-            <span className="cd-kicker">O elenco</span>
+            <span className="cd-kicker" data-sign="🎭">O elenco</span>
             <h2 className="cd-h2">Os papéis de uma vida só</h2>
             <p className="cd-sub">
               Antes da bancada vieram o palco, a barra e a matéria. Nada disso ficou para trás — tudo virou ingrediente.
@@ -121,7 +152,6 @@ export default function ChefDolly() {
       {/* ══════════════════════════════════════════════════════════════
           ATO I — O corpo
       ══════════════════════════════════════════════════════════════ */}
-      <GardenEdge from="#f3e9d6" band="#6f8f4e" to="#faf5ec" shape="a" />
       <section className="cd-act cd-act--i">
         <div className="cd-wrap cd-wrap--narrow">
           <ScrollReveal>
@@ -187,9 +217,17 @@ export default function ChefDolly() {
           </ScrollReveal>
 
           <ScrollReveal className="cd-cross__photo" delay={0.12}>
-            <figure className="cd-place">
-              <GardenPlan plan="dolly" photos={[{ src: '/retreats/Evening shot Itamabuca beach.webp', alt: 'Fim de tarde na praia de Itamambuca, com as montanhas ao fundo', w: 1080 }]} />
-              <figcaption><b>Itamambuca</b>, onde a Mata Atlântica encontra o oceano</figcaption>
+            <figure className="cd-frame">
+              <img
+                src={optimizedSrc('/retreats/Evening shot Itamabuca beach.webp', 1080)}
+                alt="Fim de tarde na praia de Itamambuca, com as montanhas ao fundo"
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption>
+                <b>Itamambuca</b>
+                <span>Onde a Mata Atlântica encontra o oceano</span>
+              </figcaption>
             </figure>
           </ScrollReveal>
         </div>
@@ -198,7 +236,6 @@ export default function ChefDolly() {
       {/* ══════════════════════════════════════════════════════════════
           ATO IV — A bancada
       ══════════════════════════════════════════════════════════════ */}
-      <GardenEdge from="#f3e9d6" band="#ee8c9c" to="#faf5ec" shape="b" />
       <section className="cd-act cd-act--iv">
         <div className="cd-wrap cd-cross cd-cross--flip">
           <ScrollReveal className="cd-cross__text">
@@ -212,7 +249,13 @@ export default function ChefDolly() {
           </ScrollReveal>
 
           <ScrollReveal className="cd-cross__photo" delay={0.12}>
-            <GardenPlan plan="photoRight" photos={[{ src: '/dolly/dolly-portrait.jpg', alt: 'Dolly Van Dam atrás de uma tábua de doces recém-prontos', pos: '50% 45%', w: 1080 }]} />
+            <div className="cd-portrait">
+              <ZoomableImage
+                src="/dolly/dolly-portrait.jpg"
+                alt="Dolly Van Dam atrás de uma tábua de doces recém-prontos"
+                thumbWidth={828}
+              />
+            </div>
           </ScrollReveal>
         </div>
       </section>
@@ -220,7 +263,6 @@ export default function ChefDolly() {
       {/* ══════════════════════════════════════════════════════════════
           ONDE MEUS MUNDOS SE ENCONTRAM
       ══════════════════════════════════════════════════════════════ */}
-      <GardenEdge from="#faf5ec" band="#e2b04a" to="#1e5d54" shape="c" />
       <section className="cd-worlds">
         <div className="cd-wrap">
           <ScrollReveal>
@@ -267,11 +309,10 @@ export default function ChefDolly() {
       {/* ══════════════════════════════════════════════════════════════
           ESCULTURAS COMESTÍVEIS — the gallery wall
       ══════════════════════════════════════════════════════════════ */}
-      <GardenEdge from="#1e5d54" band="#ee8c9c" to="#faf5ec" shape="a" />
       <section className="cd-gallery">
         <div className="cd-wrap">
           <ScrollReveal>
-            <span className="cd-kicker">A exposição</span>
+            <span className="cd-kicker" data-sign="🎨">A exposição</span>
             <h2 className="cd-h2">Esculturas comestíveis</h2>
             <p className="cd-sub">
               A escultora nunca largou a matéria. Só trocou o barro por cacau, fruta e flor — e passou a
@@ -297,7 +338,6 @@ export default function ChefDolly() {
       {/* ══════════════════════════════════════════════════════════════
           CORTINA — her closing words, then the three doors
       ══════════════════════════════════════════════════════════════ */}
-      <GardenEdge from="#faf5ec" band="#1e5d54" to="#f3e9d6" shape="b" />
       <section className="cd-end">
         <div className="cd-wrap cd-wrap--narrow">
           <ScrollReveal>
@@ -359,8 +399,6 @@ export default function ChefDolly() {
         </div>
       </section>
 
-      <GardenEnd from="#f3e9d6" band="#ee8c9c" shape="c" />
-
       <style dangerouslySetInnerHTML={{ __html: `
         .cd { --gold: #c9a257; --cocoa: #2a1a12; --cream: #faf5ec; background: var(--cream); }
         .cd-wrap { max-width: 1120px; margin: 0 auto; padding: 0 1.25rem; }
@@ -381,6 +419,32 @@ export default function ChefDolly() {
         .cd-act__label b { flex: none; font-size: 0.92rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: #9a7a1f; padding: 0.35rem 0.75rem; border: 1px solid rgba(212,175,55,0.55); border-radius: 999px; }
         .cd-act__label i { font-style: normal; font-family: var(--font-heading); font-size: clamp(1.15rem, 3vw, 1.6rem); color: var(--cocoa); }
         .cd-act__label i::after { content: ''; display: block; height: 1px; margin-top: 0.4rem; background: linear-gradient(90deg, rgba(212,175,55,0.65), transparent); }
+
+        /* ── HERO ─────────────────────────────────────────────────── */
+        /* Two columns: the poster lives in the left one, the billing in the right. Nothing the
+           photos do can reach the words, because they are in a column of their own. */
+        .cd-hero { position: relative; overflow: hidden; background: #17100c; min-height: calc(100svh - 9rem); display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); align-items: center; gap: clamp(1rem, 3vw, 2.5rem); padding: clamp(2.5rem, 6vh, 4.5rem) max(clamp(1.25rem, 4vw, 3.5rem), calc((100% - 1240px) / 2)); }
+        .cd-hero__bg { position: absolute; inset: 0; background: url("/dolly/hero-mata.webp") center 35%/cover; filter: brightness(0.36) saturate(0.85); transform: scale(1.06); }
+        .cd-hero__veil { position: absolute; inset: 0; background: radial-gradient(70% 55% at 50% 45%, rgba(23,16,12,0.35), rgba(23,16,12,0.9) 75%), radial-gradient(45% 40% at 12% 10%, rgba(212,175,55,0.22), transparent 70%); }
+        .cd-hero__photos { position: relative; z-index: 4; display: flex; justify-content: center; }
+        /* As big as the column allows, but never taller than the screen under the site header: the whole poster, name plate included, is in view on a laptop. */
+        .cd-hero__stage { position: relative; width: min(clamp(280px, 31vw, 500px), calc((100svh - 18rem) * 0.72)); }
+        .cd-hero__poster { position: relative; z-index: 3; transform: rotate(-3.5deg); padding: 10px 10px 0; background: var(--cream); border: 1px solid rgba(212,175,55,0.65); border-radius: 14px; box-shadow: 0 34px 70px rgba(0,0,0,0.6); }
+        .cd-hero__poster img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 8px; }
+        .cd-hero__plate { display: block; padding: 0.7rem 0.3rem 0.85rem; text-align: center; }
+        .cd-hero__plate b { display: block; font-family: var(--font-heading); font-size: 0.98rem; color: var(--cocoa); line-height: 1.3; text-wrap: balance; }
+        .cd-hero__plate i { display: block; margin-top: 0.3rem; font-style: normal; font-size: 0.9rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #9a7a1f; }
+        .cd-hero__chip { position: absolute; width: 40%; aspect-ratio: 1; object-fit: cover; border-radius: 12px; box-shadow: 0 20px 44px rgba(0,0,0,0.6); z-index: 4; }
+        .cd-hero__chip--a { top: -7%; right: -20%; transform: rotate(9deg); }
+        .cd-hero__chip--b { bottom: 20%; left: -22%; transform: rotate(-8deg); }
+        .cd-hero__bill { position: relative; z-index: 6; text-align: center; max-width: 620px; margin: 0 auto; }
+        .cd-hero__presents { display: block; color: rgba(253,250,243,0.75); font-size: 0.91rem; font-weight: 600; letter-spacing: 0.3em; text-transform: uppercase; }
+        .cd-hero__name { font-family: var(--font-heading); font-size: clamp(2.6rem, 8.5vw, 5.4rem); line-height: 0.98; color: var(--cream); margin: 1.1rem 0 1rem; text-shadow: 0 6px 40px rgba(0,0,0,0.65); }
+        .cd-hero__roles { display: block; color: var(--gold); font-size: clamp(0.72rem, 1.8vw, 0.85rem); font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; }
+        .cd-hero__lead { color: rgba(253,250,243,0.9); font-size: clamp(1rem, 2.2vw, 1.15rem); line-height: 1.85; margin: 0 auto 1.75rem; max-width: 46ch; }
+        .cd-hero__lead em { font-style: normal; color: var(--gold); }
+        .cd-hero__tag { display: inline-block; padding: 0.6rem 1.35rem; border: 1px solid rgba(212,175,55,0.6); border-radius: 999px; color: var(--gold); font-family: var(--font-heading); font-size: clamp(0.85rem, 2vw, 1rem); }
+        .cd-hero__cue { display: block; margin-top: 2.25rem; color: rgba(253,250,243,0.55); font-size: 0.925rem; letter-spacing: 0.18em; text-transform: uppercase; }
 
         /* ── Cast ─────────────────────────────────────────────────── */
         .cd-cast { padding: clamp(3.5rem, 9vw, 6.5rem) 0; background: var(--cream); }
@@ -412,7 +476,14 @@ export default function ChefDolly() {
         .cd-cross { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.75rem, 5vw, 4rem); align-items: center; }
         .cd-cross--flip .cd-cross__text { order: 2; }
         .cd-cross--flip .cd-cross__photo { order: 1; }
+        .cd-frame { margin: 0; padding: 10px 10px 0; background: #fff; border: 1px solid rgba(212,175,55,0.45); border-radius: 18px; box-shadow: 0 26px 50px rgba(42,26,18,0.18); transform: rotate(1.5deg); }
+        .cd-frame img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; }
+        .cd-frame figcaption { padding: 0.85rem 0.4rem 1rem; text-align: center; }
+        .cd-frame figcaption b { display: block; font-family: var(--font-heading); font-size: 1rem; color: var(--cocoa); }
+        .cd-frame figcaption span { display: block; margin-top: 0.25rem; font-size: 0.94rem; color: #6d5c50; }
         .cd-passport { display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.45rem 1rem 0.45rem 0.7rem; border: 1px solid rgba(212,175,55,0.6); border-radius: 999px; background: #fff; color: #7a5a14; font-size: 0.94rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+        .cd-portrait { max-width: 400px; margin: 0 auto; padding: 10px; background: var(--cream); border: 1px solid rgba(212,175,55,0.5); border-radius: 18px; box-shadow: 0 26px 50px rgba(42,26,18,0.18); transform: rotate(-2deg); }
+        .cd-portrait img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 10px; }
 
         /* ── Worlds ───────────────────────────────────────────────── */
         .cd-worlds { background: #34241c; padding: clamp(3.5rem, 9vw, 6.5rem) 0; position: relative; overflow: hidden; }
@@ -456,11 +527,33 @@ export default function ChefDolly() {
         .cd-door--gold b { color: var(--gold); }
         .cd-door--gold span { color: rgba(253,250,243,0.8); }
 
+        /* ── Tablet: the chips tuck in so the collage stays inside its column ── */
+        @media (max-width: 1023px) {
+          .cd-hero { gap: 1rem; padding: 3.5rem 1.25rem; }
+          .cd-hero__stage { width: clamp(165px, 30vw, 240px); }
+          .cd-hero__chip { width: 42%; }
+          .cd-hero__chip--a { right: -12%; }
+          .cd-hero__chip--b { left: -12%; }
+        }
+
         /* ── Phone: the playbill photos come first, then the words ─── */
         @media (max-width: 767px) {
+          .cd-hero { display: block; min-height: 0; padding: 1.5rem 0 3.25rem; }
+          .cd-hero__bg { background-image: url("/dolly/hero-mata-sm.webp"); }
+          .cd-hero__photos { margin-bottom: 1.75rem; }
+          .cd-hero__stage { width: min(58%, 250px); }
+          .cd-hero__poster { transform: rotate(-3deg); }
+          .cd-hero__chip { width: 46%; }
+          .cd-hero__chip--a { top: -4%; right: -24%; }
+          .cd-hero__chip--b { bottom: 26%; left: -24%; }
+          .cd-hero__plate b { font-size: 0.94rem; }
+          .cd-hero__bill { padding: 0 1.25rem; }
+          .cd-hero__cue { margin-top: 1.75rem; }
           .cd-cross, .cd-worlds__grid { grid-template-columns: 1fr; }
           .cd-cross--flip .cd-cross__text { order: 2; }
           .cd-cross--flip .cd-cross__photo { order: 1; }
+          .cd-portrait { max-width: 340px; margin: 0 auto; }
+          .cd-frame { transform: rotate(1deg); }
           .cd-worlds__medal { margin-bottom: 1.5rem; }
           .cd-medal { width: min(70%, 210px); }
           .cd-gallery__wall { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
@@ -473,6 +566,9 @@ export default function ChefDolly() {
           .cd-act__label { flex-direction: column; align-items: flex-start; gap: 0.6rem; }
         }
 
+        @media (prefers-reduced-motion: reduce) {
+          .cd-hero__bg { transform: none; }
+        }
       
         /* ══ SHORTER ON PHONES (Andrew + Dolly, 2026-11-13): same story, same photos, less scrolling. The cast and the
            sculptures become swipeable rows; the photos beside the story are smaller. ══ */
@@ -484,89 +580,10 @@ export default function ChefDolly() {
           .cd-cast__grid > *, .cd-gallery__wall > * { flex: 0 0 74%; scroll-snap-align: start; }
           .cd-gallery__wall > * { flex-basis: 58%; }
           .cd-cast__card { padding: 2.1rem 1.1rem 1.2rem; }
+          .cd-frame img { aspect-ratio: 16 / 10; }
+          .cd-portrait { max-width: 230px; }
           .cd-bow { width: 190px; margin-bottom: 1.5rem; }
           .cd-worlds__medal { display: none; }
-        }
-
-        /* ══ Burle Marx garden look (2026-12-23), same as the home page. Act II keeps its plain, quiet band. ══ */
-        .cd-wrap { max-width: 1160px; }
-        .cd-wrap--narrow { max-width: 800px; }
-        .cd-tag { margin: 0; font-family: var(--font-heading); font-style: italic; font-size: clamp(1.35rem, 2.2vw, 1.8rem); line-height: 1.25; color: #ee8c9c; }
-        .cd-kicker { text-align: left; letter-spacing: 0.04em; text-transform: none; font-size: 1rem; font-weight: 600; color: #86651a; margin-bottom: 0.6rem; }
-        .cd-kicker--gold { color: #f0cf6a; }
-        .cd-h2 { text-align: left; margin: 0 0 0.8rem; max-width: 20ch; font-weight: 500; font-size: clamp(2.1rem, 4.6vw, 3.6rem); line-height: 1.06; letter-spacing: -0.02em; text-wrap: balance; }
-        .cd-h2--light { max-width: 24ch; }
-        .cd-h2--light em { color: #ee8c9c; font-style: italic; }
-        .cd-sub { text-align: left; margin: 0 0 2.2rem; max-width: 52ch; font-size: clamp(1.08rem, 1.5vw, 1.25rem); line-height: 1.55; color: #594a42; }
-        .cd-body { font-size: clamp(1.08rem, 1.4vw, 1.2rem); line-height: 1.65; }
-        .cd-body em, .cd-end__p em { box-shadow: inset 0 -0.42em 0 rgba(238,140,156,0.35); }
-        .cd-body--strong { font-size: clamp(1.4rem, 2.4vw, 1.8rem); line-height: 1.3; }
-        .cd-act, .cd-cast, .cd-worlds, .cd-gallery, .cd-end { padding: clamp(1.5rem, 4vw, 3.5rem) 0; }
-        .cd-cast, .cd-act--iii { background: #f3e9d6; }
-        .cd-act--iii { padding: clamp(3rem, 6vw, 5rem) 0; }
-        .cd-act__label b { padding: 0; border: 0; letter-spacing: 0.02em; text-transform: none; font-size: 1.05rem; color: #86651a; }
-        .cd-act__label i { font-size: clamp(2rem, 4vw, 3rem); font-weight: 500; line-height: 1.05; letter-spacing: -0.02em; }
-        .cd-act__label { flex-direction: column; gap: 0.3rem; }
-        .cd-act__label i::after { display: none; }
-        .cd-act__label--quiet b { color: rgba(253,250,243,0.72); }
-        .cd-loss { background: #2a1a12; }
-        .cd-quote { padding: 0; border: 0; font-size: clamp(1.5rem, 3.4vw, 2.3rem); line-height: 1.3; }
-        .cd-quote em { font-style: italic; color: #a8485a; }
-        .cd-quote__mark { display: none; }
-        .cd-cast__card { border: 0; box-shadow: none; padding: 1.6rem 1.4rem 1.7rem; background: #faf5ec; }
-        .cd-cast__grid > :nth-child(odd) .cd-cast__card { border-radius: 40px 24px 44px 28px; }
-        .cd-cast__grid > :nth-child(even) .cd-cast__card { border-radius: 26px 44px 24px 40px; }
-        .cd-cast__num { position: static; display: grid; place-items: center; width: 3.1rem; height: 2.8rem; margin-bottom: 1rem; border-radius: 58% 42% 46% 54% / 44% 52% 48% 56%; background: #1e5d54; color: #faf5ec; font-size: 1.2rem; letter-spacing: 0; }
-        .cd-cast__grid > :nth-child(2) .cd-cast__num { background: #ee8c9c; color: #2a1a12; }
-        .cd-cast__grid > :nth-child(3) .cd-cast__num { background: #e2b04a; color: #2a1a12; }
-        .cd-cast__grid > :nth-child(4) .cd-cast__num { background: #2a1a12; }
-        .cd-cast__card h3 { font-size: 1.5rem; font-weight: 500; line-height: 1.12; }
-        .cd-cast__card p { font-size: 1.05rem; line-height: 1.5; }
-        .cd-place { margin: 0; }
-        .cd-place figcaption { margin-top: 1.8rem; color: #594a42; font-size: 1.02rem; }
-        .cd-place figcaption b { font-family: var(--font-heading); font-weight: 600; color: var(--cocoa); }
-        .cd-passport { border: 0; padding: 0; background: none; letter-spacing: 0.02em; text-transform: none; font-size: 1.05rem; color: #86651a; }
-        .cd-worlds { background: #1e5d54; }
-        .cd-worlds::before { display: none; }
-        .cd-medal { padding: 0; border-radius: 58% 42% 46% 54% / 44% 52% 48% 56%; background: none; box-shadow: 0 0 0 5px #1e5d54, 0 0 0 7px #c9a257; }
-        .cd-medal img { border-radius: inherit; }
-        .cd-medal__sig { color: #f0cf6a; font-size: 1.6rem; }
-        .cd-worlds__list { gap: 0; }
-        .cd-worlds__list li { padding: 1rem 0; border: 0; border-bottom: 1.5px solid rgba(250,245,236,0.2); border-radius: 0; background: none; }
-        .cd-worlds__list > :last-child li { border-bottom: 0; }
-        .cd-worlds__n { font-size: 1.3rem; color: #f0cf6a; }
-        .cd-worlds__list b { font-size: 1.35rem; font-weight: 500; line-height: 1.15; }
-        .cd-worlds__list li > span:last-child { font-size: 1.05rem; line-height: 1.5; color: #e6efe9; }
-        .cd-worlds__end { margin: 2rem 0 0; max-width: 26ch; text-align: left; font-size: clamp(1.5rem, 3vw, 2.2rem); line-height: 1.2; font-style: italic; color: #f0cf6a; }
-        .cd-gallery { background: #faf5ec; }
-        .cd-piece img { box-shadow: 0 0 0 4px #faf5ec, 0 0 0 6px #c9a257; margin: 0; }
-        .cd-gallery__wall > :nth-child(3n+1) img { border-radius: 58% 42% 46% 54% / 44% 52% 48% 56%; }
-        .cd-gallery__wall > :nth-child(3n+2) img { border-radius: 40% 60% 56% 44% / 58% 42% 58% 42%; }
-        .cd-gallery__wall > :nth-child(3n) img { border-radius: 52% 48% 38% 62% / 40% 58% 42% 60%; }
-        .cd-piece img { aspect-ratio: 1; }
-        .cd-piece figcaption { padding: 0; border: 0; text-align: center; }
-        .cd-piece figcaption b { letter-spacing: 0; text-transform: none; font-family: var(--font-heading); font-size: 1.15rem; font-weight: 600; }
-        .cd-piece figcaption span { font-style: normal; font-size: 1rem; color: #594a42; }
-        .cd-end { background: #f3e9d6; }
-        .cd-bow { width: min(72%, 280px); padding: 0; border: 0; background: none; transform: none; box-shadow: none; }
-        .cd-bow img { aspect-ratio: 1; object-position: 50% 45%; border-radius: 52% 48% 38% 62% / 40% 58% 42% 60%; box-shadow: 0 0 0 5px #f3e9d6, 0 0 0 7px #c9a257; }
-        .cd-end__p { font-size: clamp(1.1rem, 1.6vw, 1.3rem); line-height: 1.6; }
-        .cd-end__welcome { font-weight: 500; font-size: clamp(1.9rem, 4vw, 3rem); line-height: 1.1; }
-        .cd-end__tag { font-style: italic; color: #86651a; }
-        .cd-door { border: 0; box-shadow: none; background: #faf5ec; padding: 1.4rem 1.5rem; }
-        .cd-door:nth-child(odd) { border-radius: 34px 22px 38px 24px; }
-        .cd-door:nth-child(even) { border-radius: 24px 38px 22px 34px; }
-        .cd-door b { font-size: 1.35rem; font-weight: 500; line-height: 1.15; }
-        .cd-door span { font-size: 1.05rem; line-height: 1.45; }
-        .cd-door--gold { background: #1e5d54; }
-        .cd-door--gold b { color: #faf5ec; }
-        .cd-door--gold span { color: #e6efe9; }
-        @media (max-width: 767px) {
-          .cd-act, .cd-gallery, .cd-worlds, .cd-cast, .cd-end { padding-top: 1.5rem !important; padding-bottom: 1.5rem !important; }
-          .cd-act--iii { padding-top: 3rem !important; }
-          .cd-gallery__wall { padding: 0.5rem 1.6rem 0.8rem; gap: 1.4rem; scroll-padding-left: 1.6rem; }
-          .cd-cast__grid { scroll-padding-left: 1.25rem; }
-          .cd-cast__grid > * { flex-basis: 78%; }
         }
 ` }} />
     </main>

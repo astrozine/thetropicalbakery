@@ -550,7 +550,7 @@ export default function Navigation() {
               display: 'inline-flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '1px',
             }}>
               <PersonIcon size={22} />
-              <span className="nav-login-label" {...ownProps} style={{ fontSize: '0.86rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.5px', whiteSpace: 'nowrap' }}>{shellText('Entrar', ownL)}</span>
+              <span {...ownProps} className={`nav-login-label ${ownProps.className ?? ''}`} style={{ fontSize: '0.86rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.5px', whiteSpace: 'nowrap' }}>{shellText('Entrar', ownL)}</span>
             </button>
           )}
           <ClubeModal open={loginOpen} onClose={closeLogin} />
@@ -558,8 +558,8 @@ export default function Navigation() {
           <div className="notranslate" translate="no" style={{ position: 'relative' }}>
             <button type="button" onClick={() => setPhoneLangOpen(o => !o)} aria-label={langLabel} aria-expanded={phoneLangOpen}
               style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#2a1a12', minWidth: '44px', minHeight: '44px', padding: 0, display: 'inline-flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '1px' }}>
-              <GlobeIcon size={20} />
-              <span style={{ fontSize: '0.86rem', fontWeight: 700, letterSpacing: '0.5px', whiteSpace: 'nowrap' }}>{LANG_FLAG[pageL !== 'pt' ? pageL : trL] ?? ''} {(pageL !== 'pt' ? pageL : trL).toUpperCase()}</span>
+              <span className="nav-globe" style={{ display: 'inline-flex' }}><GlobeIcon size={20} /></span>
+              <span className="nav-lang-code" style={{ fontSize: '0.86rem', fontWeight: 700, letterSpacing: '0.5px', whiteSpace: 'nowrap' }}>{LANG_FLAG[pageL !== 'pt' ? pageL : trL] ?? ''} {(pageL !== 'pt' ? pageL : trL).toUpperCase()}</span>
             </button>
             {phoneLangOpen && (
               <>

@@ -159,7 +159,11 @@
 
 /* ══ OFFER ══ */
 .se-sec--offer { background: radial-gradient(ellipse at 80% 0%, rgba(255, 79, 10, 0.25), transparent 55%), var(--se-jungle); color: #fff; scroll-margin-top: 70px; }
-.se-offer { display: grid; gap: 2rem; }
+/* minmax(0, 1fr) + min-width 0: with large phone text a grid column (and a fieldset) otherwise grows to its longest word and
+   the order panel runs off the screen (Andrew's phone, 2026-12-23). */
+.se-offer { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+.se-offer > *, .se-card__head > *, .se-form > *, .se-field > *, .se-booklang > *, .se-methods > *, .bc-badge > * { min-width: 0; }
+.se-card { overflow-wrap: break-word; }
 .se-stack { list-style: none; margin: 0 0 1.5rem; padding: 0; display: grid; gap: 0.7rem; }
 .se-stack li { display: grid; gap: 0.15rem; padding: 0.85rem 1rem 0.85rem 2.6rem; position: relative; border-radius: 12px; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.1); }
 .se-stack li::before { content: '✦'; position: absolute; left: 1rem; top: 0.85rem; color: var(--se-gold); }
@@ -180,12 +184,12 @@
 .se-card__price { font-family: var(--font-heading); font-weight: 800; font-size: 2.3rem; color: var(--se-orange); margin: 0; line-height: 1.1; }
 .se-card__usd { font-size: 0.95rem; color: #7a6458; margin: 0; }
 
-.se-form { display: grid; gap: 0.85rem; }
-.se-field { display: grid; gap: 0.3rem; font-size: 1rem; font-weight: 600; }
+.se-form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.85rem; }
+.se-field { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.3rem; font-size: 1rem; font-weight: 600; }
 .se-field em { font-weight: 400; font-style: normal; color: #8a7466; }
-.se-field input { min-height: 48px; padding: 0.7rem 0.9rem; border-radius: 12px; border: 1.5px solid #dcc6a3; background: #fff; font: inherit; font-size: 1rem; font-weight: 400; color: var(--se-cocoa); }
+.se-field input { width: 100%; min-height: 48px; padding: 0.7rem 0.9rem; border-radius: 12px; border: 1.5px solid #dcc6a3; background: #fff; font: inherit; font-size: 1rem; font-weight: 400; color: var(--se-cocoa); }
 .se-field input:focus { outline: 3px solid rgba(255, 79, 10, 0.25); border-color: var(--se-orange); }
-.se-methods { border: 0; margin: 0.2rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(92px, 1fr)); gap: 0.5rem; }
+.se-methods { border: 0; margin: 0.2rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 6.4rem), 1fr)); gap: 0.5rem; }
 .se-methods legend { font-size: 1rem; font-weight: 600; margin-bottom: 0.4rem; padding: 0; }
 .se-method { position: relative; display: grid; gap: 0.1rem; min-height: 56px; padding: 0.6rem 0.7rem; border: 1.5px solid #dcc6a3; border-radius: 12px; background: #fff; cursor: pointer; }
 .se-method input { position: absolute; opacity: 0; pointer-events: none; }
@@ -333,9 +337,9 @@
 .se-english--good { background: #eefbf1; border-color: #27b35a; color: #14391f; }
 .se-english--good.se-english--compact { background: rgba(39, 179, 90, 0.18); border-color: rgba(120, 230, 150, 0.7); color: #c8f5d4; }
 .se-hero__ticks .se-hero__en { color: #c8f5d4; }
-.se-booklang { border: 0; margin: 0.2rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.5rem; }
+.se-booklang { border: 0; margin: 0.2rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.2rem), 1fr)); gap: 0.5rem; }
 .se-booklang legend { font-size: 1rem; font-weight: 600; margin-bottom: 0.4rem; padding: 0; }
-.se-booklang label { position: relative; display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 0.5rem 0.6rem; border: 1.5px solid #dcc6a3; border-radius: 12px; background: #fff; cursor: pointer; font-weight: 700; font-size: 1rem; text-align: center; }
+.se-booklang label { position: relative; display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 0.5rem 0.3rem; border: 1.5px solid #dcc6a3; border-radius: 12px; background: #fff; cursor: pointer; font-weight: 700; font-size: 1rem; text-align: center; }
 .se-booklang input { position: absolute; opacity: 0; pointer-events: none; }
 .se-booklang label.is-on { border-color: var(--se-orange); background: #fff3ec; box-shadow: 0 0 0 2px rgba(255, 79, 10, 0.25); }
 .se-booklang label:focus-within { outline: 3px solid rgba(255, 79, 10, 0.3); }
@@ -343,7 +347,7 @@
 @media (min-width: 600px) { .se-booklang { grid-template-columns: repeat(4, 1fr); } }
 
 /* ══ R$ / US$: the wallet switch above the ways to pay (BookPay) ══ */
-.se-wallet { grid-template-columns: repeat(2, 1fr); }
+.se-wallet { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .se-wallet b { font-size: 1.05rem; }
 
 /* ══ CHOOSE YOUR EDITION: the PDF (best value) beside Kindle, paperback and hardcover on Amazon ══ */
@@ -437,10 +441,11 @@
 .se-amzrow { margin-top: 1.4rem; scroll-margin-top: 80px; }
 .se-amzrow__title { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 0.8rem; font-size: 0.975rem; color: rgba(255, 255, 255, 0.8); text-align: center; }
 .se-amzrow__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; }
+.se-amzrow__item > * { max-width: 100%; overflow-wrap: anywhere; }
 .se-amzrow__item { position: relative; display: grid; justify-items: center; gap: 0.2rem; padding: 0.9rem 0.4rem 0.7rem; border-radius: 14px; text-decoration: none; color: #fff; text-align: center; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.14); font-size: 0.975rem; min-height: 44px; }
 .se-amzrow__item:hover, .se-amzrow__item:focus-visible { border-color: rgba(212, 175, 55, 0.6); background: rgba(212, 175, 55, 0.12); }
 .se-amzrow__item .se-ed__cover { margin-bottom: 0.35rem; }
-.se-amzrow__item .se-ed__gift { top: -0.55rem; right: 50%; transform: translateX(50%); white-space: nowrap; font-size: 0.925rem; }
+.se-amzrow__item .se-ed__gift { top: -0.55rem; right: 0; white-space: nowrap; font-size: 0.925rem; }
 .se-amzrow__go { font-size: 0.925rem; color: #ffb547; font-weight: 700; }
 
 .se-final--calm { padding: 3.5rem 0; }
@@ -509,7 +514,7 @@
   .se-hero__lead { margin-bottom: 1.1rem; }
   .se-feature__makes { display: none; }
   .se-feature__kid { margin: 0.8rem 0 0; }
-  .se-booklang { grid-template-columns: repeat(3, 1fr); }
+  .se-booklang { grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.2rem), 1fr)); }
   .se-sec--calm { padding: 2.75rem 0; }
   .se-final--calm { padding: 2.75rem 0; }
 }
