@@ -10,7 +10,6 @@ import { courseIsShown, useShownCourses } from '@/lib/useShownCourses';
 import {
   WORKSHOP_GROUP_LINE, WORKSHOP_HOURS, WORKSHOP_PRICE_SHORT, WORKSHOP_START, workshopBreakLine,
 } from '@/lib/workshopDates';
-import GardenPlan, { GardenHero, GardenEdge, type GardenPhoto } from '@/components/garden/GardenPlan';
 import './courseCompact.css';
 
 /**
@@ -27,30 +26,45 @@ const endHour = `${parseInt(WORKSHOP_START, 10) + WORKSHOP_HOURS}h`;
 
 /* ------------------------------------------------------------------ hero: what, when, how long, book */
 /**
- * The course's own photo is the star: shown bright and big, with two smaller photos beside it
- * (Andrew, 2026-11-21: "those pages say nothing without those images"). All three are beds of one garden plan.
+ * The course's own photo is the star: shown bright and big, with two smaller photos tucked on its corners
+ * (Andrew, 2026-11-21: "those pages say nothing without those images"). A blurred, dark copy sits behind it
+ * only as atmosphere. Phone: photo first, then the words. Desktop: words left, photo right.
  */
-export function CompactHero({ eyebrow, title, tagline, photos, cta, onCta, secondary }: {
-  eyebrow: string; title: string; tagline: string; photos: GardenPhoto[];
+export function CompactHero({ eyebrow, title, tagline, image, floating = [], cta, onCta, secondary }: {
+  eyebrow: string; title: string; tagline: string; image: string; floating?: string[];
   cta: string; onCta: () => void; secondary?: { label: string; href: string };
 }) {
   // Read after the page is on screen, so the visitor's own date decides it (and the server's render matches).
   const [breakLine, setBreakLine] = useState('');
   useEffect(() => { setBreakLine(workshopBreakLine()); }, []);
   return (
-    <GardenHero kicker={eyebrow} title={title} text={tagline} desk="portraitDesk" phone="portraitPhone" photos={photos}>
-      <ul className="gh-facts">
-        <li>Todos os dias, {WORKSHOP_START} às {endHour}</li>
-        <li>{WORKSHOP_HOURS} horas</li>
-        <li>Itamambuca</li>
-        <li>{WORKSHOP_PRICE_SHORT}</li>
-      </ul>
-      <div className="gh-actions">
-        <button type="button" onClick={onCta} className="gd-btn gd-btn--gold">{cta}</button>
-        {secondary && <a href={secondary.href} className="gd-btn gd-btn--ghost">{secondary.label}</a>}
+    <section className="cx-hero">
+      <div className="cx-hero-bg" style={{ backgroundImage: bg(image, 750) }} aria-hidden />
+      <div className="cx-hero-grid">
+      <figure className="cx-hero-photo">
+        <img className="cx-hero-main" src={optimizedSrc(image, 1080)} alt={title} fetchPriority="high" />
+        {floating.slice(0, 2).map((src, i) => (
+          <img key={src} className={`cx-hero-float cx-hero-float-${i}`} src={optimizedSrc(src, 384)} alt="" aria-hidden />
+        ))}
+      </figure>
+      <div className="cx-hero-in">
+        <span className="cx-eyebrow">{eyebrow}</span>
+        <h1>{title}</h1>
+        <p className="cx-hero-tag">{tagline}</p>
+        <ul className="cx-facts">
+          <li className="cx-fact-main">Todos os dias · {WORKSHOP_START} às {endHour}</li>
+          <li>{WORKSHOP_HOURS} horas</li>
+          <li>Itamambuca</li>
+          <li>{WORKSHOP_PRICE_SHORT}</li>
+        </ul>
+        <div className="cx-hero-actions">
+          <button type="button" onClick={onCta} className="cx-btn cx-btn-gold">{cta}</button>
+          {secondary && <a href={secondary.href} className="cx-btn cx-btn-ghost">{secondary.label}</a>}
+        </div>
+        {breakLine && <p className="cx-hero-note">{breakLine}</p>}
       </div>
-      {breakLine && <p className="gh-note">{breakLine}</p>}
-    </GardenHero>
+      </div>
+    </section>
   );
 }
 
@@ -99,8 +113,6 @@ function Trick({ t }: { t: MagicTrick }) {
 
 export function CompactMagic({ tricks, text }: { tricks: MagicTrick[]; text: string }) {
   return (
-    <>
-    <GardenEdge from="#faf5ec" band="#ee8c9c" to="#1e5d54" shape="b" />
     <section className="cx-magic" id="magia">
       <div className="cx-wrap">
         <span className="cx-eyebrow">O segredo da casa</span>
@@ -109,8 +121,6 @@ export function CompactMagic({ tricks, text }: { tricks: MagicTrick[]; text: str
         <div className="cx-rail">{tricks.map(t => <Trick key={t.craving} t={t} />)}</div>
       </div>
     </section>
-    <GardenEdge from="#1e5d54" band="#e2b04a" to="#faf5ec" shape="c" />
-    </>
   );
 }
 
@@ -176,27 +186,15 @@ export function PhotoRow({ images }: { images: string[] }) {
 }
 
 /* ------------------------------------------------------------------ last call */
-const CTA_PHOTOS: GardenPhoto[] = [
-  { src: '/menu-items/Screenshot_20260415_110305_Gallery.jpg', alt: '' },
-  { src: '/menu-items/20260620_163438.jpg', alt: '' },
-  { src: '/menu-items/Screenshot_20260708_144013_Gallery.jpg', alt: '' },
-];
-
-export function CompactCTA({ title, text, cta, onCta, from = '#faf5ec' }: { title: string; text: string; cta: string; onCta: () => void; from?: string }) {
+export function CompactCTA({ title, text, cta, onCta }: { title: string; text: string; cta: string; onCta: () => void }) {
   return (
-    <>
-    <GardenEdge from={from} band="#ee8c9c" to="#2a1a12" shape="a" />
     <section className="cx-cta">
-      <div className="cx-wrap cx-cta-grid">
-        <div>
-          <h2 className="gd-h2 gd-h2--light">{title}</h2>
-          <p className="gd-lead gd-lead--light">{text}</p>
-          <button type="button" onClick={onCta} className="gd-btn gd-btn--gold">{cta}</button>
-        </div>
-        <GardenPlan plan="bandPhone" photos={CTA_PHOTOS} />
+      <div className="cx-wrap">
+        <h2 className="cx-h2">{title}</h2>
+        <p className="cx-p">{text}</p>
+        <button type="button" onClick={onCta} className="cx-btn cx-btn-gold">{cta}</button>
       </div>
     </section>
-    </>
   );
 }
 
@@ -206,8 +204,6 @@ export function OtherCourseRows({ currentSlug }: { currentSlug: string }) {
   const others = COURSE_CONTENT.filter(c => c.slug !== currentSlug && courseIsShown(shown, c.slug));
   if (others.length === 0) return null;
   return (
-    <>
-    <GardenEdge from="#2a1a12" band="#1e5d54" to="#faf5ec" shape="c" />
     <section className="cx-sec">
       <div className="cx-wrap">
         <h2 className="cx-h2">Outros cursos</h2>
@@ -222,6 +218,5 @@ export function OtherCourseRows({ currentSlug }: { currentSlug: string }) {
         </div>
       </div>
     </section>
-    </>
   );
 }

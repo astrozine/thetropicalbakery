@@ -10,7 +10,6 @@ import { WORKSHOP_PRICE_SHORT, WORKSHOP_START, WORKSHOP_WHEN_LONG, workshopBreak
 import {
   CompactCTA, CompactHero, CompactMagic, FaqFolds, PathsFold, PriceCard, PromiseStrip, RainFold, RetreatFold,
 } from '@/components/courses/CourseCompact';
-import { GardenEnd } from '@/components/garden/GardenPlan';
 import SpEventCard from '@/components/sp/SpEventCard';
 import { SP_WORKSHOP_ON } from '@/lib/spWorkshop';
 
@@ -60,11 +59,8 @@ export default function CursosDesktop() {
         eyebrow="Cursos com a Chef Dolly"
         title="Aprenda a fazer o doce que faz bem"
         tagline="Uma tarde na cozinha tropical da Dolly, a poucos passos do mar. Você põe a mão na massa e leva as receitas."
-        photos={[
-          { src: '/dolly/dolly-tray.jpg', alt: 'Chef Dolly com uma tábua de doces', pos: '50% 60%', w: 1080 },
-          { src: '/menu-items/20250914_132214.jpg', alt: 'Fatia coberta de pistache' },
-          { src: '/menu-items/Screenshot_20260518_122444_Gallery.jpg', alt: 'Taças de creme com morango' },
-        ]}
+        image="/assets/surfers_retreat_treats_1789884582282.jpg"
+        floating={['/menu-items/20250914_132214.jpg', '/menu-items/Screenshot_20260518_122444_Gallery.jpg']}
         cta="Agendar minha aula"
         onCta={() => book('Cursos')}
         secondary={{ label: 'Ver os cursos ↓', href: '#cursos-list' }}
@@ -75,8 +71,8 @@ export default function CursosDesktop() {
       {/* The courses */}
       <section id="cursos-list" className="cx-sec">
         <div className="cx-wrap">
-          <p className="gd-kicker">Escolha o seu</p>
-          <h2 className="gd-h2">Os cursos</h2>
+          <span className="cx-eyebrow">Escolha o seu</span>
+          <h2 className="cx-h2">Os cursos</h2>
           {courses === null ? (
             <p className="cx-p">Carregando cursos…</p>
           ) : list.length === 0 ? (
@@ -141,8 +137,6 @@ export default function CursosDesktop() {
           onCta={() => book('Cursos')}
         />
       </div>
-
-      <GardenEnd from="#2a1a12" to="#faf5ec" band="#1e5d54" shape="b" />
 
       <CrmRegistrationModal
         isOpen={!!enquiry}

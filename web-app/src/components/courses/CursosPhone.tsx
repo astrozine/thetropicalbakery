@@ -7,10 +7,9 @@ import { COURSE_CONTENT, PRICE_FAQ } from '@/lib/courseContent';
 import { courseIsShown, useShownCourses } from '@/lib/useShownCourses';
 import {
   WORKSHOP_BREAK, WORKSHOP_HOURS, WORKSHOP_MAX_GUESTS, WORKSHOP_MIN_GUESTS, WORKSHOP_PRICE_BRL, WORKSHOP_START,
-  WORKSHOP_WHEN_LONG, todayIso, workshopBreakLine,
+  WORKSHOP_WHEN_LONG, todayIso,
 } from '@/lib/workshopDates';
 import './courseApp.css';
-import GardenPlan from '@/components/garden/GardenPlan';
 import SpEventCard from '@/components/sp/SpEventCard';
 import { SP_WORKSHOP_ON } from '@/lib/spWorkshop';
 
@@ -18,13 +17,6 @@ import { SP_WORKSHOP_ON } from '@/lib/spWorkshop';
  * /cursos (2026-12-04, app-like): one job, pick your class. The facts once, three cards, and each card opens that
  * course's tap-through booking (CourseFlow.tsx). Courses hidden in Admin › Cursos stay hidden here.
  */
-
-// A low border of real treats, so the three classes stay close to the top of the screen.
-const HERO = [
-  { src: '/menu-items/20250914_132214.jpg', alt: 'Fatia coberta de pistache' },
-  { src: '/dolly/dolly-face.jpg', alt: 'Chef Dolly' },
-  { src: '/menu-items/Screenshot_20260415_110305_Gallery.jpg', alt: 'Doces com creme rosa de pitaya' },
-];
 
 const END_HOUR = `${parseInt(WORKSHOP_START, 10) + WORKSHOP_HOURS}h`;
 
@@ -39,30 +31,21 @@ export default function CursosPhone() {
   const shown = useShownCourses();
   const courses = COURSE_CONTENT.filter(c => courseIsShown(shown, c.slug));
   const [lastDay, setLastDay] = useState('');
-  const [away, setAway] = useState('');
   useEffect(() => {
     if (WORKSHOP_BREAK && todayIso() <= WORKSHOP_BREAK.lastDayBefore) {
       const [, m, d] = WORKSHOP_BREAK.lastDayBefore.split('-');
       setLastDay(`${Number(d)}/${Number(m)}`);
-    } else {
-      setAway(workshopBreakLine());
     }
   }, []);
 
   return (
     <main className="ca-page">
-      <header className="ca-top">
-        <GardenPlan plan="bandPhone" photos={HERO} className="gp--draw" eager />
-        <div>
-          <p className="gd-kicker gd-kicker--light">Confeitaria vegana com a Chef Dolly</p>
-          <h1 className="ca-h1">Escolha a sua aula</h1>
-        </div>
-      </header>
-      <div className="bm-calcadao" aria-hidden="true" />
       <section className="ca-screen">
         {SP_WORKSHOP_ON && <div style={{ marginBottom: '1.1rem' }}><SpEventCard /></div>}
+        <span className="ca-label">Aulas de confeitaria vegana com a Chef Dolly</span>
+        <h1 className="ca-h1">Escolha a sua aula</h1>
         <dl className="ca-facts">
-          <div><dt>Quando</dt><dd>Todos os dias, {WORKSHOP_START} às {END_HOUR}{lastDay && <small>Última aula do ano: {lastDay}</small>}{away && <small>{away}</small>}</dd></div>
+          <div><dt>Quando</dt><dd>Todos os dias, {WORKSHOP_START} às {END_HOUR}{lastDay && <small>Última aula do ano: {lastDay}</small>}</dd></div>
           <div><dt>Preço</dt><dd>R$ {WORKSHOP_PRICE_BRL} por pessoa<small>Grupos de {WORKSHOP_MIN_GUESTS} a {WORKSHOP_MAX_GUESTS} pessoas</small></dd></div>
           <div><dt>Onde</dt><dd>Itamambuca, Ubatuba</dd></div>
         </dl>

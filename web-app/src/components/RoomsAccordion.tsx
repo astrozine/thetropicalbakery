@@ -149,13 +149,6 @@ const ROOM_CSS = `
   .room-open .room-head{display:flex;align-items:center}
 }
 .room-cap,.room-cap-inline{white-space:nowrap}
-/* Burle Marx garden look (2026-12-23): each room is a flat bed with its own corners. */
-.room-card{overflow:hidden;border-radius:44px 26px 48px 30px}
-.room-card:nth-of-type(even){border-radius:28px 48px 26px 44px}
-.room-title{font-weight:500;font-size:clamp(1.4rem,2.6vw,1.9rem);line-height:1.1}
-.room-cap,.room-cap-inline{letter-spacing:0.02em;text-transform:none;font-size:1rem;font-weight:600}
-.room-cap-inline{background:none;padding:0;color:#86651a}
-@media (min-width:641px){.room-tag{font-size:1.05rem;color:#594a42}.room-thumb{width:260px;height:180px;border-radius:32px 20px 36px 22px}.room-plus{width:48px;height:48px}}
 `;
 
 export default function RoomsAccordion({ onInquire, locale = 'pt' }: Props) {
@@ -178,12 +171,12 @@ export default function RoomsAccordion({ onInquire, locale = 'pt' }: Props) {
   }, []);
 
   return (
-    <div style={{ display: 'grid', gap: '1rem' }}>
+    <div style={{ maxWidth: '1000px', margin: '0 auto', display: 'grid', gap: '1rem' }}>
       <style>{ROOM_CSS}</style>
       {rooms.map(room => {
         const open = openId === room.id;
         return (
-          <div key={room.id} className={open ? 'room-card room-open' : 'room-card'} style={{ background: '#f3e9d6', boxShadow: open ? '0 0 0 2px #c9a257' : 'none', transition: 'box-shadow 0.3s' }}>
+          <div key={room.id} className={open ? 'room-card room-open' : 'room-card'} style={{ background: '#fff', border: open ? '1px solid #c9a257' : '1px solid #e8e1d7', borderRadius: '20px', overflow: 'hidden', boxShadow: open ? '0 16px 40px rgba(42,26,18,0.12)' : '0 4px 14px rgba(42,26,18,0.05)', transition: 'box-shadow 0.3s, border-color 0.3s' }}>
             <button
               type="button"
               onClick={() => setOpenId(open ? null : room.id)}

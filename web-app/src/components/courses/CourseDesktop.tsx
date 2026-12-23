@@ -8,7 +8,6 @@ import { PRICE_FAQ, courseBySlug } from '@/lib/courseContent';
 import {
   CompactCTA, CompactHero, FaqFolds, Fold, OtherCourseRows, PathsFold, PriceCard, RainFold, RetreatFold,
 } from '@/components/courses/CourseCompact';
-import { GardenEdge } from '@/components/garden/GardenPlan';
 
 /**
  * One course page, compact (2026-11-15): the hero says what, when and how long; then the short story with what
@@ -27,7 +26,8 @@ export default function CourseDesktop({ slug }: { slug: string }) {
         eyebrow="Curso com a Chef Dolly"
         title={c.title}
         tagline={c.tagline}
-        photos={[{ src: c.heroImage, alt: c.title, w: 1080 }, ...c.floating.slice(0, 2).map(src => ({ src, alt: '' }))]}
+        image={c.heroImage}
+        floating={c.floating}
         cta={c.cta}
         onCta={() => book()}
       />
@@ -61,7 +61,6 @@ export default function CourseDesktop({ slug }: { slug: string }) {
 
       {/* Andrew, 2026-12-04: the page was too long. Everything after the story and the price now waits behind one
           tap each, and the page ends on the booking button. */}
-      <GardenEdge from="#faf5ec" band="#e2b04a" to="#f3e9d6" shape="b" />
       <section className="cx-sec cx-sec-soft">
         <div className="cx-wrap">
           <span className="cx-eyebrow">Toque para abrir</span>
@@ -88,7 +87,6 @@ export default function CourseDesktop({ slug }: { slug: string }) {
       </section>
 
       <CompactCTA
-        from="#f3e9d6"
         title="Escolha o seu dia"
         text="Escolha a data no formulário. A Dolly responde pelo WhatsApp para confirmar."
         cta={c.cta}

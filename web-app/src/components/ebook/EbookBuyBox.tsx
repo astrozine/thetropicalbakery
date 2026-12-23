@@ -139,7 +139,7 @@ export default function EbookBuyBox({ lang = 'en', translated = false, offer }: 
       {error && <p className="se-error" role="alert">{error}</p>}
 
       <button type="submit" className="se-btn se-btn--primary se-btn--big" disabled={busy}>
-        {busy ? f.busy : fill(f.submit, { price })}
+        {busy ? f.busy : fill(f.submit, { price: price.replace(' ', '\u00a0') })}
       </button>
       <p className="se-form__fine">{f.fine}</p>
     </form>
