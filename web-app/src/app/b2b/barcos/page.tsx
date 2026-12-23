@@ -1,7 +1,7 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import B2BPageLayout from '@/components/B2BPageLayout';
-import { BoatCopy, BoatDetails, BoatForWho, BoatHeroExtra } from '@/components/BoatPartnerSections';
+import { BoatCopy, BoatDetails, BoatForWho } from '@/components/BoatPartnerSections';
 
 // Still to confirm with Andrew: the R$ 249 price, the 10–15% commission and the 48 h notice.
 // The English page (/en/b2b/boats) repeats these numbers; change both.
@@ -15,9 +15,9 @@ export const metadata: Metadata = {
 const copy: BoatCopy = {
   forWhoTitle: 'Para quem é',
   forWho: [
-    { icon: '⛵', text: 'Empresas de charter e aluguel de lanchas e veleiros' },
-    { icon: '⚓', text: 'Marinas e seus proprietários de barcos' },
-    { icon: '🧭', text: 'Agências que vendem passeios privativos' },
+    'Empresas de charter e aluguel de lanchas e veleiros',
+    'Marinas e seus proprietários de barcos',
+    'Agências que vendem passeios privativos',
   ],
   whyTitle: 'Por que vale a pena',
   why: [
@@ -53,8 +53,6 @@ export default function BarcosPage() {
       title="Um presente a bordo que seus clientes vão lembrar"
       intro="Doces finos da chef belga Dolly Van Dam, 100% vegetais e sem trigo, entregues no píer antes da saída, numa caixa kraft de presente."
       heroScene="/assets/boat_deck_box.jpg"
-      heroPortrait
-      heroExtra={<BoatHeroExtra c={copy} />}
       heroTreats={['/box1.jpg', '/box2.jpg']}
       regionNote="Ubatuba (Saco da Ribeira) e Paraty"
       applyCta="Quero ser parceiro"
@@ -62,26 +60,24 @@ export default function BarcosPage() {
       beforeOptions={<BoatForWho c={copy} />}
       options={[
         {
-          icon: '🎁',
           title: 'Kit a Bordo',
           description: 'Uma caixa com 8 doces da semana, embalada como presente e entregue no píer numa caixa térmica com gelo: a bordo, fica no cooler até a hora de servir. Perfeito para aniversários, pedidos de casamento, lua de mel e grupos especiais.',
-          note: 'Valor sugerido ao cliente: a partir de R$ 249',
+          note: 'Valor sugerido ao cliente: a partir de R$\u00a0249',
         },
         {
-          icon: '🌙',
           title: 'Boas-vindas para viagens de vários dias',
           description: 'Caixas para charters com pernoite, entregues congeladas na marina antes da partida. No freezer de bordo duram a viagem toda; a tripulação tira uns 10 minutos antes de servir.',
         },
         {
-          icon: '🥂',
           title: 'Celebrações a bordo',
           description: 'Mesas de sobremesa e encomendas maiores para eventos no barco ou na marina.',
           link: { href: '/menu', label: 'Ver o Menu de Eventos' },
         },
       ]}
-      whyChooseUs={[]}
+      whyHeading={copy.whyTitle}
+      whyChooseUs={copy.why}
       whatsappHref="https://wa.me/5511932119196?text=Ol%C3%A1%2C%20tenho%20interesse%20em%20uma%20parceria%20para%20Barcos%20e%20Marinas!"
-      galleryImages={['/box1.jpg', '/box2.jpg', '/box3.jpg', '/box4.jpg', '/menu-items/1000215018.jpg', '/menu-items/20250914_132214.jpg']}
+      galleryImages={['/box3.jpg', '/menu-items/1000215018.jpg', '/menu-items/20250914_132214.jpg', '/box4.jpg']}
     >
       <BoatDetails c={copy} />
     </B2BPageLayout>

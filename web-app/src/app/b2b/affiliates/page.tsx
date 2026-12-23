@@ -13,17 +13,14 @@ export default function AffiliatesPage() {
       optionsHeading="Como Funciona"
       options={[
         {
-          icon: '🔗',
           title: 'Seu Código Exclusivo',
           description: 'Você recebe um código ou link próprio para compartilhar com restaurantes, clientes, eventos ou seus seguidores.',
         },
         {
-          icon: '💰',
           title: 'Comissão por Caixa Vendida',
           description: 'Cada venda feita através do seu código gera uma comissão para você. Fale com a gente pelo WhatsApp para conhecer os valores atuais.',
         },
         {
-          icon: '🎁',
           title: 'Descontos para Quem Você Indica',
           description: 'Seu código também dá desconto especial para quem compra através dele — todo mundo sai ganhando.',
         },

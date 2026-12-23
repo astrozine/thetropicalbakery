@@ -2,8 +2,8 @@
 
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { optimizedSrc } from '@/lib/thumbs';
 import { COACHING_COPY, COACHING_PRICES, type CoachingLang, type CoachingScreen } from '@/lib/coachingCopy';
+import GardenPlan, { GardenEdge, GardenEnd, GardenHero } from '@/components/garden/GardenPlan';
 import { BookCall, LangSwitch, PHOTOS, PILLAR_TONES, Price, ServingIdeas, STAY_HREF, WaButton } from './coachingParts';
 
 /**
@@ -34,7 +34,6 @@ function NextCue({ to, next, names, light }: { to: CoachingScreen; next: string;
     </a>
   );
 }
-const BEDS = ['bm-bed-c', 'bm-bed-a', 'bm-bed-b', 'bm-bed-d'];
 
 export default function CoachingDesktop({ lang }: { lang: CoachingLang }) {
   const t = COACHING_COPY[lang];
@@ -50,23 +49,20 @@ export default function CoachingDesktop({ lang }: { lang: CoachingLang }) {
   return (
     <div className="cc-d">
       <BookCall className={`cc-sticky${sticky ? ' is-on' : ''}`} where="botão fixo" lang={lang} label={t.cta.short} />
-      {/* ── 1. Hero: the promise on the left, Dolly in a gold-ringed garden bed on the right ── */}
-      <section className="cc-hero">
-        <div className="cc-hero__bed" aria-hidden />
-        <div className="cc-wrap cc-hero__grid">
-          <div className="cc-hero__text">
-            <LangSwitch lang={lang} label={t.ui.langLabel} dark />
-            <p className="cc-kicker cc-kicker--gold">{t.hero.brand}</p>
-            <h1 className="cc-hero__title">{t.hero.title}</h1>
-            <p className="cc-hero__sub">{t.hero.sub}</p>
-            <BookCall className="cc-btn cc-btn--gold" where="topo" lang={lang} label={t.cta.label} />
-            <p className="cc-hero__note">{t.cta.note} · {t.cta.gift}</p>
-          </div>
-          <figure className="cc-hero__fig">
-            <img className="bm-bed-c" src={optimizedSrc(PHOTOS.hero, 640)} alt={t.hero.dollyAlt} width={1000} height={1333} fetchPriority="high" />
-          </figure>
-        </div>
-      </section>
+      {/* ── 1. Hero: the promise on the left, Dolly in the big bed of a garden with two of her treats ── */}
+      <GardenHero
+        top={<LangSwitch lang={lang} label={t.ui.langLabel} dark />}
+        kicker={t.hero.brand} title={t.hero.title} text={t.hero.sub}
+        desk="portraitDesk" phone="portraitPhone"
+        photos={[
+          { src: PHOTOS.hero, alt: t.hero.dollyAlt, w: 1080 },
+          { src: PHOTOS.taste[3], alt: t.taste.alts[3] },
+          { src: PHOTOS.taste[0], alt: t.taste.alts[0] },
+        ]}
+      >
+        <div className="gh-actions"><BookCall className="gd-btn gd-btn--gold" where="topo" lang={lang} label={t.cta.label} /></div>
+        <p className="gh-note">{t.cta.note} · {t.cta.gift}</p>
+      </GardenHero>
 
       {/* ── 2. Four signposts: who, what, how, why Dolly; then the chapters as jump links ── */}
       <section className="cc-signs">
@@ -93,8 +89,8 @@ export default function CoachingDesktop({ lang }: { lang: CoachingLang }) {
         <div className="cc-wrap"><NextCue to="reset" next={t.ui.next} names={n} /></div>
       </section>
 
-      {/* ── 4. The Reset: teal band under the Copacabana wave, the gains on a linen card ── */}
-      <div className="bm-calcadao bm-calcadao--gold" aria-hidden />
+      {/* ── 4. The Reset: teal ground behind a winding border, the gains on a linen card ── */}
+      <GardenEdge from="#faf5ec" band="#ee8c9c" to="#1e5d54" shape="a" />
       <section id="cc-reset" className="cc-sec cc-reset">
         <div className="cc-wrap cc-reset__grid">
           <div>
@@ -113,15 +109,16 @@ export default function CoachingDesktop({ lang }: { lang: CoachingLang }) {
         <div className="cc-wrap"><NextCue to="method" next={t.ui.next} names={n} light /></div>
       </section>
 
+      <GardenEdge from="#1e5d54" band="#e2b04a" to="#faf5ec" shape="c" />
       {/* ── 5. The method: four colour beds, one per pillar ── */}
       <section id="cc-method" className="cc-sec cc-method">
         <div className="cc-wrap">
           <Label s="method" names={n} center />
           <h2 className="cc-h2 cc-center">{t.method.title}</h2>
           <ol className="cc-beds">
-            {t.method.pillars.map((p, n) => (
-              <li key={p.name} className={`cc-bed cc-tone--${PILLAR_TONES[n]}`}>
-                <div className="cc-bed__head"><i>{n + 1}</i><b>{p.name}</b></div>
+            {t.method.pillars.map((p, k) => (
+              <li key={p.name} className={`cc-bed cc-tone--${PILLAR_TONES[k]}`}>
+                <div className="cc-bed__head"><i>{k + 1}</i><b>{p.name}</b></div>
                 <p className="cc-bed__line">{p.line}</p>
                 <p className="cc-bed__text">{p.text}</p>
               </li>
@@ -131,6 +128,7 @@ export default function CoachingDesktop({ lang }: { lang: CoachingLang }) {
         </div>
       </section>
 
+      <GardenEdge from="#faf5ec" band="#ee8c9c" to="#f3e9d6" shape="b" />
       {/* ── 6. A taste: Dolly's real treats in garden beds, and a day on the plate as a timeline ── */}
       <section id="cc-taste" className="cc-sec cc-taste">
         <div className="cc-wrap">
@@ -141,11 +139,7 @@ export default function CoachingDesktop({ lang }: { lang: CoachingLang }) {
             </div>
             <p className="cc-taste__intro">{t.taste.intro}</p>
           </div>
-          <div className="cc-garden">
-            {PHOTOS.taste.map((src, n) => (
-              <img key={src} className={`${BEDS[n]} bm-ring`} src={optimizedSrc(src, 640)} alt={t.taste.alts[n]} width={1000} height={1333} loading="lazy" />
-            ))}
-          </div>
+          <GardenPlan plan="quadDesk" className="cc-garden" photos={PHOTOS.taste.map((src, k) => ({ src, alt: t.taste.alts[k] }))} />
           <ServingIdeas {...t.taste.serving} />
           <h3 className="cc-h3 cc-center">{t.taste.dayTitle}</h3>
           <ol className="cc-timeline">
@@ -156,12 +150,11 @@ export default function CoachingDesktop({ lang }: { lang: CoachingLang }) {
         </div>
       </section>
 
+      <GardenEdge from="#f3e9d6" band="#1e5d54" to="#faf5ec" shape="a" />
       {/* ── 7. Meet Dolly: portrait bed on the left, her words on the right ── */}
       <section id="cc-dolly" className="cc-sec cc-dolly">
         <div className="cc-wrap cc-dolly__grid">
-          <figure className="cc-dolly__fig">
-            <img className="bm-bed-a bm-ring" src={optimizedSrc(PHOTOS.portrait, 640)} alt={t.dolly.photoAlt} width={1200} height={1600} loading="lazy" />
-          </figure>
+          <GardenPlan plan="photoRight" photos={[{ src: PHOTOS.portrait, alt: t.dolly.photoAlt, w: 1080 }]} />
           <div>
             <Label s="dolly" names={n} />
             <h2 className="cc-h2">{t.dolly.title}</h2>
@@ -174,6 +167,7 @@ export default function CoachingDesktop({ lang }: { lang: CoachingLang }) {
         <div className="cc-wrap"><NextCue to="options" next={t.ui.next} names={n} /></div>
       </section>
 
+      <GardenEdge from="#faf5ec" band="#e2b04a" to="#f3e9d6" shape="c" />
       {/* ── 8. The two plans, the optional 14-day extra underneath ── */}
       <section id="cc-options" className="cc-sec cc-options">
         {/* Older addresses (site menu, Recipe Journal, e-mails): #valores and #conversa land on the prices. */}
@@ -226,7 +220,7 @@ export default function CoachingDesktop({ lang }: { lang: CoachingLang }) {
           </p>
         </div>
       </section>
-
+      <GardenEnd from="#f3e9d6" />
     </div>
   );
 }

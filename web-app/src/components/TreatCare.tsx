@@ -2,6 +2,8 @@ import React from 'react';
 import Link from 'next/link';
 import { CARE_EN, CARE_PATH, CARE_PATH_EN, CARE_PT, CareStep, KITCHEN_FACTS_EN } from '@/lib/treatCare';
 import { KitchenFacts } from '@/components/TreatInfo';
+import { GardenEdge, GardenEnd, GardenHero } from '@/components/garden/GardenPlan';
+import './partners.css';
 
 /**
  * How to keep and serve the treats (wording in src/lib/treatCare.ts).
@@ -9,67 +11,61 @@ import { KitchenFacts } from '@/components/TreatInfo';
  * - <TreatCareCard />: the short version beside the box contents, on /assinatura and in Minha Conta.
  */
 
-const brown = '#2a1a12';
 const body = '#594a42';
-const gold = '#a8843f';
+const gold = '#86651a';
 
-function Steps({ steps }: { steps: CareStep[] }) {
+/** One group of steps: its name on the left, the steps ruled in gold on the right. */
+function Steps({ title, steps }: { title: string; steps: CareStep[] }) {
   return (
-    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 230px), 1fr))', gap: '0.85rem' }}>
-      {steps.map(s => (
-        <div key={s.title} style={{ background: '#fff', border: '1px solid #e8e1d7', borderRadius: '18px', padding: '1.1rem 1.2rem', boxShadow: '0 4px 14px rgba(42,26,18,0.05)' }}>
-          <div aria-hidden style={{ fontSize: '1.6rem', marginBottom: '0.4rem' }}>{s.emoji}</div>
-          <h3 style={{ fontFamily: 'var(--font-heading)', fontSize: '1.15rem', color: brown, lineHeight: 1.25, marginBottom: '0.35rem' }}>{s.title}</h3>
-          <p style={{ color: body, lineHeight: 1.65, fontSize: '1rem', margin: 0 }}>{s.text}</p>
-        </div>
-      ))}
+    <div className="pt-wrap pt-split">
+      <h2 className="gd-h2">{title}</h2>
+      <ul className="pt-rows">
+        {steps.map(s => <li key={s.title} style={{ display: 'block' }}><b style={{ display: 'block', marginBottom: '0.3rem' }}>{s.title}</b>{s.text}</li>)}
+      </ul>
     </div>
   );
 }
 
-const h2: React.CSSProperties = { fontFamily: 'var(--font-heading)', fontSize: 'clamp(1.5rem, 4vw, 2.1rem)', color: brown, margin: '2.5rem 0 1rem' };
+const PHOTOS = [
+  { src: '/box1.jpg', w: 750 as const },
+  { src: '/menu-items/20250914_132214.jpg', w: 750 as const },
+  { src: '/b2b-hero/treat-8.jpg', w: 750 as const },
+];
 
 export function TreatCarePage({ locale = 'pt' }: { locale?: 'pt' | 'en' }) {
-  const c = locale === 'en' ? CARE_EN : CARE_PT;
+  const en = locale === 'en';
+  const c = en ? CARE_EN : CARE_PT;
   return (
-    <main style={{ minHeight: '100vh', paddingTop: 'clamp(6rem, 14vw, 8rem)', paddingBottom: '5rem', background: 'var(--color-background)' }}>
-      <div style={{ maxWidth: '880px', margin: '0 auto', padding: '0 1rem' }}>
-        <div style={{ textAlign: 'center', marginBottom: '1.5rem' }}>
-          <span style={{ color: gold, letterSpacing: '3px', textTransform: 'uppercase', fontSize: '0.94rem', fontWeight: 700, display: 'block', marginBottom: '0.8rem' }}>{c.eyebrow}</span>
-          <h1 style={{ fontFamily: 'var(--font-heading)', fontSize: 'clamp(2rem, 6vw, 3.2rem)', color: brown, lineHeight: 1.1, marginBottom: '1rem' }}>{c.title}</h1>
-          <p style={{ color: body, lineHeight: 1.8, maxWidth: '600px', margin: '0 auto' }}>{c.intro}</p>
+    <main className="pt">
+      <GardenHero kicker={c.eyebrow} title={c.title} text={c.intro} desk="portraitDesk" phone="bandPhone"
+        photos={PHOTOS.map(p => ({ ...p, alt: en ? "Dolly's treats" : 'Doces da Dolly' }))} />
+      <section className="pt-sec"><Steps title={c.storeTitle} steps={c.store} /></section>
+      <GardenEdge from="#faf5ec" band="#ee8c9c" to="#f3e9d6" shape="a" />
+      <section className="pt-sec pt-sec--sand"><Steps title={c.serveTitle} steps={c.serve} /></section>
+      <GardenEdge from="#f3e9d6" band="#e2b04a" to="#faf5ec" shape="c" />
+      <section className="pt-sec">
+        <div className="pt-wrap pt-split">
+          <h2 className="gd-h2">{c.ingredientsTitle}</h2>
+          <div>
+            {en ? (
+              <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: '0.7rem' }}>
+                {KITCHEN_FACTS_EN.map(f => (
+                  <li key={f.text} style={{ display: 'flex', gap: '0.55rem', alignItems: 'baseline', color: body, fontSize: '1.06rem', lineHeight: 1.6 }}>
+                    <span aria-hidden style={{ flexShrink: 0 }}>{f.emoji}</span><span>{f.text}</span>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <KitchenFacts style={{ fontSize: '1.06rem' }} />
+            )}
+            <p style={{ margin: '2rem 0 1rem', fontFamily: 'var(--font-heading)', fontStyle: 'italic', color: '#1e5d54', fontSize: '1.5rem', lineHeight: 1.35 }}>{c.closing}</p>
+            <Link href={en ? CARE_PATH : CARE_PATH_EN} style={{ display: 'inline-flex', alignItems: 'center', minHeight: '44px', color: gold, fontWeight: 600, textDecoration: 'underline', textUnderlineOffset: '5px' }}>
+              {en ? 'Ler em português' : 'Read in English'}
+            </Link>
+          </div>
         </div>
-
-        <h2 data-sign="❄️" style={h2}>{c.storeTitle}</h2>
-        <Steps steps={c.store} />
-
-        <h2 data-sign="🍽️" style={h2}>{c.serveTitle}</h2>
-        <Steps steps={c.serve} />
-
-        <h2 data-sign="🌿" style={h2}>{c.ingredientsTitle}</h2>
-        <div style={{ background: '#fbf6ee', border: '1px dashed #d8c7ad', borderRadius: '18px', padding: '1.2rem 1.3rem' }}>
-          {locale === 'en' ? (
-            <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: '0.45rem' }}>
-              {KITCHEN_FACTS_EN.map(f => (
-                <li key={f.text} style={{ display: 'flex', gap: '0.55rem', alignItems: 'baseline', color: body, fontSize: '1rem', lineHeight: 1.6 }}>
-                  <span aria-hidden style={{ flexShrink: 0 }}>{f.emoji}</span><span>{f.text}</span>
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <KitchenFacts style={{ fontSize: '1rem' }} />
-          )}
-        </div>
-
-        <p style={{ textAlign: 'center', fontFamily: 'var(--font-heading)', fontStyle: 'italic', color: brown, fontSize: '1.15rem', lineHeight: 1.6, margin: '2.5rem auto 0', maxWidth: '520px' }}>
-          {c.closing}
-        </p>
-        <p style={{ textAlign: 'center', marginTop: '1.5rem', fontSize: '0.975rem' }}>
-          {locale === 'en'
-            ? <Link href={CARE_PATH} style={{ color: gold }}>Ler em português</Link>
-            : <Link href={CARE_PATH_EN} style={{ color: gold }}>Read in English</Link>}
-        </p>
-      </div>
+      </section>
+      <GardenEnd from="#faf5ec" />
     </main>
   );
 }

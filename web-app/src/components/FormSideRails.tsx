@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from 'react';
 import { supabase } from '@/lib/supabase';
 import { optimizedSrc } from '@/lib/thumbs';
+import './partners.css';
 
 /**
  * Wide-screen company for a slim form: a sticky rail on the left (what happens next, a live
@@ -14,13 +15,13 @@ import { optimizedSrc } from '@/lib/thumbs';
 const RAIL = 236;
 const GAP = 30;
 
-/** Where each photo sits in the right gutter: [top %, side offset px, rotation deg, width px]. */
-const SPOTS: [number, number, number, number][] = [
-  [3, 6, 4, 176],
-  [22, 46, -5, 158],
-  [42, 4, 3, 182],
-  [62, 40, -4, 160],
-  [81, 8, 5, 172],
+/** Where each photo sits in the right gutter: [top %, side offset px, width px]. */
+const SPOTS: [number, number, number][] = [
+  [3, 6, 172],
+  [22, 50, 150],
+  [42, 4, 178],
+  [62, 44, 152],
+  [81, 10, 166],
 ];
 
 interface Photo { src: string; caption?: string }
@@ -63,16 +64,13 @@ export default function FormSideRails({ formWidth, rail, photos, children }: Pro
           .fsr-rail, .fsr-photos { display: block; position: absolute; top: 0; bottom: 0; width: ${RAIL}px; }
           .fsr-rail { right: calc(100% + ${GAP}px); }
           .fsr-photos { left: calc(100% + ${GAP}px); pointer-events: none; }
-          .fsr-rail-inner { position: sticky; top: 7rem; display: grid; gap: 0.9rem; }
+          .fsr-rail-inner { position: sticky; top: 7rem; display: grid; gap: 1.8rem; }
         }
-        .fsr-card { background: rgba(255,255,255,0.75); border: 1px solid #efe4c8; border-radius: 16px; padding: 1rem 1.1rem; text-align: left; }
-        .fsr-card h3 { margin: 0 0 0.6rem; font-family: var(--font-body); font-size: 0.925rem; letter-spacing: 0.14em; text-transform: uppercase; color: #a8843f; font-weight: 700; }
-        .fsr-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.55rem; }
-        .fsr-steps li { display: flex; gap: 0.6rem; align-items: flex-start; font-size: 0.98rem; line-height: 1.4; color: #594a42; }
-        .fsr-steps b { flex-shrink: 0; width: 1.35rem; height: 1.35rem; border-radius: 50%; background: #c9a257; color: #2a1a12; font-size: 0.925rem; display: inline-flex; align-items: center; justify-content: center; }
-        .fsr-photo { position: absolute; margin: 0; background: #fff; padding: 7px 7px 0; border-radius: 12px; box-shadow: 0 12px 28px rgba(42,26,18,0.16); }
-        .fsr-photo img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 8px; }
-        .fsr-photo figcaption { padding: 0.35rem 0.2rem 0.5rem; font-size: 0.92rem; line-height: 1.25; text-align: center; color: #6b5a4e; }
+        .fsr-card { text-align: left; }
+        .fsr-card h3 { margin: 0 0 0.6rem; font-family: var(--font-heading); font-weight: 500; font-size: 1.35rem; line-height: 1.15; color: #2a1a12; }
+        .fsr-steps { list-style: none; margin: 0; padding: 0; }
+        .fsr-steps li { display: grid; grid-template-columns: 1.7rem minmax(0, 1fr); align-items: baseline; padding: 0.6rem 0; border-top: 1.5px solid #c9a257; font-size: 1.02rem; line-height: 1.4; color: #2a1a12; }
+        .fsr-steps b { font-family: var(--font-heading); font-weight: 500; font-size: 1.35rem; line-height: 1; color: #86651a; }
         @media print { .fsr-rail, .fsr-photos { display: none !important; } }
       `}</style>
 
@@ -83,9 +81,9 @@ export default function FormSideRails({ formWidth, rail, photos, children }: Pro
       {shown.length > 0 && (
         <div className="fsr-photos" aria-hidden>
           {shown.map((p, i) => {
-            const [top, side, rot, w] = SPOTS[i];
+            const [top, side, w] = SPOTS[i];
             return (
-              <figure key={p.src} className="fsr-photo" style={{ top: `${top}%`, left: `${side}px`, width: `${w}px`, transform: `rotate(${rot}deg)` }}>
+              <figure key={p.src} className="gs-photo" style={{ top: `${top}%`, left: `${side}px`, width: `${w}px` }}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={optimizedSrc(p.src, 384)} alt="" loading="lazy" decoding="async" />
                 {p.caption && <figcaption>{p.caption}</figcaption>}

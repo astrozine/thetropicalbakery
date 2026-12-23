@@ -2,6 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import HandWrittenLang from '@/components/HandWrittenLang';
 import JournalLibrary from './JournalLibrary';
+import GardenPlan, { GardenEdge, GardenEnd, GardenHero } from '@/components/garden/GardenPlan';
 import RecipeCard, { chipNames } from './RecipeCard';
 import MyRecipesLink from './MyRecipesLink';
 import { getJournal } from '@/lib/journal/data';
@@ -26,58 +27,62 @@ export default async function JournalHome({ lang }: { lang: JournalLang }) {
   const other: JournalLang = lang === 'pt' ? 'en' : 'pt';
   const books = recipes.filter(r => r.tags.includes('Sweet Escape') && r.hero_url).slice(0, 4);
   const liveCollections = collections.filter(k => k.published);
+  // The featured recipe first, then the rest: four photos for the hero's four beds.
+  const heroPhotos = [...(featured ? [featured] : []), ...recipes.filter(r => r.id !== featured?.id)].filter(r => r.hero_url).slice(0, 4)
+    .map((r, i) => ({ src: r.hero_url!, alt: textOf(r, lang).title, w: i < 2 ? 1080 as const : 750 as const }));
   const freeCount = recipes.filter(r => r.is_free).length;
 
   return (
     <main className="rj">
       <HandWrittenLang lang={lang} paths={JOURNAL_PATH} />
 
-      {/* ── HERO: the featured photo, dimmed, and where to go from here ── */}
-      <header className="rj-top">
-        {featured?.hero_url && <Image className="rj-top__bg" src={featured.hero_url} alt="" fill priority sizes="100vw" />}
-        <div className="rj-wrap rj-top__inner">
-          <div className="rj-top__row">
-            <span className="rj-top__kicker">{c.heroKicker}</span>
-            <Link className="rj-pill rj-pill--dark" href={JOURNAL_PATH[other]} hrefLang={other}>{c.other}</Link>
+      {/* ── HERO: a garden of the journal's own recipes, and where to go from here ── */}
+      <GardenHero
+        top={<Link className="rj-lang" href={JOURNAL_PATH[other]} hrefLang={other}>{c.other}</Link>}
+        kicker={c.heroKicker}
+        title={lang === 'pt' ? <>Diário de <em>Receitas</em></> : <>Recipe <em>Journal</em></>}
+        text={c.tagline}
+        desk="heroDesk" phone="heroPhone"
+        photos={heroPhotos}
+      >
+        <nav aria-label={c.name}>
+          <div className="gh-actions">
+            {featured && <a href="#semana" className="gd-btn gd-btn--gold">{c.jumpFeatured}</a>}
+            <a href="#biblioteca" className="gd-btn gd-btn--ghost">{c.jumpLibrary}</a>
           </div>
-          <h1 className="rj-top__name">
-            {lang === 'pt' ? <>Diário de <em>Receitas</em></> : <>Recipe <em>Journal</em></>}
-          </h1>
-          <p className="rj-top__tag">{c.tagline}</p>
-          <nav className="rj-jump" aria-label={c.name}>
-            {featured && <a href="#semana"><span aria-hidden>⭐</span>{c.jumpFeatured}</a>}
-            <a href="#biblioteca"><span aria-hidden>🔎</span>{c.jumpLibrary}</a>
-            {freeCount > 0 && <a href="#biblioteca"><span aria-hidden>🎁</span>{freeCount} {c.free.toLowerCase()}</a>}
-            <a href="#colecoes"><span aria-hidden>📚</span>{c.jumpCollections}</a>
+          <p className="rj-more-jumps">
+            {freeCount > 0 && <a href="#biblioteca">{freeCount} {c.free.toLowerCase()}</a>}
+            <a href="#colecoes">{c.jumpCollections}</a>
             <MyRecipesLink lang={lang} className="rj-jump__mine" />
-          </nav>
-        </div>
-      </header>
+          </p>
+        </nav>
+      </GardenHero>
 
       {/* ── How it works: free, premium, my recipes ── */}
       <section className="rj-how" aria-label={c.howKicker}>
         <ul className="rj-wrap rj-how__list">
           {c.how.map(h => (
-            <li key={h.title}><span className="rj-how__sign" aria-hidden>{h.sign}</span><b>{h.title}</b><span>{h.text}</span></li>
+            <li key={h.title}><b>{h.title}</b><span>{h.text}</span></li>
           ))}
         </ul>
       </section>
 
       {/* ── Recipe of the week ── */}
+      <GardenEdge from="#faf5ec" band="#ee8c9c" to={featured ? '#1e5d54' : '#fbf7ef'} shape="a" />
       {featured && (() => {
         const t = textOf(featured, lang);
         return (
-          <section id="semana" className="rj-band rj-band--cream">
+          <section id="semana" className="rj-band rj-band--teal">
             <div className="rj-wrap">
-              <p className="rj-kicker" data-sign="⭐">{c.featuredKicker}</p>
-              <h2 className="rj-h2c">{c.featured}</h2>
-              <p className="rj-intro">{c.featuredIntro}</p>
+              <p className="rj-kicker rj-kicker--light">{c.featuredKicker}</p>
+              <h2 className="rj-h2c rj-h2c--light">{c.featured}</h2>
+              <p className="rj-intro rj-intro--light">{c.featuredIntro}</p>
               <Link href={recipeHref(lang, featured)} className="rj-feat">
                 <span className="rj-feat__photo">
-                  {featured.hero_url && <Image src={featured.hero_url} alt={t.title} fill sizes="(min-width: 900px) 620px, 100vw" />}
-                  <span className={`rj-badge${featured.is_free ? '' : ' rj-badge--premium'}`}>{featured.is_free ? c.free_badge : c.premium_badge}</span>
+                  {featured.hero_url && <GardenPlan plan="photoRight" photos={[{ src: featured.hero_url, alt: t.title, w: 1080 }]} />}
                 </span>
                 <span className="rj-feat__body">
+                  <span className="rj-feat__access">{featured.is_free ? c.free_badge : c.premium_badge}</span>
                   <h3 className="rj-feat__title">{t.title}</h3>
                   {t.subtitle && <p className="rj-feat__sub">{t.subtitle}</p>}
                   <ul className="rj-tags">{chipNames(featured, categories, lang, 4).map(n => <li key={n}><span>{n}</span></li>)}</ul>
@@ -95,6 +100,7 @@ export default async function JournalHome({ lang }: { lang: JournalLang }) {
           </section>
         );
       })()}
+      {featured && <GardenEdge from="#1e5d54" band="#e2b04a" to="#fbf7ef" shape="c" />}
 
       {/* ── The library ── */}
       <section id="biblioteca" className="rj-band rj-band--paper">
@@ -113,6 +119,7 @@ export default async function JournalHome({ lang }: { lang: JournalLang }) {
       </section>
 
       {/* ── Collections, or the book while there are none ── */}
+      <GardenEdge from="#fbf7ef" band="#ee8c9c" to="#1e5d54" shape="b" />
       <section id="colecoes" className="rj-band rj-band--green">
         <div className="rj-wrap">
           <p className="rj-kicker rj-kicker--light" data-sign="📚">{c.collKicker}</p>
@@ -151,9 +158,10 @@ export default async function JournalHome({ lang }: { lang: JournalLang }) {
       </section>
 
       {/* ── The next rung: Dolly ── */}
-      <section className="rj-band rj-band--cream">
+      <GardenEdge from="#1e5d54" band="#e2b04a" to="#f3e9d6" shape="a" />
+      <section className="rj-band rj-band--sand">
         <div className="rj-wrap rj-dolly">
-          <span className="rj-dolly__photo"><Image src="/dolly/dolly-portrait-sm.webp" alt="Dolly" fill sizes="160px" /></span>
+          <GardenPlan plan="dolly" className="rj-dolly__garden" photos={[{ src: '/dolly/dolly-portrait.jpg', alt: 'Dolly', w: 1080 }]} />
           <div>
             <p className="rj-kicker rj-kicker--start" data-sign="👩‍🍳">{c.dollyKicker}</p>
             <h2 className="rj-h2c rj-h2c--start">{c.dollyTitle}</h2>
@@ -165,6 +173,7 @@ export default async function JournalHome({ lang }: { lang: JournalLang }) {
           </div>
         </div>
       </section>
+      <GardenEnd from="#f3e9d6" />
     </main>
   );
 }

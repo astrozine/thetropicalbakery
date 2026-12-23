@@ -10,16 +10,13 @@ export default function AirbnbsPage() {
       intro="Uma casa de temporada em Itamambuca, Félix ou Prumirim já vende o paraíso. A gente entrega a parte gastronômica que faz o hóspede comentar na review."
       heroScene="/assets/airbnb_breakfast_tray_1789884624300.jpg"
       heroTreats={["/b2b-hero/treat-8.jpg", "/b2b-hero/treat-6.jpg"]}
-      itamambucaBadge
       regionNote="Parceria disponível para acomodações na região de Itamambuca, Praia Félix e Prumirim."
       options={[
         {
-          icon: '🥐',
           title: 'Café da Manhã Artesanal',
           description: 'Uma cesta ou bandeja pronta para servir, entregue no horário combinado — sem logística nenhuma para você.',
         },
         {
-          icon: '📱',
           title: 'Cartão de Pedido na Casa',
           description: 'Um cartão "THE TROPICAL BAKERY · ITAMAMBUCA" com QR code deixado na casa ou no quarto, para o hóspede pedir algo especial durante a estadia — entregamos direto na porta.',
         },

@@ -84,7 +84,11 @@ export function GardenEnd({ from, to = '#2a1a12', band = '#1e5d54', shape = 'b' 
  * The dark opening of a page, like the home page's: words on the left, a garden of photos running off the right edge.
  * Phones get their own drawing of the garden above the words.
  */
-export function GardenHero({ kicker, title, text, desk, phone, photos, children }: {
+export function GardenHero({ top, kicker, title, long = false, text, desk, phone, photos, children }: {
+  /** Something small above the words, e.g. a language switch. */
+  top?: React.ReactNode;
+  /** A sentence instead of a name: set a size smaller so it keeps its shape. */
+  long?: boolean;
   kicker: React.ReactNode; title: React.ReactNode; text?: React.ReactNode; desk: PlanName; phone: PlanName; photos: GardenPhoto[]; children?: React.ReactNode;
 }) {
   return (
@@ -95,8 +99,9 @@ export function GardenHero({ kicker, title, text, desk, phone, photos, children 
           <GardenPlan plan={phone} photos={photos} className="gp--draw gp-phone" eager />
         </div>
         <div className="gh-copy">
+          {top}
           <p className="gd-kicker gd-kicker--light">{kicker}</p>
-          <h1 className="gh-title">{title}</h1>
+          <h1 className={`gh-title${long ? ' gh-title--long' : ''}`}>{title}</h1>
           {text && <p className="gh-text">{text}</p>}
           {children}
         </div>

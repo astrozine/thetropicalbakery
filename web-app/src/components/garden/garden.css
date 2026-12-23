@@ -10,7 +10,7 @@
 .gp-photo img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1); }
 .gp-lines path { fill: none; stroke: #c9a257; stroke-width: 3.5; vector-effect: none; }
 @media (hover: hover) { .gp-photo:hover img { transform: scale(1.05); } }
-.gp-edge { display: block; width: 100%; height: clamp(64px, 10vw, 150px); margin-bottom: -1px; }
+.gp-edge { display: block; width: 100%; height: clamp(64px, 10vw, 150px); margin: -1px 0; }
 /* The gold contours are drawn once, like a pen going around each bed. */
 @media (prefers-reduced-motion: no-preference) {
   .gp--draw .gp-lines path { animation: gp-draw 1.9s cubic-bezier(0.5, 0, 0.2, 1) both; }
@@ -39,6 +39,7 @@
 .gh { position: relative; background: #2a1a12; color: #faf5ec; overflow: hidden; }
 .gh-copy { min-width: 0; container-type: inline-size; padding: 0.9rem 1.25rem 1.8rem; }
 .gh-title { margin: 0 0 0.9rem; font-family: var(--font-heading); font-weight: 500; font-size: clamp(2.5rem, 13cqi, 5.6rem); line-height: 1; letter-spacing: -0.025em; color: #fbf4e8; text-wrap: balance; overflow-wrap: break-word; }
+.gh-title--long { font-size: clamp(2.15rem, 9.2cqi, 3.9rem); line-height: 1.05; }
 .gh-title em { font-style: italic; color: #ee8c9c; }
 .gh-text { margin: 0 0 1.2rem; max-width: 36ch; color: #eadfcb; font-size: clamp(1.1rem, 1.6vw, 1.3rem); line-height: 1.5; text-wrap: pretty; }
 .gh-actions { display: flex; flex-wrap: wrap; gap: 0.7rem; }

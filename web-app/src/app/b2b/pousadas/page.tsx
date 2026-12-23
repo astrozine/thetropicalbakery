@@ -13,22 +13,18 @@ export default function PousadasPage() {
       regionNote="Atendemos toda a região: Itamambuca, Ubatuba, praias vizinhas e Paraty (pedidos a partir de R$ 600)."
       options={[
         {
-          icon: '🎁',
           title: 'Welcome Box no Quarto',
           description: 'Uma caixinha de doces da semana esperando o hóspede na suíte, com um cartão da sua pousada. O primeiro "uau" da estadia, e a primeira foto que vai para o Instagram.',
         },
         {
-          icon: '🧊',
           title: 'Mini Fridge The Tropical Bakery',
           description: 'Uma geladeira de exposição com nossa marca na área comum ou recepção, sempre abastecida. O hóspede se serve, você lucra sem esforço extra.',
         },
         {
-          icon: '🥐',
           title: 'Café da Manhã',
           description: 'Opções de alta qualidade, 100% veganas e sem trigo, com o açúcar de cada doce informado às claras, direto no seu buffet.',
         },
         {
-          icon: '📱',
           title: 'Pedido por QR Code',
           description: 'Um cartão "THE TROPICAL BAKERY · ITAMAMBUCA" em cada suíte. O hóspede escaneia e pede algo local e especial, entregue direto na pousada.',
         },

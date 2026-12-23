@@ -2,6 +2,8 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import { trackMeta } from '@/lib/metaPixel';
+import GardenPlan, { GardenEnd } from '@/components/garden/GardenPlan';
+import '@/components/partners.css';
 import Link from 'next/link';
 import { CARE_PATH, FREEZER_WEEKS } from '@/lib/treatCare';
 import { useCart, CartItem } from '@/context/CartContext';
@@ -25,8 +27,8 @@ const DATE_KEY = 'checkout_delivery_date';
 
 const parsePrice = (price: string) => parseFloat(price.replace(/[^\d,]/g, '').replace(',', '.')) || 0;
 
-const labelStyle: React.CSSProperties = { display: 'block', fontSize: '0.975rem', fontWeight: 600, color: 'var(--color-primary)', marginBottom: '0.5rem', textTransform: 'uppercase', letterSpacing: '1px' };
-const inputStyle: React.CSSProperties = { width: '100%', padding: '1rem', border: '1px solid rgba(212,175,55,0.5)', borderRadius: '8px', backgroundColor: 'rgba(255,255,255,0.7)', fontFamily: 'var(--font-body)', outline: 'none' };
+const labelStyle: React.CSSProperties = { display: 'block', fontSize: '1.02rem', fontWeight: 600, color: '#2a1a12', marginBottom: '0.45rem' };
+const inputStyle: React.CSSProperties = { width: '100%', padding: '1rem', border: '1.5px solid #cdb98f', borderRadius: 0, backgroundColor: '#fff', fontFamily: 'var(--font-body)', fontSize: '1.05rem' };
 
 type PayMethod = 'pix' | 'card' | 'paypal' | 'stripe';
 
@@ -45,6 +47,9 @@ interface PlacedOrder {
 }
 
 /** One checkout for everything: Degustation Boxes and Menu de Eventos items, always ending in Pix. */
+/** Shown beside "your cart is empty". */
+const EMPTY_PHOTOS = ['/menu-items/1000215018.jpg', '/b2b-hero/treat-1.jpg', '/b2b-hero/treat-8.jpg', '/menu-items/20250914_132214.jpg'].map(src => ({ src, alt: '' }));
+
 export default function CheckoutPage() {
   const { items, totalPrice, clearCart } = useCart();
   const { user, profile, saveProfile } = useAuth();
@@ -344,14 +349,20 @@ export default function CheckoutPage() {
 
   if (items.length === 0 && step === 1) {
     return (
-      <main className="min-h-screen pt-32 pb-16 px-4 flex justify-center bg-[#faf5ec]">
-        <div className="text-center">
-          <h1 className="text-3xl text-[#2a1a12] font-bold mb-4">Seu Carrinho está vazio</h1>
-          <div style={{ display: 'flex', gap: '0.75rem', justifyContent: 'center', flexWrap: 'wrap' }}>
-            <Link href="/caixas" className="btn btn-primary">Pedir a Caixa de Degustação</Link>
-            <Link href="/menu" className="btn btn-secondary">Menu de Eventos</Link>
+      <main className="pt" style={{ minHeight: 0 }}>
+        <section className="pt-sec" style={{ minHeight: '60vh' }}>
+          <div className="pt-wrap pt-why">
+            <div>
+              <h1 className="gd-h2">Seu Carrinho está vazio</h1>
+              <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap', marginTop: '1.4rem' }}>
+                <Link href="/caixas" className="gd-btn gd-btn--ink">Pedir a Caixa de Degustação</Link>
+                <Link href="/menu" className="gd-btn gd-btn--gold">Menu de Eventos</Link>
+              </div>
+            </div>
+            <GardenPlan plan="heroPhone" photos={EMPTY_PHOTOS} />
           </div>
-        </div>
+        </section>
+        <GardenEnd from="#faf5ec" />
       </main>
     );
   }

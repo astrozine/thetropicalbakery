@@ -1,0 +1,108 @@
+/* Partner pages (/b2b, its sub-pages and /en/b2b/boats) in the Burle Marx garden look (2026-12-23). Prefix pt-.
+   Words, buttons and hero come from garden/garden.css (gd-, gh-). */
+.pt { min-height: 100vh; background: #faf5ec; overflow-x: clip; }
+.pt-wrap { max-width: 1160px; margin: 0 auto; padding: 0 1.25rem; }
+.pt-sec { padding: clamp(2.6rem, 6vw, 5rem) 0; }
+.pt-sec--sand { background: #f3e9d6; }
+.pt-sec--teal { background: #1e5d54; color: #faf5ec; }
+.pt-head { margin-bottom: clamp(1.4rem, 3vw, 2.4rem); }
+.pt-text { margin: 0; color: #594a42; font-size: 1.06rem; line-height: 1.6; }
+
+/* The hero says the programme's name big, then the promise under it. */
+.pt-cat { display: block; overflow-wrap: break-word; }
+.pt-line { display: block; margin-top: 0.9rem; font-size: clamp(1.45rem, 2.4vw, 2rem); line-height: 1.2; letter-spacing: -0.01em; color: #f0cf6a; }
+.pt .gh-text { max-width: 46ch; }
+.pt-region { margin: 0 0 1.2rem; color: #eadfcb; font-size: 1.05rem; line-height: 1.4; }
+.pt-region::before { content: ''; display: inline-block; width: 11px; height: 9px; border-radius: 58% 42% 46% 54% / 44% 52% 48% 56%; background: #ee8c9c; margin-right: 0.55rem; vertical-align: middle; }
+
+/* Ways to partner: flat colour beds whose curved corners turn towards each other. */
+.pt-beds { display: grid; gap: 14px; }
+.pt-bed { display: flex; flex-direction: column; padding: clamp(1.5rem, 3vw, 2.3rem); background: var(--bed); color: var(--ink); }
+.pt-bed:nth-child(4n+1) { --bed: #1e5d54; --ink: #faf5ec; --num: #f0cf6a; border-radius: 0 0 clamp(70px, 11vw, 150px) 0; }
+.pt-bed:nth-child(4n+2) { --bed: #ee8c9c; --ink: #2a1a12; --num: #2a1a12; border-radius: 0 0 0 clamp(70px, 11vw, 150px); }
+.pt-bed:nth-child(4n+3) { --bed: #e2b04a; --ink: #2a1a12; --num: #2a1a12; border-radius: 0 clamp(70px, 11vw, 150px) 0 0; }
+.pt-bed:nth-child(4n+4) { --bed: #2a1a12; --ink: #faf5ec; --num: #f0cf6a; border-radius: clamp(70px, 11vw, 150px) 0 0 0; }
+.pt-bed__n { font-family: var(--font-heading); font-size: 2.4rem; line-height: 1; color: var(--num); }
+.pt-bed h3 { margin: 0.7rem 0 0.5rem; font-family: var(--font-heading); font-weight: 500; font-size: clamp(1.5rem, 2.4vw, 2rem); line-height: 1.12; color: inherit; text-wrap: balance; }
+.pt-bed p { margin: 0; max-width: 46ch; color: inherit; font-size: 1.06rem; line-height: 1.55; }
+.pt-bed__note { margin-top: 0.9rem !important; font-weight: 600; }
+.pt-bed__link { display: inline-flex; align-items: center; min-height: 44px; margin-top: auto; padding-top: 0.6rem; font-weight: 600; color: inherit; text-decoration: underline; text-underline-offset: 5px; }
+@media (min-width: 700px) {
+  .pt-beds { grid-template-columns: 1fr 1fr; }
+  .pt-beds--3 { grid-template-columns: repeat(3, 1fr); }
+  .pt-bed:nth-child(4n+3) { padding-top: clamp(2rem, 5vw, 4rem); }
+  .pt-bed:nth-child(4n+4) { padding-top: clamp(2rem, 5vw, 4rem); padding-left: clamp(2rem, 5vw, 4.5rem); }
+  .pt-beds--3 .pt-bed { padding: 2rem 1.8rem 3.2rem; }
+  .pt-beds--3 .pt-bed:nth-child(3) { border-radius: 0 0 clamp(70px, 11vw, 150px) 0; }
+  /* The fifth bed of a longer list runs the whole width. */
+  .pt-beds:not(.pt-beds--3) .pt-bed:last-child:nth-child(odd) { grid-column: 1 / -1; border-radius: clamp(70px, 9vw, 120px) 0 0 0; padding-left: clamp(2rem, 6vw, 5rem); }
+}
+@media (min-width: 700px) { .pt-beds:not(.pt-beds--3) .pt-bed:nth-child(4n+2) { padding-bottom: clamp(2.4rem, 5vw, 4rem); } }
+@media (max-width: 899px) { .pt-why .gp { margin-top: 1rem; } }
+@media (max-width: 699px) {
+  .pt-bed { padding-bottom: 2.4rem; }
+  .pt-bed:nth-child(even) { padding-left: 2rem; }
+}
+
+/* A plain list with leaf-shaped markers. */
+.pt-list { list-style: none; margin: 0 0 1.8rem; padding: 0; display: grid; gap: 0.9rem; }
+.pt-list li { position: relative; padding-left: 1.7rem; font-size: 1.1rem; line-height: 1.5; }
+.pt-list li::before { content: ''; position: absolute; left: 0; top: 0.42em; width: 15px; height: 12px; border-radius: 58% 42% 46% 54% / 44% 52% 48% 56%; background: #ee8c9c; }
+.pt-list li:nth-child(even)::before { background: #e2b04a; border-radius: 44% 56% 58% 42% / 56% 46% 54% 44%; }
+.pt-why { display: grid; gap: 2rem; align-items: center; }
+@media (min-width: 900px) { .pt-why { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4rem; } }
+
+.pt-split { display: grid; gap: 1.6rem; }
+@media (min-width: 900px) { .pt-split { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 4rem; align-items: start; } }
+/* Rows ruled in gold: who it is for, where we deliver, how it works. */
+.pt-rows { list-style: none; margin: 0; padding: 0; }
+.pt-rows li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 1.2rem; align-items: baseline; padding: 1.05rem 0; border-top: 1.5px solid #c9a257; color: #2a1a12; font-size: 1.12rem; line-height: 1.45; }
+.pt-rows li:last-child { border-bottom: 1.5px solid #c9a257; }
+.pt-rows b { font-family: var(--font-heading); font-weight: 500; font-size: 1.5rem; line-height: 1.15; }
+.pt-rows--n b { min-width: 2rem; font-size: 2rem; line-height: 1; color: #86651a; }
+.pt-small { margin: 1.2rem 0 0; color: #594a42; font-size: 1rem; line-height: 1.55; }
+.pt-small + .pt-small { margin-top: 0.35rem; }
+
+/* /b2b: the nine programmes, each a scene with one of Dolly's treats in its corner. */
+.pt-jump { list-style: none; display: flex; flex-wrap: wrap; gap: 0.2rem 1.3rem; margin: 0; padding: 0; }
+.pt-jump a { display: inline-flex; align-items: center; min-height: 44px; color: #faf5ec; font-size: 1.08rem; font-weight: 500; text-decoration: underline; text-decoration-color: #c9a257; text-decoration-thickness: 1.5px; text-underline-offset: 6px; transition: color .2s; }
+.pt-jump a:hover { color: #f0cf6a; }
+html:has(.pt-prog) { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html:has(.pt-prog) { scroll-behavior: auto; } }
+.pt-prog { display: grid; gap: 1.1rem; align-items: center; scroll-margin-top: 110px; }
+.pt-prog + .pt-prog { margin-top: clamp(2.6rem, 6vw, 5rem); }
+.pt-prog p:not(.gd-kicker) { margin: 0 0 1rem; max-width: 50ch; color: #594a42; font-size: 1.08rem; line-height: 1.55; }
+.pt-tags { list-style: none; display: flex; flex-wrap: wrap; gap: 0.3rem 1.1rem; margin: 0 0 1.4rem; padding: 0; color: #2a1a12; font-size: 1.02rem; font-weight: 500; }
+.pt-tags li::before { content: ''; display: inline-block; width: 10px; height: 8px; border-radius: 58% 42% 46% 54% / 44% 52% 48% 56%; background: #c9a257; margin-right: 0.5rem; vertical-align: middle; }
+@media (min-width: 860px) {
+  .pt-prog { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 4rem; }
+  .pt-prog--flip { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
+  .pt-prog--flip .gp { order: 2; }
+}
+.pt-teal { background: #1e5d54; }
+.pt-teal .gd-lead { max-width: 56ch; margin-bottom: 1.7rem; }
+
+/* The application form (PartnerApply) and, beside it, what happens next. */
+.pa { padding: clamp(2.4rem, 6vw, 4.5rem) 1.25rem; background: #f3e9d6; scroll-margin-top: 5rem; }
+.pa-wrap { position: relative; max-width: 700px; margin: 0 auto; }
+.pa-form { display: grid; gap: 1.2rem; padding: clamp(1.4rem, 4vw, 2.4rem); background: #faf5ec; border: 1.5px solid #c9a257; }
+.pa-rail, .pa-photos { display: none; }
+@media (min-width: 1320px) {
+  .pa-rail, .pa-photos { display: block; position: absolute; top: 0; bottom: 0; width: 226px; }
+  .pa-rail { right: calc(100% + 34px); }
+  .pa-photos { left: calc(100% + 34px); pointer-events: none; }
+  .pa-rail-inner { position: sticky; top: 7rem; display: grid; gap: 1.8rem; }
+}
+.pa-rail h3 { margin: 0 0 0.6rem; font-family: var(--font-heading); font-weight: 500; font-size: 1.35rem; line-height: 1.15; color: #2a1a12; }
+.pa-steps { list-style: none; margin: 0; padding: 0; }
+.pa-steps li { display: grid; grid-template-columns: 1.7rem minmax(0, 1fr); align-items: baseline; padding: 0.6rem 0; border-top: 1.5px solid #c9a257; font-size: 1.02rem; line-height: 1.4; color: #2a1a12; }
+.pa-steps b { font-family: var(--font-heading); font-weight: 500; font-size: 1.35rem; line-height: 1; color: #86651a; }
+.pa-links { display: grid; }
+.pa-links a { display: flex; align-items: center; min-height: 38px; font-size: 1.02rem; color: #2a1a12; text-decoration: underline; text-decoration-color: #c9a257; text-underline-offset: 5px; }
+.pa-links a:hover { color: #1e5d54; }
+
+/* Treats growing beside a long form: soft stones with a gold contour (PartnerApply and FormSideRails). */
+.gs-photo { position: absolute; margin: 0; }
+.gs-photo img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 58% 42% 46% 54% / 44% 52% 48% 56%; box-shadow: 0 0 0 5px var(--gs-ground, #f3e9d6), 0 0 0 7.5px #c9a257; }
+.gs-photo:nth-child(even) img { border-radius: 42% 58% 60% 40% / 55% 42% 58% 45%; }
+.gs-photo figcaption { padding: 0.9rem 0.2rem 0; font-size: 1rem; line-height: 1.25; text-align: center; color: #594a42; }

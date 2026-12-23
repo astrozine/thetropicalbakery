@@ -12,17 +12,14 @@ export default function RestaurantsPage() {
       heroTreats={["/b2b-hero/treat-3.jpg", "/b2b-hero/treat-2.jpg"]}
       options={[
         {
-          icon: '🎨',
           title: 'Sobremesa com o Tema do Restaurante',
           description: 'A Dolly desenvolve uma criação personalizada relacionada à identidade do seu restaurante — por exemplo, uma versão tailandesa para um restaurante tailandês.',
         },
         {
-          icon: '📋',
           title: 'Cardápio de Opções',
           description: 'Prefere praticidade? Escolha entre as mesmas opções usadas no nosso menu de eventos, prontas para entrar no seu cardápio.',
         },
         {
-          icon: '🧊',
           title: 'Entrega Sob Demanda',
           description: 'Entregamos conforme sua necessidade, mantido no freezer até a hora de servir — zero desperdício, estoque sempre pronto.',
         },
