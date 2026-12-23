@@ -6,6 +6,7 @@ import { useTranslateLang } from '@/lib/useTranslateLang';
 import { shellHref, type ShellLang } from '@/lib/shellCopy';
 import GardenPlan, { GardenEdge } from '@/components/garden/GardenPlan';
 import SpEventCard from '@/components/sp/SpEventCard';
+import { SP_WORKSHOP_ON } from '@/lib/spWorkshop';
 
 /*
  * Home page, simple version (Andrew, 2026-11-13): "more simple and get people hungry".
@@ -172,7 +173,7 @@ export default function Home() {
       <div className="bm-calcadao" aria-hidden="true" />
 
       {/* News (Dolly, 2026-12-08): the Dec 26 São Paulo class. Hides itself after the day. */}
-      <section className="hm-wrap hm-news" aria-label="Novidade"><SpEventCard variant="news" /></section>
+      {SP_WORKSHOP_ON && <section className="hm-wrap hm-news" aria-label="Novidade"><SpEventCard variant="news" /></section>}
 
       {/* Everything on the site at a glance: all nine, nothing hidden behind a swipe */}
       <section className="hm-offers" aria-label={c.offers}>
