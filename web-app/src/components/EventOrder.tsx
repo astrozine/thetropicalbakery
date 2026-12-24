@@ -119,7 +119,7 @@ export function EventQuoteForm({ picks, withNote = false, submitLabel = 'Enviar 
         <label htmlFor={`${uid}-wa`} style={labelStyle}>WhatsApp</label>
         <input id={`${uid}-wa`} required type="tel" inputMode="tel" value={whatsapp} onChange={e => setWhatsapp(e.target.value)} autoComplete="tel" placeholder="(11) 99999-9999" style={inputStyle} />
       </div>
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr))', gap: '0.75rem' }}>
         <div>
           <label htmlFor={`${uid}-date`} style={labelStyle}>Data <span style={{ fontWeight: 400, color: '#95877c' }}>(se já souber)</span></label>
           <input id={`${uid}-date`} type="date" value={date} onChange={e => setDate(e.target.value)} style={inputStyle} />

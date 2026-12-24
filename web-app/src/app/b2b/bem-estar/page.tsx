@@ -19,22 +19,18 @@ export default function BemEstarPage() {
       title="O doce que combina com quem se cuida"
       intro="Estúdios de yoga e pilates, academias, retiros e spas: seus alunos e clientes procuram algo gostoso que não desfaça o treino. Doces da chef belga Dolly, 100% vegetais, sem trigo e adoçados com frutas, com o açúcar e a cafeína de cada um informados às claras."
       heroScene="/assets/wellness_pilates_door.jpg"
-      heroPortrait
       heroTreats={['/b2b-hero/treat-5.jpg', '/b2b-hero/treat-2.jpg']}
       regionNote="Itamambuca, Ubatuba e praias vizinhas"
       options={[
         {
-          icon: '🧘',
           title: 'Doces depois da aula',
           description: 'Uma entrega semanal para a recepção ou o cantinho de café do seu espaço, nos dias de mais movimento. O aluno sai da aula e leva um doce; você fica com a margem.',
         },
         {
-          icon: '🎁',
           title: 'Welcome box para retiros, workshops e spa day',
           description: 'Uma caixinha de boas-vindas para cada participante, com um cartão do seu espaço. Para retiros, imersões, aulas especiais e pacotes de spa.',
         },
         {
-          icon: '🧊',
           title: 'Mini fridge (piloto)',
           description: 'Estamos montando um piloto de geladeira de exposição com poucos parceiros, abastecida por nós. Quer ser um dos primeiros? Conte no formulário e a Dolly fala com você.',
         },

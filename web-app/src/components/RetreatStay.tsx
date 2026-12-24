@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
+import GardenPlan, { GardenEdge } from '@/components/garden/GardenPlan';
 import WhatsAppGate from '@/components/WhatsAppGate';
 import { STAY_COPY, type StayLang } from '@/lib/retreatStayCopy';
 import { IMMERSION_FEE_PER_GUEST_PER_NIGHT } from '@/lib/retreatPricing';
@@ -43,7 +44,7 @@ export default function RetreatStay({ part, locale = 'pt', whatsappHref }: Props
               <h2 className="rs__h2">{t.who.title}</h2>
               <p className="rs__lead">{t.who.text}</p>
               <div className="rs__who">
-                <img className="rs__whoimg" src="/retreats/rooms/house-11.jpg" alt="" loading="lazy" />
+                <GardenPlan plan="photoRight" photos={[{ src: '/retreats/rooms/house-11.jpg', alt: '', pos: '45% 50%', w: 1080 }]} />
                 <div className="rs__cards">
                   {t.who.cards.map(c => (
                     <div key={c.title} className="rs__card">
@@ -57,6 +58,7 @@ export default function RetreatStay({ part, locale = 'pt', whatsappHref }: Props
           </section>
 
           {/* A day with us */}
+          <GardenEdge from="#faf5ec" band="#e2b04a" to="#1e5d54" shape="a" />
           <section className="rs rs--dark">
             <div className="rs__wrap">
               <p className="rs__kicker">{t.day.kicker}</p>
@@ -77,9 +79,10 @@ export default function RetreatStay({ part, locale = 'pt', whatsappHref }: Props
               <p className="rs__note">{t.day.note}</p>
             </div>
           </section>
+          <GardenEdge from="#1e5d54" band="#ee8c9c" to="#f3e9d6" shape="c" />
 
           {/* What you take home */}
-          <section className="rs rs--cream">
+          <section className="rs rs--sand">
             <div className="rs__wrap">
               <p className="rs__kicker">{t.leave.kicker}</p>
               <h2 className="rs__h2">{t.leave.title}</h2>
@@ -139,7 +142,7 @@ export default function RetreatStay({ part, locale = 'pt', whatsappHref }: Props
                   <li key={s.title}><b className="rs__num">{i + 1}</b><div><h3 className="rs__h3">{s.title}</h3><p className="rs__p">{s.text}</p></div></li>
                 ))}
               </ol>
-              <WhatsAppGate href={whatsappHref} topic={topic} tags={['retiros']} locale={locale} className="btn btn-primary rs__cta">
+              <WhatsAppGate href={whatsappHref} topic={topic} tags={['retiros']} locale={locale} className="gd-btn gd-btn--ink rs__go">
                 {t.steps.cta}
               </WhatsAppGate>
 
@@ -219,6 +222,48 @@ export default function RetreatStay({ part, locale = 'pt', whatsappHref }: Props
         .rs__faq details p { margin: 0.5rem 0 0; color: #594a42; line-height: 1.6; font-size: 1rem; }
         .rs__more { border-bottom: 0 !important; }
         .rs__more > summary { color: #86651a; }
+
+        /* Burle Marx garden look (2026-12-23): flat grounds, winding borders, photo beds with a gold contour, no boxes inside boxes. */
+        .rs { padding: clamp(1.75rem, 4vw, 3.5rem) 1.25rem; }
+        .rs--cream, .rs--white { background: #faf5ec; }
+        .rs--sand { background: #f3e9d6; }
+        .rs--dark { background: #1e5d54; }
+        .rs__wrap { max-width: 1160px; }
+        .rs__kicker { letter-spacing: 0.04em; text-transform: none; font-size: 1rem; font-weight: 600; }
+        .rs--dark .rs__kicker, .rs__price .rs__kicker { color: #f0cf6a; }
+        .rs__h2 { font-weight: 500; font-size: clamp(2.1rem, 4.6vw, 3.6rem); line-height: 1.06; letter-spacing: -0.02em; text-wrap: balance; }
+        .rs__h2--sm { font-size: clamp(1.8rem, 3.4vw, 2.6rem); }
+        .rs__lead { font-size: clamp(1.08rem, 1.5vw, 1.25rem); line-height: 1.55; }
+        .rs__lead--light, .rs__p--light { color: #e6efe9; }
+        .rs__note { color: #e6efe9; font-style: normal; font-size: 1.05rem; }
+        .rs__h3 { font-family: var(--font-heading); font-weight: 600; font-size: 1.3rem; line-height: 1.15; }
+        .rs__p { font-size: 1.05rem; line-height: 1.5; }
+        .rs__card { padding: 0 0 1.1rem; border: 0; border-bottom: 1.5px solid #e2d3b2; border-radius: 0; background: none; }
+        .rs__card:last-child { border-bottom: 0; }
+        .rs__step { grid-template-columns: 92px minmax(0, 1fr); gap: 1.1rem; padding: 0.45rem 0; border: 0; background: none; border-radius: 0; }
+        .rs__step img { width: 84px; height: 84px; margin: 4px; border-radius: 58% 42% 46% 54% / 44% 52% 48% 56%; box-shadow: 0 0 0 3px #1e5d54, 0 0 0 5px #c9a257; }
+        .rs__step:nth-child(3n+2) img { border-radius: 40% 60% 56% 44% / 58% 42% 58% 42%; }
+        .rs__step:nth-child(3n) img { border-radius: 52% 48% 38% 62% / 40% 58% 42% 60%; }
+        .rs__time { letter-spacing: 0.02em; text-transform: none; font-size: 1.05rem; font-weight: 600; color: #f0cf6a; }
+        .rs__num { width: 2.6rem; height: 2.4rem; border-radius: 58% 42% 46% 54% / 44% 52% 48% 56%; font-size: 1.15rem; }
+        .rs__price { max-width: 760px; }
+        .rs__part { background: rgba(250,245,236,0.1); }
+        .rs__part:first-child { border-radius: 34px 22px 38px 24px; }
+        .rs__part:last-child { border-radius: 24px 38px 22px 34px; }
+        .rs__fee { border: 0; padding: 0; font-family: var(--font-heading); font-size: 1.35rem; line-height: 1.3; color: #f0cf6a; font-weight: 500; }
+        .rs__tile { border: 0; background: #f3e9d6; padding: 1.3rem 1.4rem; }
+        .rs__tile:nth-child(odd) { border-radius: 34px 22px 38px 24px; }
+        .rs__tile:nth-child(even) { border-radius: 24px 38px 22px 34px; }
+        .rs__go { margin-top: 1.75rem; }
+        .rs__faq summary { font-size: 1.1rem; }
+        .rs__faq summary::after { color: #86651a; }
+        @media (min-width: 860px) {
+          .rs__who { grid-template-columns: 1fr 1fr; gap: 4.5rem; }
+          .rs__day { gap: 1.1rem 3rem; }
+          .rs__step { grid-template-columns: 124px minmax(0, 1fr); }
+          .rs__step img { width: 116px; height: 116px; }
+          .rs__leave { grid-template-columns: repeat(3, 1fr); }
+        }
       ` }} />
     </>
   );

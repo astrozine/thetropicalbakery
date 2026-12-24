@@ -3,8 +3,8 @@
  * (412px is the truth), desktop from 900px. Everything is prefixed bn-.
  */
 export const BRUNCH_CSS = `
-.bn { --bn-cocoa: #2a1a12; --bn-gold: #c9a257; --bn-gold-deep: #a8843f; --bn-cream: #faf5ec; --bn-sand: #f3ead8;
-  --bn-line: #eadfca; --bn-text: #594a42; --bn-muted: #7a6a61; --bn-green: #1e5d54; --bn-rose: #c8577a;
+.bn { --bn-cocoa: #2a1a12; --bn-gold: #c9a257; --bn-gold-deep: #86651a; --bn-cream: #faf5ec; --bn-sand: #f3ead8;
+  --bn-line: #eadfca; --bn-text: #594a42; --bn-muted: #594a42; --bn-green: #1e5d54; --bn-rose: #c8577a;
   background: var(--bn-cream); color: var(--bn-text); overflow-x: clip; }
 .bn *, .bn *::before, .bn *::after { box-sizing: border-box; }
 .bn img { max-width: 100%; }
@@ -12,9 +12,9 @@ export const BRUNCH_CSS = `
 
 .bn-wrap { width: min(1120px, 100%); margin: 0 auto; padding: 0 16px; }
 .bn-section { padding: 3.5rem 0; }
-.bn-kicker { color: var(--bn-gold-deep); font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; font-size: 0.94rem; margin: 0 0 0.6rem; }
-.bn-h2 { font-family: var(--font-heading); color: var(--bn-cocoa); font-size: clamp(1.45rem, 5vw, 2.3rem); line-height: 1.2; margin: 0 0 0.9rem; }
-.bn-h3 { font-family: var(--font-heading); color: var(--bn-cocoa); font-size: 1.1rem; line-height: 1.3; margin: 0 0 0.4rem; }
+.bn-kicker { color: #86651a; font-weight: 600; letter-spacing: 0.04em; font-size: 1rem; line-height: 1.35; margin: 0 0 0.6rem; }
+.bn-h2 { font-family: var(--font-heading); font-weight: 500; color: var(--bn-cocoa); font-size: clamp(2rem, 4.2vw, 3.2rem); line-height: 1.08; letter-spacing: -0.02em; margin: 0 0 0.9rem; text-wrap: balance; }
+.bn-h3 { font-family: var(--font-heading); font-weight: 500; color: var(--bn-cocoa); font-size: 1.4rem; line-height: 1.3; margin: 0 0 0.4rem; }
 .bn-lead { font-size: 1.05rem; line-height: 1.75; color: var(--bn-text); max-width: 640px; margin: 0 0 1.5rem; }
 .bn-muted { color: var(--bn-muted); font-size: 1rem; line-height: 1.6; margin: 0; }
 .bn-center { text-align: center; }
@@ -40,37 +40,9 @@ export const BRUNCH_CSS = `
 .bn-card { background: #fff; border: 1px solid var(--bn-line); border-radius: 22px; padding: 1.25rem; box-shadow: 0 10px 30px rgba(42,26,18,0.06); }
 
 /* ------------------------------------------------------------------ hero */
-.bn-hero { position: relative; isolation: isolate; overflow: hidden; background: #1d1511; color: #fff; padding: 1rem 0 3rem; }
 .bn-hero__bg { position: absolute; inset: 0; z-index: -2; background-size: cover; background-position: center; filter: brightness(0.42) saturate(1.1); transform: scale(1.06); }
 .bn-hero__shade { position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(29,21,17,0.2) 0%, rgba(29,21,17,0.75) 100%); }
-.bn-hero__photos { position: relative; width: min(92%, 440px); margin: 0 auto 1.2rem; padding: 0.4rem 0 0.4rem; }
-.bn-polaroid { position: relative; display: block; margin: 0; padding: 6px 6px 0; background: var(--bn-cream); border: 1px solid rgba(212,175,55,0.55); border-radius: 16px;
-  box-shadow: 0 18px 36px rgba(0,0,0,0.5); color: var(--bn-cocoa); }
-.bn-polaroid img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 11px; }
-.bn-polaroid figcaption { padding: 0.45rem 0.4rem 0.55rem; font-size: 0.925rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; text-align: center; }
-.bn-polaroid--a { width: 58%; transform: rotate(-3deg); z-index: 2; }
-.bn-polaroid--b { width: 54%; margin: -4.4rem 0 0 auto; transform: rotate(3.5deg); z-index: 3; }
-.bn-float { position: absolute; z-index: 4; border-radius: 50%; overflow: hidden; border: 4px solid var(--bn-cream); box-shadow: 0 12px 26px rgba(0,0,0,0.5); }
-.bn-float img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.bn-float--dolly { width: 24%; aspect-ratio: 1; top: -2%; right: 2%; transform: rotate(6deg); }
-.bn-float--treat { width: 24%; aspect-ratio: 1; bottom: 6%; left: 6%; transform: rotate(-8deg); border-radius: 14px; }
-.bn-hero__content { position: relative; z-index: 5; text-align: center; padding: 0 16px; max-width: 760px; margin: 0 auto; }
-.bn-hero__eyebrow { display: inline-block; color: var(--bn-gold); letter-spacing: 0.22em; text-transform: uppercase; font-size: 0.94rem; font-weight: 700;
-  border-bottom: 1px solid rgba(212,175,55,0.45); padding-bottom: 0.45rem; margin-bottom: 1rem; }
-.bn-hero__title { font-family: var(--font-heading); font-size: clamp(1.85rem, 8vw, 4.2rem); line-height: 1.1; margin: 0 0 1rem; text-shadow: 0 4px 30px rgba(0,0,0,0.5); color: #fff; }
-.bn-hero__text { font-size: clamp(1rem, 3.6vw, 1.22rem); line-height: 1.75; color: rgba(255,255,255,0.88); margin: 0 auto 1.6rem; max-width: 600px; font-weight: 300; }
-.bn-hero__ctas { display: flex; gap: 0.7rem; justify-content: center; flex-wrap: wrap; }
-.bn-hero__proof { margin-top: 1.2rem; display: flex; gap: 0.4rem 1.2rem; justify-content: center; flex-wrap: wrap; font-size: 0.975rem; color: rgba(255,255,255,0.8); }
-@media (min-width: 900px) {
-  .bn-hero { min-height: min(88vh, 820px); display: flex; align-items: center; padding: 5rem 0; }
-  .bn-hero__photos { position: absolute; top: 0; bottom: 0; left: 50%; width: min(1180px, 100%); transform: translateX(-50%); margin: 0; padding: 0; pointer-events: none; }
-  .bn-polaroid--a { position: absolute; top: 14%; left: 1%; width: clamp(200px, 22vw, 300px); transform: rotate(-5deg); }
-  .bn-polaroid--b { position: absolute; bottom: 12%; right: 1%; width: clamp(200px, 22vw, 300px); margin: 0; transform: rotate(4deg); }
-  .bn-float--dolly { width: 110px; top: 16%; right: 14%; }
-  .bn-float--treat { width: 100px; bottom: 16%; left: 14%; }
-  .bn-hero__content { max-width: 540px; }
-  .bn-hero__title { font-size: clamp(2rem, 3.6vw, 3.3rem); }
-}
+.bn-hero__eyebrow { display: block; color: #f0cf6a; font-size: 1rem; font-weight: 600; letter-spacing: 0.04em; margin-bottom: 1rem; }
 
 /* --------------------------------------------------------------- agenda */
 .bn-agenda { display: grid; gap: 1.25rem; grid-template-columns: minmax(0, 1fr); }
@@ -133,16 +105,9 @@ textarea.bn-input { min-height: 96px; resize: vertical; line-height: 1.55; }
 .bn-perk b { display: block; color: var(--bn-cocoa); margin-bottom: 0.2rem; }
 .bn-perk p { margin: 0; font-size: 1rem; line-height: 1.55; }
 
-.bn-dark { background: #2b1e17; color: rgba(255,255,255,0.86); }
-.bn-dark .bn-h2, .bn-dark .bn-h3 { color: #fff; }
-.bn-dark .bn-lead { color: rgba(255,255,255,0.82); }
-.bn-dark .bn-kicker { color: var(--bn-gold); }
 
 .bn-host { display: grid; gap: 1.5rem; grid-template-columns: minmax(0, 1fr); align-items: center; }
 @media (min-width: 860px) { .bn-host { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); } }
-.bn-host__photo { position: relative; width: min(320px, 80%); margin: 0 auto; }
-.bn-host__photo img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 28px; border: 6px solid var(--bn-cream); box-shadow: 0 24px 50px rgba(0,0,0,0.45); transform: rotate(-3deg); }
-.bn-host__sig { position: absolute; bottom: -14px; right: -6px; background: var(--bn-gold); color: #2b1e17; font-weight: 800; border-radius: 999px; padding: 0.4rem 0.9rem; font-size: 0.975rem; transform: rotate(4deg); }
 
 .bn-who { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 
@@ -309,7 +274,6 @@ textarea.bn-input { min-height: 96px; resize: vertical; line-height: 1.55; }
   .bn-moment img { aspect-ratio: 16 / 10; }
   .bn-venue { flex: 0 0 46%; scroll-snap-align: start; }
   .bn-who > * { flex: none; white-space: nowrap; }
-  .bn-host__photo { width: min(200px, 60%); }
 }
 .bn-faq-more > summary { display: flex; justify-content: center; min-height: 44px; align-items: center; cursor: pointer; list-style: none; font-weight: 700; color: var(--bn-cocoa); text-decoration: underline; text-underline-offset: 4px; margin-top: 0.6rem; }
 .bn-faq-more > summary::-webkit-details-marker { display: none; }
@@ -319,24 +283,14 @@ textarea.bn-input { min-height: 96px; resize: vertical; line-height: 1.55; }
 /* ------------------------------------------------------------------ Brazilian luxury pass (2026-11-28)
    Square caps buttons, flat gold, Burle Marx beds with the gold double contour instead of tilted polaroids,
    and the decorative emoji tiles hidden (the words stay). Looks only. */
-.bn-btn { border-radius: 2px; text-transform: uppercase; letter-spacing: 0.13em; font-size: 0.94rem; font-weight: 600; }
+.bn-btn { min-height: 56px; border-radius: 0; letter-spacing: 0.03em; font-size: 1.05rem; font-weight: 600; }
 .bn-btn--gold { background: var(--bn-gold); color: #2a1a12; box-shadow: none; }
 .bn-btn--ghost { background: transparent; }
 .bn-btn--light { background: transparent; border-color: rgba(201,162,87,0.6); }
-.bn-chip { border-radius: 2px; text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.9rem; font-weight: 600; }
+.bn-chip { border-radius: 0; font-size: 1rem; font-weight: 600; }
 .bn-card, .bn-event, .bn-moment, .bn-perk, .bn-venue, .bn-buy, .bn-ticket, .bn-option, .bn-person, .bn-empty { border-radius: 4px; }
 .bn-stack li, .bn-faq details, .bn-sponsor, .bn-method, .bn-input, .bn-room-tab { border-radius: 4px; }
 .bn-seats__bar span { background: var(--bn-gold); }
-.bn-polaroid { padding: 0; border: 0; background: none; border-radius: 0; box-shadow: none; }
-.bn-polaroid img { border-radius: 999px 999px 6px 6px / 60% 60% 6px 6px; box-shadow: 0 0 0 4px #2a1a12, 0 0 0 6px var(--bn-gold); }
-.bn-polaroid--b img { border-radius: 6px 120px 6px 6px; }
-.bn-polaroid figcaption { color: #e8c77e; font-family: var(--font-heading); font-style: italic; text-transform: none; letter-spacing: 0; font-size: 0.95rem; font-weight: 500; line-height: 1.25; text-align: left; padding: 0.5rem 0 0; }
-.bn-polaroid--b figcaption { text-align: right; }
-.bn-polaroid--a, .bn-polaroid--b { transform: none; }
-.bn-float { box-shadow: 0 0 0 4px var(--bn-gold); border-color: #2a1a12; transform: none; }
-.bn-float--treat { border-radius: 999px 999px 6px 6px; }
-.bn-host__photo img { transform: none; border-radius: 999px 999px 6px 6px / 50% 50% 6px 6px; border: 0; box-shadow: 0 0 0 4px #2a1a12, 0 0 0 6px var(--bn-gold), 14px 14px 0 6px #ee8c9c; }
-.bn-host__sig { transform: none; border-radius: 2px; text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.9rem; font-weight: 600; }
 .bn-ev-cover { transform: none; border: 0; border-radius: 999px 999px 6px 6px / 40% 40% 6px 6px; box-shadow: 0 0 0 4px #2a1a12, 0 0 0 6px var(--bn-gold); }
 @media (min-width: 960px) { .bn-ev-cover { transform: none; } }
 .bn-moment img, .bn-gallery img { border-radius: 4px; }
@@ -344,4 +298,63 @@ textarea.bn-input { min-height: 96px; resize: vertical; line-height: 1.55; }
 .bn-perk__icon, .bn-venue > span[aria-hidden], .bn-empty__icon { display: none; }
 .bn-perk { grid-template-columns: minmax(0, 1fr); border-left: 3px solid var(--bn-gold); }
 .bn-date { border-radius: 2px; }
+
+/* ------------------------------------------------------------------ Garden look of /brunch (2026-12-23): colour grounds with winding
+   borders (GardenEdge), gold rules instead of white boxes. The hero is GardenHero. */
+.bn-sand { background: #f3e9d6; }
+.bn-teal { background: #1e5d54; color: #faf5ec; }
+.bn-teal .bn-h2 { color: #faf5ec; }
+.bn-teal .bn-kicker { color: #f0cf6a; }
+.bn-card, .bn-event, .bn-moment, .bn-buy, .bn-ticket, .bn-empty { border-radius: 0; box-shadow: none; }
+.bn-empty { border: 1.5px solid var(--bn-gold); background: none; text-align: left; padding: clamp(1.4rem, 4vw, 2.4rem); }
+.bn-empty .bn-notify { justify-content: flex-start; }
+.bn-event { border: 1.5px solid var(--bn-gold); }
+.bn-event:hover { box-shadow: none; }
+
+.bn-wrap.bn-section { padding-left: 16px; padding-right: 16px; }
+.bn-moments { margin-top: 1.8rem; gap: 2rem; }
+.bn-moment { background: none; border: 0; overflow: visible; }
+.bn-moment img { aspect-ratio: 1; box-shadow: 0 0 0 5px #f3e9d6, 0 0 0 7.5px var(--bn-gold); }
+.bn-moment:nth-child(4n+1) img { border-radius: 58% 42% 46% 54% / 44% 52% 48% 56%; }
+.bn-moment:nth-child(4n+2) img { border-radius: 42% 58% 60% 40% / 55% 42% 58% 45%; }
+.bn-moment:nth-child(4n+3) img { border-radius: 52% 48% 38% 62% / 60% 45% 55% 40%; }
+.bn-moment:nth-child(4n) img { border-radius: 46% 54% 58% 42% / 48% 60% 40% 52%; }
+.bn-moment div { padding: 1.4rem 0.2rem 0; }
+.bn-moment b { font-family: var(--font-heading); font-weight: 500; font-size: 1.35rem; line-height: 1.2; margin-bottom: 0.4rem; }
+.bn-moment p { font-size: 1.05rem; }
+.bn-step { width: auto; height: auto; background: none; color: #86651a; font-family: var(--font-heading); font-weight: 500; font-size: 1.35rem; margin-right: 0.55rem; }
+
+.bn-value { display: grid; gap: 3rem; grid-template-columns: minmax(0, 1fr); }
+.bn-teal .bn-stack { gap: 0; }
+.bn-teal .bn-stack li { background: none; border: 0; border-top: 1.5px solid rgba(201,162,87,0.75); padding: 0.85rem 0 0.85rem 1.7rem; font-size: 1.08rem; }
+.bn-teal .bn-stack li::before { content: ''; left: 0; top: 1.4rem; width: 14px; height: 11px; border-radius: 58% 42% 46% 54% / 44% 52% 48% 56%; background: #ee8c9c; }
+.bn-teal .bn-perks { gap: 0; grid-template-columns: minmax(0, 1fr); }
+.bn-teal .bn-perk { background: none; border: 0; border-top: 1.5px solid rgba(201,162,87,0.75); padding: 1rem 0; }
+.bn-teal .bn-perk b { font-family: var(--font-heading); font-weight: 500; font-size: 1.4rem; line-height: 1.2; color: #f0cf6a; }
+.bn-teal .bn-perk p { font-size: 1.05rem; }
+@media (min-width: 900px) { .bn-value { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4.5rem; } .bn-host { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 4rem; } }
+.bn-host .gp { max-width: 520px; margin: 0 auto; }
+
+.bn-who { gap: 0.4rem 1.2rem; font-size: 1.08rem; color: var(--bn-cocoa); }
+.bn-who > span:not(.bn-chip)::before { content: ''; display: inline-block; width: 11px; height: 9px; border-radius: 58% 42% 46% 54% / 44% 52% 48% 56%; background: #ee8c9c; margin-right: 0.5rem; vertical-align: middle; }
+
+.bn-sand .bn-venues { gap: 0 2.4rem; }
+.bn-sand .bn-venue { background: none; border: 0; border-top: 1.5px solid var(--bn-gold); border-radius: 0; padding: 1rem 0 1.4rem; }
+.bn-sand .bn-venue b { font-family: var(--font-heading); font-weight: 500; font-size: 1.35rem; line-height: 1.2; }
+.bn-sand .bn-venue p { font-size: 1.05rem; }
+.bn-invite { display: grid; gap: 0.75rem; justify-items: start; margin-top: 1.6rem; padding: clamp(1.6rem, 4vw, 2.6rem); padding-right: clamp(2.2rem, 9vw, 7rem); background: #e2b04a; border-radius: 0 0 clamp(70px, 11vw, 150px) 0; }
+.bn-invite .bn-h3 { font-size: clamp(1.5rem, 2.6vw, 2.1rem); }
+.bn-invite .bn-muted { color: var(--bn-cocoa); font-size: 1.08rem; max-width: 60ch; }
+
+.bn-faq { gap: 0; border-bottom: 1.5px solid var(--bn-gold); }
+.bn-faq details { background: none; border: 0; border-top: 1.5px solid var(--bn-gold); border-radius: 0; padding: 0.3rem 0; }
+.bn-faq summary { font-size: 1.12rem; min-height: 54px; }
+.bn-faq p { font-size: 1.06rem; }
+.bn-faq-more > .bn-faq { margin-top: 0; }
+@media (max-width: 699px) {
+  .bn-who { flex-wrap: wrap; overflow: visible; margin-right: 0; padding-right: 0; }
+  .bn-teal .bn-perks, .bn-sand .bn-venues { display: block; margin-right: 0; padding-right: 0; }
+  .bn-moments { gap: 1rem; scroll-padding-left: 8px; margin-left: -16px; padding: 10px 16px 0.4rem; }
+  .bn-moment { flex-basis: 66%; }
+}
 `;

@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { optimizedSrc } from '@/lib/thumbs';
+import { GardenEdge, GardenHero } from '@/components/garden/GardenPlan';
 import { courseBySlug } from '@/lib/courseContent';
 import { trackMeta } from '@/lib/metaPixel';
 import { STORE_WHATSAPP } from '@/lib/siteContact';
@@ -25,7 +25,7 @@ function todaySP() {
   return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo' }).format(new Date());
 }
 
-function Book({ className = 'cx-btn cx-btn-gold' }: { className?: string }) {
+function Book({ className = 'gd-btn gd-btn--gold' }: { className?: string }) {
   return (
     <a
       href={waHref}
@@ -47,36 +47,29 @@ export default function OpenClassPage() {
 
   return (
     <main className="cx-page">
-      <section className="cx-hero">
-        <div className="cx-hero-bg" style={{ backgroundImage: `url("${optimizedSrc(course?.heroImage ?? '/assets/surfers_retreat_treats_1789884582282.jpg', 1080)}")` }} aria-hidden />
-        <div className="cx-hero-in">
-          <span className="cx-eyebrow">{past ? `Aula de doces · todo dia às ${WORKSHOP_START}` : `Turma aberta · ${OPEN_CLASS.long}`}</span>
-          <h1>Uma tarde fazendo doces com a Chef Dolly</h1>
-          <p className="cx-hero-tag">
-            Na cozinha da Dolly em Itamambuca, a poucos passos do mar. Você põe a mão na massa, prova tudo e leva as receitas.
-            100% vegano e sem trigo.
-          </p>
-          <ul className="cx-facts">
-            <li className="cx-fact-main">📅 {past ? 'Todo dia' : OPEN_CLASS.short} · {WORKSHOP_START} às {endHour}</li>
-            <li>📍 Itamambuca</li>
-            <li>🗣️ Em {OPEN_CLASS.languages}</li>
-            <li>💛 {WORKSHOP_PRICE_SHORT}</li>
-            {!past && <li>👥 {OPEN_CLASS.spotsLeft > 0 ? `Restam ${OPEN_CLASS.spotsLeft} vagas` : 'Turma lotada'}</li>}
-          </ul>
-          {past ? (
-            <div className="cx-hero-actions">
-              <Link href="/cursos" className="cx-btn cx-btn-gold">Escolher o meu dia</Link>
-            </div>
-          ) : (
-            <div className="cx-hero-actions"><Book /></div>
-          )}
-          <p className="cx-hero-note">
-            {past
-              ? (over ? 'Essa turma já aconteceu.' : 'Essa turma lotou.') + ' Você pode marcar uma aula no dia que preferir.'
-              : 'Você reserva pelo WhatsApp e a Dolly confirma a sua vaga.'}
-          </p>
+      <GardenHero
+        kicker={past ? `Aula de doces · todo dia às ${WORKSHOP_START}` : `Turma aberta · ${OPEN_CLASS.long}`}
+        title="Uma tarde fazendo doces com a Chef Dolly"
+        text="Na cozinha da Dolly em Itamambuca, a poucos passos do mar. Você põe a mão na massa, prova tudo e leva as receitas. 100% vegano e sem trigo."
+        desk="portraitDesk" phone="portraitPhone"
+        photos={[{ src: '/dolly/dolly-tray.jpg', alt: 'Chef Dolly com uma tábua de doces', pos: '50% 60%', w: 1080 }, ...(course?.floating ?? []).slice(0, 2).map(src => ({ src, alt: '' }))]}
+      >
+        <ul className="gh-facts">
+          <li>{past ? 'Todo dia' : OPEN_CLASS.short}, {WORKSHOP_START} às {endHour}</li>
+          <li>Itamambuca</li>
+          <li>Em {OPEN_CLASS.languages}</li>
+          <li>{WORKSHOP_PRICE_SHORT}</li>
+          {!past && <li>{OPEN_CLASS.spotsLeft > 0 ? `Restam ${OPEN_CLASS.spotsLeft} vagas` : 'Turma lotada'}</li>}
+        </ul>
+        <div className="gh-actions">
+          {past ? <Link href="/cursos" className="gd-btn gd-btn--gold">Escolher o meu dia</Link> : <Book />}
         </div>
-      </section>
+        <p className="gh-note">
+          {past
+            ? (over ? 'Essa turma já aconteceu.' : 'Essa turma lotou.') + ' Você pode marcar uma aula no dia que preferir.'
+            : 'Você reserva pelo WhatsApp e a Dolly confirma a sua vaga.'}
+        </p>
+      </GardenHero>
 
       {course && (
         <section className="cx-sec">
@@ -97,24 +90,26 @@ export default function OpenClassPage() {
         </section>
       )}
 
+      <GardenEdge from="#faf5ec" band="#ee8c9c" to="#2a1a12" shape="a" />
       <section className="cx-cta">
         <div className="cx-wrap">
-          <h2 className="cx-h2">{past ? 'Quer uma aula só sua?' : `${OPEN_CLASS.long}, às ${WORKSHOP_START}`}</h2>
-          <div className="cx-hero-actions" style={{ marginTop: '1rem' }}>
-            {past ? <Link href="/cursos" className="cx-btn cx-btn-gold">Ver as aulas</Link> : <Book />}
+          <h2 className="gd-h2 gd-h2--light">{past ? 'Quer uma aula só sua?' : `${OPEN_CLASS.long}, às ${WORKSHOP_START}`}</h2>
+          <div className="gh-actions">
+            {past ? <Link href="/cursos" className="gd-btn gd-btn--gold">Ver as aulas</Link> : <Book />}
           </div>
           {!past && (
-            <p className="cx-hero-note" lang="en">
+            <p className="gh-note" lang="en">
               Visiting? This class is taught in English and Portuguese. Tap the button to book on WhatsApp.
             </p>
           )}
           {!past && (
-            <p className="cx-hero-note">
+            <p className="gh-note">
               Prefere outro dia? <Link href="/cursos" style={{ color: '#f0cf6a', fontWeight: 700 }}>Marque uma aula particular</Link>.
             </p>
           )}
         </div>
       </section>
+      <div style={{ height: 80, marginBottom: -80, background: '#2a1a12' }} />
     </main>
   );
 }

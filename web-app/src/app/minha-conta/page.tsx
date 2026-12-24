@@ -18,6 +18,8 @@ import { allergensFrom, dietTagsFrom, legacyFlags, normalizeDiet, tagsFromLegacy
 import type { Journey } from '@/lib/loyalty';
 import type { Agenda } from '@/lib/agenda';
 import { supabase } from '@/lib/supabase';
+import GardenPlan, { GardenEnd } from '@/components/garden/GardenPlan';
+import '@/components/partners.css';
 import { ACCOUNT_CSS } from './accountStyles';
 
 const labelStyle: React.CSSProperties = {
@@ -321,22 +323,26 @@ export default function MyAccountPage() {
 
   if (loading || !user) {
     return (
-      <main style={{ minHeight: '100vh', paddingTop: '8rem', paddingBottom: '6rem', background: 'var(--color-background)' }}>
-        <div className="container" style={{ maxWidth: '720px', margin: '0 auto', padding: '0 1.5rem' }}>
-          <h1 style={{ fontSize: 'clamp(2rem, 5vw, 2.75rem)', fontFamily: 'var(--font-heading)', color: 'var(--color-primary)', marginBottom: '0.5rem' }}>
-            Minha Conta
-          </h1>
-          {loading ? (
-            <p style={{ color: '#7a6a61' }}>Carregando...</p>
-          ) : (
-            <>
-              <p style={{ color: '#594a42', lineHeight: 1.8, marginBottom: '2rem' }}>
-                Entre para ver suas aulas, retiros e pedidos com a Dolly, e deixar seus dados prontos para a próxima vez.
-              </p>
-              <LoginPanel />
-            </>
-          )}
-        </div>
+      <main className="pt" style={{ minHeight: 0 }}>
+        <section className="pt-sec" style={{ minHeight: '70vh' }}>
+          <div className="pt-wrap pt-why">
+            <div>
+              <h1 className="gd-h2">Minha Conta</h1>
+              {loading ? (
+                <p className="gd-lead">Carregando...</p>
+              ) : (
+                <>
+                  <p className="gd-lead" style={{ marginBottom: '1.6rem' }}>
+                    Entre para ver suas aulas, retiros e pedidos com a Dolly, e deixar seus dados prontos para a próxima vez.
+                  </p>
+                  <LoginPanel />
+                </>
+              )}
+            </div>
+            <GardenPlan plan="dolly" photos={[{ src: '/dolly/dolly-portrait.jpg', alt: 'Dolly', w: 1080 }]} />
+          </div>
+        </section>
+        <GardenEnd from="#faf5ec" />
       </main>
     );
   }

@@ -4,15 +4,15 @@ import Link from 'next/link';
 import React, { useState } from 'react';
 import { supabase } from '@/lib/supabase';
 import { pingAlerts } from '@/lib/pingAlerts';
-import StripedBackground from '@/components/StripedBackground';
-import ScrollReveal from '@/components/ScrollReveal';
+import { GardenEdge, GardenEnd, GardenHero } from '@/components/garden/GardenPlan';
 import PayEstimator from '@/components/PayEstimator';
+import '@/components/partners.css';
+import './careers.css';
 import FormSideRails, { RailCard, RailSteps } from '@/components/FormSideRails';
 
 const ROLES = [
   {
     id: 'confeitaria',
-    icon: '🍰',
     title: 'Confeitaria & Produção',
     summary: 'Fazer os doces com a Dolly, na cozinha em Itamambuca.',
     looking: [
@@ -25,7 +25,6 @@ const ROLES = [
   },
   {
     id: 'entrega',
-    icon: '🛵',
     title: 'Entregas',
     summary: 'Levar as caixas até a casa dos assinantes, aos sábados.',
     looking: [
@@ -38,7 +37,6 @@ const ROLES = [
   },
   {
     id: 'compras',
-    icon: '🥥',
     title: 'Compras & Seleção de Ingredientes',
     summary: 'Escolher a matéria-prima. É a função que mais define a qualidade da caixa.',
     looking: [
@@ -53,14 +51,12 @@ const ROLES = [
 ];
 
 const labelStyle: React.CSSProperties = {
-  display: 'block', fontSize: '0.925rem', fontWeight: 600, color: 'var(--color-primary)',
-  marginBottom: '0.4rem', textTransform: 'uppercase', letterSpacing: '0.08em',
+  display: 'block', fontSize: '1.05rem', fontWeight: 600, lineHeight: 1.35, color: '#2a1a12', marginBottom: '0.4rem',
 };
 
 const inputStyle: React.CSSProperties = {
-  width: '100%', padding: '0.85rem 1rem', border: '1px solid rgba(212,175,55,0.5)',
-  borderRadius: '8px', background: 'rgba(255,255,255,0.85)', fontFamily: 'var(--font-body)',
-  fontSize: '1rem', outline: 'none',
+  width: '100%', minHeight: '54px', padding: '0.8rem 1rem', border: '1.5px solid #cdb98f', borderRadius: 0,
+  background: '#fff', fontFamily: 'var(--font-body)', fontSize: '1.05rem', color: '#2a1a12',
 };
 
 export default function CareersPage() {
@@ -114,18 +110,18 @@ export default function CareersPage() {
   const role = ROLES.find(r => r.id === form.role);
   const rail = (
     <>
-      <RailCard title={role ? `${role.icon} ${role.title}` : 'Vagas abertas'}>
+      <RailCard title={role ? role.title : 'Vagas abertas'}>
         {role ? (
           <>
             <p style={{ margin: 0, fontSize: '0.97rem', color: '#594a42', lineHeight: 1.5 }}><strong>Quando:</strong> {role.when}</p>
-            <p style={{ margin: '0.5rem 0 0', fontSize: '0.96rem', color: '#7a6a61', lineHeight: 1.5 }}>{role.summary}</p>
+            <p style={{ margin: '0.5rem 0 0', fontSize: '0.96rem', color: '#594a42', lineHeight: 1.5 }}>{role.summary}</p>
           </>
         ) : (
           <div style={{ display: 'grid', gap: '0.4rem' }}>
             {ROLES.map(r => (
               <p key={r.id} style={{ margin: 0, fontSize: '0.97rem', color: '#594a42', lineHeight: 1.4 }}>
-                <span aria-hidden>{r.icon}</span> <strong>{r.title}</strong><br />
-                <span style={{ color: '#7a6a61', fontSize: '0.94rem' }}>{r.when}</span>
+                <strong>{r.title}</strong><br />
+                <span style={{ color: '#594a42', fontSize: '0.94rem' }}>{r.when}</span>
               </p>
             ))}
           </div>
@@ -142,144 +138,69 @@ export default function CareersPage() {
   );
 
   return (
-    <main style={{ background: 'var(--color-background)' }}>
-
-      <StripedBackground tone="dark" bandHeight={92} image="/textures/copacabana-baker.webp" imagePosition="75% 30%" style={{ paddingTop: 'clamp(4.5rem, 12vw, 9rem)', paddingBottom: 'clamp(3.5rem, 7vw, 5.5rem)' }}>
-        <div style={{ maxWidth: '760px', margin: '0 auto', padding: '0 1.5rem', textAlign: 'center' }}>
-          <img src="/logo-gold.webp" alt="" style={{ height: 'clamp(64px, 10vw, 88px)', margin: '0 auto 1.75rem', display: 'block' }} />
-          <span style={{
-            display: 'inline-block', border: '1px solid rgba(212,175,55,0.6)', color: '#c9a257',
-            padding: '0.4rem 1.1rem', borderRadius: '30px', fontSize: '0.95rem',
-            textTransform: 'uppercase', letterSpacing: '0.16em', marginBottom: '1.5rem',
-          }}>
-            Ubatuba · Perequê-Açu · Taquaral · Praia do Prumirim
-          </span>
-          <h1 style={{
-            fontFamily: 'var(--font-heading)', fontSize: 'clamp(2.2rem, 6.5vw, 4rem)',
-            lineHeight: 1.1, color: '#faf5ec', marginBottom: '1.25rem',
-          }}>
-            Trabalhe com a gente<br />aqui do seu lado da praia
-          </h1>
-          <p style={{ fontSize: 'clamp(1rem, 2.3vw, 1.15rem)', color: 'rgba(253,250,243,0.85)', lineHeight: 1.85 }}>
-            Somos uma confeitaria pequena em Itamambuca, crescendo devagar e com cuidado.
-            Estamos montando a equipe que vai fazer, escolher e entregar as caixas de cada semana —
-            gente da nossa região, que conhece as estradas e as praias tão bem quanto a gente.
-          </p>
+    <main className="pt">
+      <GardenHero
+        kicker="Ubatuba · Perequê-Açu · Taquaral · Praia do Prumirim"
+        title="Trabalhe com a gente aqui do seu lado da praia" long
+        text="Somos uma confeitaria pequena em Itamambuca, crescendo devagar e com cuidado. Estamos montando a equipe que vai fazer, escolher e entregar as caixas de cada semana — gente da nossa região, que conhece as estradas e as praias tão bem quanto a gente."
+        desk="portraitDesk" phone="portraitPhone"
+        photos={[
+          { src: '/dolly/dolly-tray.jpg', alt: 'Dolly com uma bandeja de doces', w: 1080 },
+          { src: '/box1.jpg', alt: 'Caixa de doces da semana' },
+          { src: '/retreats/Beach shot Itamambuca.webp', alt: 'Praia de Itamambuca' },
+        ]}
+      >
+        <div className="gh-actions">
+          <a href="#vagas" className="gd-btn gd-btn--gold">Ver as vagas</a>
         </div>
-      </StripedBackground>
+      </GardenHero>
 
       {/* Roles */}
-      <section style={{ padding: 'clamp(2.25rem, 8vw, 6rem) 1.5rem' }}>
-        <div style={{ maxWidth: '1150px', margin: '0 auto' }}>
-          <h2 style={{
-            fontFamily: 'var(--font-heading)', fontSize: 'clamp(1.8rem, 5vw, 2.8rem)',
-            color: 'var(--color-primary)', textAlign: 'center', marginBottom: '3rem',
-          }}>
-            Vagas abertas
-          </h2>
-
-          <div className="tb-rail" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '1.75rem' }}>
+      <section id="vagas" className="pt-sec" style={{ scrollMarginTop: '5rem' }}>
+        <div className="pt-wrap">
+          <h2 className="gd-h2 pt-head">Vagas abertas</h2>
+          <div className="tc-roles">
             {ROLES.map(role => (
-              <ScrollReveal key={role.id}>
-                <div style={{
-                  background: '#fff', border: '1px solid #e8e1d7', borderRadius: '20px',
-                  padding: '2rem 1.75rem', height: '100%', display: 'flex', flexDirection: 'column',
-                  boxShadow: '0 8px 24px rgba(42,26,18,0.06)',
-                }}>
-                  <div style={{ fontSize: '2rem', marginBottom: '1rem' }}>{role.icon}</div>
-                  <h3 style={{
-                    fontFamily: 'var(--font-heading)', fontSize: '1.5rem',
-                    color: 'var(--color-primary)', marginBottom: '0.6rem',
-                  }}>
-                    {role.title}
-                  </h3>
-                  <p style={{ color: '#7a6a61', lineHeight: 1.7, marginBottom: '1.5rem', fontSize: '1rem' }}>
-                    {role.summary}
-                  </p>
-
-                  <p style={{ ...labelStyle, marginBottom: '0.75rem' }}>O que buscamos</p>
-                  <ul style={{ listStyle: 'none', padding: 0, margin: '0 0 1.5rem 0', flexGrow: 1 }}>
-                    {role.looking.map(item => (
-                      <li key={item} style={{
-                        display: 'flex', gap: '0.6rem', alignItems: 'flex-start',
-                        color: '#594a42', lineHeight: 1.7, marginBottom: '0.65rem', fontSize: '1rem',
-                      }}>
-                        <span style={{ color: '#c9a257', flexShrink: 0 }}>✦</span>
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-
-                  <p style={{ fontSize: '0.96rem', color: '#7a6a61', marginBottom: '1.5rem' }}>
-                    <strong style={{ color: 'var(--color-primary)' }}>Quando:</strong> {role.when}
-                  </p>
-
-                  <button
-                    onClick={() => pickRole(role.id)}
-                    style={{
-                      width: '100%', padding: '0.9rem', borderRadius: '10px', cursor: 'pointer',
-                      border: 'none', background: 'var(--color-primary)', color: '#faf5ec',
-                      fontWeight: 700, fontSize: '1rem',
-                    }}
-                  >
-                    Quero esta vaga
-                  </button>
+              <article key={role.id} className="tc-role">
+                <div className="tc-role__head">
+                  <h3>{role.title}</h3>
+                  <p>{role.summary}</p>
                 </div>
-              </ScrollReveal>
+                <h4>O que buscamos</h4>
+                <ul className="pt-list">{role.looking.map(item => <li key={item}>{item}</li>)}</ul>
+                <p className="tc-role__when"><strong>Quando:</strong> {role.when}</p>
+                <button type="button" onClick={() => pickRole(role.id)} className="gd-btn gd-btn--ink">Quero esta vaga</button>
+              </article>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Pay estimator */}
-      <section style={{ padding: '0 1.5rem clamp(2rem, 5vw, 3rem)' }}>
-        <div style={{ maxWidth: '640px', margin: '0 auto' }}>
-          {/* Behind one tap (2026-11-13: shorter pages) */}
-          <details className="tc-pay">
-            <summary>💰 Quanto você ganharia? Ver a estimativa</summary>
-            <PayEstimator />
-          </details>
-          <style>{`
-            .tc-pay > summary { display: flex; justify-content: center; align-items: center; gap: 0.4rem; min-height: 52px; padding: 0.6rem 1.2rem; cursor: pointer; list-style: none; font-weight: 700; color: var(--color-primary); background: #fff; border: 1px solid #e8e1d7; border-radius: 16px; }
-            .tc-pay > summary::-webkit-details-marker { display: none; }
-            .tc-pay > summary::after { content: '+'; color: #c9a257; font-size: 1.3rem; margin-left: 0.3rem; }
-            .tc-pay[open] > summary { display: none; }
-          `}</style>
-        </div>
-      </section>
+      {/* Pay estimator, behind one tap (2026-11-13: shorter pages) */}
+      <div className="pt-wrap" style={{ paddingBottom: '1.5rem' }}>
+        <details className="tc-pay">
+          <summary>Quanto você ganharia? Ver a estimativa</summary>
+          <PayEstimator />
+        </details>
+      </div>
+      <GardenEdge from="#faf5ec" band="#ee8c9c" to="#f3e9d6" shape="a" />
 
       {/* Application form */}
-      <StripedBackground tone="light" bandHeight={72} style={{ padding: 'clamp(2.25rem, 8vw, 6rem) 1.5rem' }}>
-        <div id="candidatar" style={{ maxWidth: '720px', margin: '0 auto' }}>
+      <section id="candidatar" className="pa">
+        <div style={{ maxWidth: '720px', margin: '0 auto' }}>
           {done ? (
-            <div style={{
-              background: '#fff', border: '1px solid rgba(212,175,55,0.5)', borderRadius: '20px',
-              padding: 'clamp(2rem, 5vw, 3rem)', textAlign: 'center',
-            }}>
-              <img src="/logo-gold.webp" alt="" style={{ height: '68px', margin: '0 auto 1.5rem', display: 'block' }} />
-              <h3 style={{ fontFamily: 'var(--font-heading)', fontSize: '1.9rem', color: 'var(--color-primary)', marginBottom: '1rem' }}>
-                Candidatura enviada
-              </h3>
-              <p style={{ color: '#594a42', lineHeight: 1.8 }}>
+            <>
+              <h2 className="gd-h2">Candidatura enviada</h2>
+              <p className="gd-lead">
                 Obrigado, {form.full_name.split(' ')[0]}. Vamos ler com atenção e, se fizer sentido,
                 chamamos você no WhatsApp para conversar.
               </p>
-            </div>
+            </>
           ) : (
             <FormSideRails formWidth={720} rail={rail}>
-            <form onSubmit={handleSubmit} style={{
-              background: '#fff', border: '1px solid #e8e1d7', borderRadius: '20px',
-              padding: 'clamp(1.5rem, 4vw, 2.5rem)',
-            }}>
-              <h2 style={{
-                fontFamily: 'var(--font-heading)', fontSize: 'clamp(1.6rem, 4vw, 2.2rem)',
-                color: 'var(--color-primary)', marginBottom: '0.5rem', textAlign: 'center',
-              }}>
-                Candidatar-se
-              </h2>
-              <p style={{ color: '#7a6a61', fontSize: '1rem', textAlign: 'center', marginBottom: '2rem' }}>
-                Não precisa de currículo formal. Conte quem você é.
-              </p>
+            <form onSubmit={handleSubmit}>
+              <h2 className="gd-h2">Candidatar-se</h2>
+              <p className="gd-lead" style={{ marginBottom: '1.8rem' }}>Não precisa de currículo formal. Conte quem você é.</p>
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
                 <div>
@@ -293,11 +214,11 @@ export default function CareersPage() {
                           type="button"
                           onClick={() => setForm({ ...form, role: r.id })}
                           style={{
-                            padding: '0.55rem 1.1rem', borderRadius: '20px', border: '1px solid',
-                            borderColor: on ? '#c9a257' : '#e8e1d7',
-                            background: on ? 'rgba(212,175,55,0.15)' : 'transparent',
-                            color: on ? '#2a1a12' : '#7a6a61', fontWeight: on ? 700 : 500,
-                            fontSize: '0.99rem', cursor: 'pointer',
+                            minHeight: '48px', padding: '0.55rem 1.1rem', border: '1.5px solid',
+                            borderColor: on ? '#1e5d54' : '#cdb98f',
+                            background: on ? '#1e5d54' : '#fff',
+                            color: on ? '#faf5ec' : '#2a1a12', fontWeight: 600,
+                            fontSize: '1.05rem', cursor: 'pointer',
                           }}
                         >
                           {on ? '✓ ' : ''}{r.title}
@@ -381,8 +302,8 @@ export default function CareersPage() {
               <button
                 type="submit"
                 disabled={submitting}
-                className="btn btn-primary"
-                style={{ width: '100%', padding: '1.15rem', marginTop: '1.75rem', borderRadius: '10px', fontSize: '1.02rem' }}
+                className="gd-btn gd-btn--ink"
+                style={{ width: '100%', marginTop: '1.75rem' }}
               >
                 {submitting ? 'Enviando...' : 'Enviar candidatura'}
               </button>
@@ -390,20 +311,17 @@ export default function CareersPage() {
             </FormSideRails>
           )}
         </div>
-      </StripedBackground>
+      </section>
+      <GardenEdge from="#f3e9d6" band="#e2b04a" to="#faf5ec" shape="c" />
       {/* Already on the team */}
-      <section style={{ padding: 'clamp(2.5rem, 6vw, 4rem) 1.5rem', background: '#fdf7ee' }}>
-        <div style={{ maxWidth: '620px', margin: '0 auto', textAlign: 'center' }}>
-          <p style={{ color: '#594a42', lineHeight: 1.8, marginBottom: '1.25rem' }}>
-            <strong>Já trabalha com a gente?</strong> Sua escala, suas horas e o que você tem a receber ficam na área da equipe.
-          </p>
-          <Link href="/equipe" className="btn btn-secondary" style={{ padding: '0.9rem 1.75rem', display: 'inline-block' }}>
-            Entrar na Área da Equipe
-          </Link>
+      <section className="pt-sec" style={{ paddingTop: '1rem' }}>
+        <div className="pt-wrap">
+          <h2 className="gd-h2">Já trabalha com a gente?</h2>
+          <p className="gd-lead" style={{ marginBottom: '1.4rem' }}>Sua escala, suas horas e o que você tem a receber ficam na área da equipe.</p>
+          <Link href="/equipe" className="gd-btn gd-btn--gold">Entrar na Área da Equipe</Link>
         </div>
       </section>
-
-
+      <GardenEnd from="#faf5ec" />
     </main>
   );
 }

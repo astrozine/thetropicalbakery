@@ -9,6 +9,7 @@ import { PARTNER_KINDS, PartnerKind, partnerKind } from '@/lib/portals';
 import { optimizedSrc } from '@/lib/thumbs';
 import DietaryPicker, { DietaryValue } from '@/components/DietaryPicker';
 import { dietSummary, matchDiet } from '@/lib/dietary';
+import './partners.css';
 
 interface PickTreat {
   id: string;
@@ -91,37 +92,35 @@ const KIND_EN: Record<PartnerKind, string> = {
 };
 
 /** The other partnership pages, shown as a quiet rail beside the form on wide screens. */
-const OTHER_PARTNERSHIPS: { kind: PartnerKind; href: string; emoji: string; label: string }[] = [
-  { kind: 'hotel', href: '/b2b/hotels', emoji: '🏨', label: 'Hotéis' },
-  { kind: 'pousada', href: '/b2b/pousadas', emoji: '🌺', label: 'Pousadas' },
-  { kind: 'airbnb', href: '/b2b/airbnbs', emoji: '🏡', label: 'Airbnbs' },
-  { kind: 'restaurante', href: '/b2b/restaurants', emoji: '🍽️', label: 'Restaurantes' },
-  { kind: 'padaria', href: '/b2b/bakeries', emoji: '🥐', label: 'Padarias e cafés' },
-  { kind: 'barco', href: '/b2b/barcos', emoji: '⛵', label: 'Barcos e Marinas' },
-  { kind: 'bemestar', href: '/b2b/bem-estar', emoji: '🧘', label: 'Yoga, academias e spas' },
-  { kind: 'afiliado', href: '/b2b/affiliates', emoji: '🤝', label: 'Afiliados' },
-  { kind: 'outro', href: '/b2b/travel-managers', emoji: '✈️', label: 'Agências e grupos' },
+const OTHER_PARTNERSHIPS: { kind: PartnerKind; href: string; label: string }[] = [
+  { kind: 'hotel', href: '/b2b/hotels', label: 'Hotéis' },
+  { kind: 'pousada', href: '/b2b/pousadas', label: 'Pousadas' },
+  { kind: 'airbnb', href: '/b2b/airbnbs', label: 'Airbnbs' },
+  { kind: 'restaurante', href: '/b2b/restaurants', label: 'Restaurantes' },
+  { kind: 'padaria', href: '/b2b/bakeries', label: 'Padarias e cafés' },
+  { kind: 'barco', href: '/b2b/barcos', label: 'Barcos e Marinas' },
+  { kind: 'bemestar', href: '/b2b/bem-estar', label: 'Yoga, academias e spas' },
+  { kind: 'afiliado', href: '/b2b/affiliates', label: 'Afiliados' },
+  { kind: 'outro', href: '/b2b/travel-managers', label: 'Agências e grupos' },
 ];
 
-/** Where each scattered photo sits in the right-hand gutter: [top %, side offset px, rotation deg, width px]. */
-const PHOTO_SPOTS: [number, number, number, number][] = [
-  [3, 6, 4, 176],
-  [21, 46, -5, 158],
-  [40, 4, 3, 182],
-  [60, 40, -4, 160],
-  [79, 8, 5, 172],
+/** Where each scattered photo sits in the right-hand gutter: [top %, side offset px, width px]. */
+const PHOTO_SPOTS: [number, number, number][] = [
+  [3, 6, 172],
+  [21, 50, 150],
+  [40, 4, 178],
+  [60, 44, 152],
+  [79, 10, 166],
 ];
 
-const on0 = (chosen: string[]) => (chosen.length === 0 ? '#a89a90' : '#8a6d1f');
+const on0 = (chosen: string[]) => (chosen.length === 0 ? '#594a42' : '#86651a');
 
 const input: React.CSSProperties = {
-  width: '100%', padding: '0.85rem 1rem', border: '1px solid rgba(212,175,55,0.5)',
-  borderRadius: '8px', background: 'rgba(255,255,255,0.9)', fontFamily: 'var(--font-body)', fontSize: '1rem',
+  width: '100%', minHeight: '54px', padding: '0.8rem 1rem', border: '1.5px solid #cdb98f',
+  borderRadius: 0, background: '#fff', fontFamily: 'var(--font-body)', fontSize: '1.05rem', color: '#2a1a12',
 };
 const label: React.CSSProperties = {
-  // 0.8rem = 12.8px: the smallest a form label should ever be on a phone.
-  display: 'block', fontSize: '0.95rem', letterSpacing: '0.12em', textTransform: 'uppercase',
-  color: '#a8843f', fontWeight: 700, marginBottom: '0.4rem',
+  display: 'block', fontSize: '1.05rem', fontWeight: 600, lineHeight: 1.35, color: '#2a1a12', marginBottom: '0.4rem',
 };
 
 /**
@@ -203,19 +202,16 @@ export default function PartnerApply({ defaultKind, whatsappHref, locale = 'pt' 
 
   if (done) {
     return (
-      <section style={{ padding: 'clamp(2rem, 7vw, 5rem) 1.5rem', background: '#fdf7ee' }}>
-        <div style={{ maxWidth: '560px', margin: '0 auto', textAlign: 'center', background: '#fff', border: '1px solid rgba(212,175,55,0.5)', borderRadius: '20px', padding: 'clamp(1.75rem, 4vw, 2.5rem)' }}>
-          <p style={{ fontSize: '2.4rem', marginBottom: '0.75rem' }}>🤝</p>
-          <h2 style={{ fontFamily: 'var(--font-heading)', fontSize: 'clamp(1.5rem, 4vw, 2rem)', color: 'var(--color-primary)', marginBottom: '1rem' }}>
-            {c.sentTitle}
-          </h2>
-          <p style={{ color: '#594a42', lineHeight: 1.8, marginBottom: '1.5rem' }}>
+      <section className="pa">
+        <div style={{ maxWidth: '620px', margin: '0 auto' }}>
+          <h2 className="gd-h2">{c.sentTitle}</h2>
+          <p className="gd-lead" style={{ marginBottom: '1.5rem' }}>
             {c.sentBefore}{' '}
             <strong>{form.email}</strong> {c.sentAfter}
           </p>
-          <div style={{ display: 'flex', gap: '0.75rem', justifyContent: 'center', flexWrap: 'wrap' }}>
-            <Link href="/parceiro" className="btn btn-primary" style={{ padding: '0.9rem 1.6rem' }}>{c.toPortal}</Link>
-            <a href={whatsappWithPicks} target="_blank" rel="noopener noreferrer" className="btn btn-secondary" style={{ padding: '0.9rem 1.6rem' }}>{c.talkNow}</a>
+          <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
+            <Link href="/parceiro" className="gd-btn gd-btn--ink">{c.toPortal}</Link>
+            <a href={whatsappWithPicks} target="_blank" rel="noopener noreferrer" className="gd-btn gd-btn--gold">{c.talkNow}</a>
           </div>
         </div>
       </section>
@@ -228,42 +224,21 @@ export default function PartnerApply({ defaultKind, whatsappHref, locale = 'pt' 
   const gutterPhotos = PHOTO_SPOTS.map((_, i) => withPhoto[(i * step + 2) % Math.max(1, withPhoto.length)]).filter(Boolean);
 
   return (
-    <section id="ser-parceiro" style={{ padding: 'clamp(2rem, 7vw, 5rem) 1.5rem', background: '#fdf7ee', scrollMarginTop: '5rem' }}>
-      <style>{`
-        .pa-wrap { position: relative; max-width: 680px; margin: 0 auto; }
-        .pa-rail, .pa-photos { display: none; }
-        @media (min-width: 1320px) {
-          .pa-rail, .pa-photos { display: block; position: absolute; top: 0; bottom: 0; width: 236px; }
-          .pa-rail { right: calc(100% + 30px); }
-          .pa-photos { left: calc(100% + 30px); pointer-events: none; }
-          .pa-rail-inner { position: sticky; top: 7rem; }
-        }
-        .pa-card { background: rgba(255,255,255,0.7); border: 1px solid #efe4c8; border-radius: 16px; padding: 1rem 1.1rem; }
-        .pa-card h3 { margin: 0 0 0.6rem; font-size: 0.925rem; letter-spacing: 0.14em; text-transform: uppercase; color: #a8843f; font-weight: 700; }
-        .pa-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.55rem; }
-        .pa-steps li { display: flex; gap: 0.6rem; align-items: flex-start; font-size: 0.98rem; line-height: 1.4; color: #594a42; }
-        .pa-steps b { flex-shrink: 0; width: 1.35rem; height: 1.35rem; border-radius: 50%; background: #c9a257; color: #2a1a12; font-size: 0.925rem; display: inline-flex; align-items: center; justify-content: center; }
-        .pa-links { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-        .pa-links a { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.35rem 0.7rem; border-radius: 999px; background: #fff; border: 1px solid #efe4c8; font-size: 0.96rem; color: #6b5a4e; text-decoration: none; transition: border-color 0.2s, color 0.2s; }
-        .pa-links a:hover { border-color: #c9a257; color: #2a1a12; }
-        .pa-photo { position: absolute; margin: 0; background: #fff; padding: 7px 7px 0; border-radius: 12px; box-shadow: 0 12px 28px rgba(42,26,18,0.16); }
-        .pa-photo img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 8px; }
-        .pa-photo figcaption { padding: 0.35rem 0.2rem 0.5rem; font-size: 0.925rem; line-height: 1.25; text-align: center; color: #6b5a4e; }
-      `}</style>
+    <section id="ser-parceiro" className="pa">
       <div className="pa-wrap">
         <aside className="pa-rail" aria-label={c.railLabel}>
-          <div className="pa-rail-inner" style={{ display: 'grid', gap: '0.9rem' }}>
-            <div className="pa-card">
+          <div className="pa-rail-inner">
+            <div>
               <h3>{c.howTitle}</h3>
               <ol className="pa-steps">
                 {c.steps.map((s, i) => <li key={i}><b>{i + 1}</b><span>{s}</span></li>)}
               </ol>
             </div>
-            <div className="pa-card">
+            <div>
               <h3>{c.others}</h3>
               <div className="pa-links">
                 {OTHER_PARTNERSHIPS.filter(o => o.kind !== defaultKind).map(o => (
-                  <Link key={o.kind} href={o.href}><span aria-hidden>{o.emoji}</span>{o.label}</Link>
+                  <Link key={o.kind} href={o.href}>{o.label}</Link>
                 ))}
               </div>
             </div>
@@ -273,9 +248,9 @@ export default function PartnerApply({ defaultKind, whatsappHref, locale = 'pt' 
         {gutterPhotos.length > 0 && (
           <div className="pa-photos" aria-hidden>
             {gutterPhotos.map((t, i) => {
-              const [top, side, rot, w] = PHOTO_SPOTS[i];
+              const [top, side, w] = PHOTO_SPOTS[i];
               return (
-                <figure key={t.id} className="pa-photo" style={{ top: `${top}%`, left: `${side}px`, width: `${w}px`, transform: `rotate(${rot}deg)` }}>
+                <figure key={t.id} className="gs-photo" style={{ top: `${top}%`, left: `${side}px`, width: `${w}px` }}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={optimizedSrc(t.image_url as string, 384)} alt="" loading="lazy" decoding="async" />
                   <figcaption>{t.name}</figcaption>
@@ -285,17 +260,13 @@ export default function PartnerApply({ defaultKind, whatsappHref, locale = 'pt' 
           </div>
         )}
 
-        <div style={{ textAlign: 'center', marginBottom: '2rem' }}>
-          <span style={{ ...label, display: 'block' }}>{c.kicker}</span>
-          <h2 style={{ fontFamily: 'var(--font-heading)', fontSize: 'clamp(1.7rem, 4.5vw, 2.6rem)', color: 'var(--color-primary)', lineHeight: 1.2, marginBottom: '1rem' }}>
-            {c.title}
-          </h2>
-          <p style={{ color: '#594a42', lineHeight: 1.8 }}>
-            {c.intro}
-          </p>
+        <div style={{ marginBottom: '1.8rem' }}>
+          <span className="gd-kicker">{c.kicker}</span>
+          <h2 className="gd-h2">{c.title}</h2>
+          <p className="gd-lead" style={{ maxWidth: '58ch' }}>{c.intro}</p>
         </div>
 
-        <form onSubmit={submit} style={{ background: '#fff', border: '1px solid #e8e1d7', borderRadius: '20px', padding: 'clamp(1.5rem, 4vw, 2.25rem)', display: 'grid', gap: '1.1rem' }}>
+        <form onSubmit={submit} className="pa-form">
           <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
             <div style={{ flex: '2 1 240px' }}>
               <label style={label} htmlFor="pa-name">{c.business}</label>
@@ -304,7 +275,7 @@ export default function PartnerApply({ defaultKind, whatsappHref, locale = 'pt' 
             <div style={{ flex: '1 1 180px' }}>
               <label style={label} htmlFor="pa-kind">{c.kind}</label>
               <select id="pa-kind" value={form.kind} onChange={e => setForm({ ...form, kind: e.target.value as PartnerKind })} style={{ ...input, cursor: 'pointer' }}>
-                {PARTNER_KINDS.map(k => <option key={k.id} value={k.id}>{k.emoji} {en ? KIND_EN[k.id] : k.label}</option>)}
+                {PARTNER_KINDS.map(k => <option key={k.id} value={k.id}>{en ? KIND_EN[k.id] : k.label}</option>)}
               </select>
             </div>
           </div>
@@ -334,7 +305,7 @@ export default function PartnerApply({ defaultKind, whatsappHref, locale = 'pt' 
           {showDiet && (
             <div>
               <span style={label}>Que restrições alimentares e alergias o seu negócio precisa atender?</span>
-              <p style={{ fontSize: '0.99rem', color: '#7a6a61', lineHeight: 1.6, margin: '0 0 0.75rem' }}>
+              <p style={{ fontSize: '0.99rem', color: '#594a42', lineHeight: 1.6, margin: '0 0 0.75rem' }}>
                 Pense nos seus hóspedes ou clientes. Marque o que se aplica (é opcional): a gente ajusta a proposta e avisa abaixo os doces que contêm o que você marcou.
               </p>
               <DietaryPicker value={diet} onChange={setDiet} compact showNotes={false} audience="business" />
@@ -344,7 +315,7 @@ export default function PartnerApply({ defaultKind, whatsappHref, locale = 'pt' 
           {showPicker && (
             <div>
               <span style={label}>{c.picksTitle}</span>
-              <p style={{ fontSize: '0.99rem', color: '#7a6a61', lineHeight: 1.6, margin: '0 0 0.75rem' }}>
+              <p style={{ fontSize: '0.99rem', color: '#594a42', lineHeight: 1.6, margin: '0 0 0.75rem' }}>
                 {c.picksHint}{diet.allergens.length > 0 && c.picksWarn}
               </p>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(104px, 1fr))', gap: '0.6rem', maxHeight: '340px', overflowY: 'auto', padding: '2px' }}>
@@ -359,7 +330,7 @@ export default function PartnerApply({ defaultKind, whatsappHref, locale = 'pt' 
                       type="button"
                       aria-pressed={on}
                       onClick={() => togglePick(t.id)}
-                      style={{ position: 'relative', textAlign: 'center', padding: 0, borderRadius: '12px', overflow: 'hidden', cursor: 'pointer', background: '#fff', border: `2px solid ${on ? '#c9a257' : '#e8e1d7'}`, boxShadow: on ? '0 6px 18px rgba(212,175,55,0.35)' : 'none', opacity: m && m.status === 'unsafe' && !on ? 0.55 : 1 }}
+                      style={{ position: 'relative', textAlign: 'center', padding: 0, borderRadius: 0, overflow: 'hidden', cursor: 'pointer', background: '#fff', border: `2px solid ${on ? '#c9a257' : '#e8e1d7'}`, opacity: m && m.status === 'unsafe' && !on ? 0.55 : 1 }}
                     >
                       <span style={{ display: 'block', aspectRatio: '1', background: '#f5efe2' }}>
                         {t.image_url && (
@@ -388,12 +359,12 @@ export default function PartnerApply({ defaultKind, whatsappHref, locale = 'pt' 
 
           {error && <p style={{ color: '#c0392b', fontSize: '1rem', lineHeight: 1.6 }}>{error}</p>}
 
-          <button type="submit" disabled={sending} className="btn btn-primary" style={{ padding: '1.1rem 2rem', fontSize: '1.02rem' }}>
+          <button type="submit" disabled={sending} className="gd-btn gd-btn--ink">
             {sending ? c.sending : c.submit}
           </button>
 
-          <p style={{ textAlign: 'center', fontSize: '0.975rem', color: '#7a6a61' }}>
-            {c.already} <Link href="/parceiro" style={{ color: '#8a6d1f', fontWeight: 700, display: 'inline-block', padding: '0.6rem 0.25rem' }}>{c.signIn}</Link>
+          <p style={{ textAlign: 'center', fontSize: '0.975rem', color: '#594a42' }}>
+            {c.already} <Link href="/parceiro" style={{ color: '#86651a', fontWeight: 700, display: 'inline-block', padding: '0.6rem 0.25rem' }}>{c.signIn}</Link>
           </p>
         </form>
       </div>

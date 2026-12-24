@@ -12,22 +12,18 @@ export default function HotelsPage() {
       heroTreats={["/b2b-hero/treat-0.jpg", "/b2b-hero/treat-1.jpg"]}
       options={[
         {
-          icon: '🎁',
           title: 'Welcome Box no Quarto',
           description: 'Uma caixinha de doces finos esperando o hóspede no quarto, com um cartão de boas-vindas do seu hotel. Para suítes, lua de mel, aniversários ou todos os check-ins. Você nos diz quantas chegadas tem, a gente entrega pronto.',
         },
         {
-          icon: '🧊',
           title: 'Mini Fridge The Tropical Bakery',
           description: 'Uma geladeira de exposição com a nossa marca, abastecida semanalmente, posicionada na recepção, no lounge ou na sala de café. O hóspede compra na hora, você fica com a margem — dinheiro rápido, sem esforço da sua equipe.',
         },
         {
-          icon: '🥐',
           title: 'Café da Manhã',
           description: 'Entrega recorrente de itens de padaria vegana e sem trigo para o seu buffet, elevando a experiência de café da manhã sem exigir preparo interno.',
         },
         {
-          icon: '📱',
           title: 'Pedido por QR Code',
           description: 'Uma placa "THE TROPICAL BAKERY · ITAMAMBUCA" em cada quarto ou área comum. O hóspede escaneia, escolhe algo local e especial, e recebe entregue diretamente — sem passar pela recepção.',
         },

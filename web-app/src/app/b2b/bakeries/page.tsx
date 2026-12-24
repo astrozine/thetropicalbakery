@@ -12,17 +12,14 @@ export default function BakeriesPage() {
       heroTreats={["/b2b-hero/treat-4.jpg", "/b2b-hero/treat-5.jpg"]}
       options={[
         {
-          icon: '🎨',
           title: 'Criação com a Cara da Sua Padaria',
           description: 'A Dolly desenvolve itens personalizados alinhados ao perfil da sua vitrine e dos seus clientes fiéis.',
         },
         {
-          icon: '📋',
           title: 'Cardápio de Opções',
           description: 'Escolha entre as mesmas opções usadas no nosso menu de eventos, prontas para entrar na sua vitrine.',
         },
         {
-          icon: '🧊',
           title: 'Entrega Sob Demanda',
           description: 'Entregamos conforme sua necessidade, mantido no freezer até a hora de expor — sem contaminação cruzada na sua própria cozinha.',
         },
