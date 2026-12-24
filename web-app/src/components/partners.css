@@ -49,7 +49,7 @@
 .pt-list li { position: relative; padding-left: 1.7rem; font-size: 1.1rem; line-height: 1.5; }
 .pt-list li::before { content: ''; position: absolute; left: 0; top: 0.42em; width: 15px; height: 12px; border-radius: 58% 42% 46% 54% / 44% 52% 48% 56%; background: #ee8c9c; }
 .pt-list li:nth-child(even)::before { background: #e2b04a; border-radius: 44% 56% 58% 42% / 56% 46% 54% 44%; }
-.pt-why { display: grid; gap: 2rem; align-items: center; }
+.pt-why { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; align-items: center; }
 @media (min-width: 900px) { .pt-why { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4rem; } }
 
 .pt-split { display: grid; gap: 1.6rem; }

@@ -249,6 +249,9 @@ export default function CourseFlow({ slug }: { slug: string }) {
             {WORKSHOP_BREAK && today && today <= WORKSHOP_BREAK.lastDayBefore && (
               <p className="ca-flag">Última aula do ano: {longDay(WORKSHOP_BREAK.lastDayBefore)}</p>
             )}
+            {WORKSHOP_BREAK && today && today > WORKSHOP_BREAK.lastDayBefore && today < WORKSHOP_BREAK.firstDayAfter && (
+              <p className="ca-flag">Estamos fora agora. As aulas voltam em {longDay(WORKSHOP_BREAK.firstDayAfter)}</p>
+            )}
             <div className="ca-doors">
               <button type="button" onClick={() => go('como')}>Como é a aula</button>
               <span aria-hidden>·</span>
@@ -333,6 +336,9 @@ export default function CourseFlow({ slug }: { slug: string }) {
             </div>
             {WORKSHOP_BREAK && today && today <= WORKSHOP_BREAK.lastDayBefore && (
               <p className="ca-flag">Última aula do ano: {longDay(WORKSHOP_BREAK.lastDayBefore)}</p>
+            )}
+            {WORKSHOP_BREAK && today && today > WORKSHOP_BREAK.lastDayBefore && today < WORKSHOP_BREAK.firstDayAfter && (
+              <p className="ca-flag">Estamos fora agora. As aulas voltam em {longDay(WORKSHOP_BREAK.firstDayAfter)}</p>
             )}
             <WaButton title={c.title} />
           </div>

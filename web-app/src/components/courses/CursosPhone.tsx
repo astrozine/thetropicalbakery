@@ -41,11 +41,11 @@ export default function CursosPhone() {
   const [lastDay, setLastDay] = useState('');
   const [away, setAway] = useState('');
   useEffect(() => {
+    // During the break only: before it, "Última aula do ano" says it; after it, the line is empty.
+    if (WORKSHOP_BREAK && todayIso() > WORKSHOP_BREAK.lastDayBefore) setAway(workshopBreakLine());
     if (WORKSHOP_BREAK && todayIso() <= WORKSHOP_BREAK.lastDayBefore) {
       const [, m, d] = WORKSHOP_BREAK.lastDayBefore.split('-');
       setLastDay(`${Number(d)}/${Number(m)}`);
-    } else {
-      setAway(workshopBreakLine());
     }
   }, []);
 
@@ -61,8 +61,9 @@ export default function CursosPhone() {
       <div className="bm-calcadao" aria-hidden="true" />
       <section className="ca-screen">
         {SP_WORKSHOP_ON && <div style={{ marginBottom: '1.1rem' }}><SpEventCard /></div>}
+        {away && <p className="ca-away" role="note">{away} <span>Você já pode reservar a partir dessa data.</span></p>}
         <dl className="ca-facts">
-          <div><dt>Quando</dt><dd>Todos os dias, {WORKSHOP_START} às {END_HOUR}{lastDay && <small>Última aula do ano: {lastDay}</small>}{away && <small>{away}</small>}</dd></div>
+          <div><dt>Quando</dt><dd>Todos os dias, {WORKSHOP_START} às {END_HOUR}{lastDay && <small>Última aula do ano: {lastDay}</small>}</dd></div>
           <div><dt>Preço</dt><dd>R$ {WORKSHOP_PRICE_BRL} por pessoa<small>Grupos de {WORKSHOP_MIN_GUESTS} a {WORKSHOP_MAX_GUESTS} pessoas</small></dd></div>
           <div><dt>Onde</dt><dd>Itamambuca, Ubatuba</dd></div>
         </dl>

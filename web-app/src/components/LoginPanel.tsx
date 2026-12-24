@@ -278,7 +278,7 @@ export default function LoginPanel({
                 value={phone}
                 onChange={e => setPhone(e.target.value)}
                 onKeyDown={onEnter(submitPhone)}
-                style={{ ...inputStyle, flex: '1 1 160px', width: 'auto' }}
+                style={{ ...inputStyle, flex: '1 1 160px', width: 'auto', minWidth: 0, maxWidth: '100%' }}
               />
               <button type="button" disabled={busy} onClick={submitPhone} style={actionStyle}>
                 {busy ? t.sending : t.sendCode}
@@ -300,7 +300,7 @@ export default function LoginPanel({
                   value={code}
                   onChange={e => setCode(e.target.value.replace(/\D/g, ''))}
                   onKeyDown={onEnter(submitCode)}
-                  style={{ ...inputStyle, flex: '1 1 120px', width: 'auto', letterSpacing: '0.3em', textAlign: 'center' }}
+                  style={{ ...inputStyle, flex: '1 1 120px', width: 'auto', minWidth: 0, maxWidth: '100%', letterSpacing: '0.3em', textAlign: 'center' }}
                 />
                 <button type="button" disabled={busy} onClick={submitCode} style={actionStyle}>
                   {busy ? t.checking : t.signIn}
@@ -329,7 +329,7 @@ export default function LoginPanel({
                 value={email}
                 onChange={e => setEmail(e.target.value)}
                 onKeyDown={onEnter(submitEmail)}
-                style={{ ...inputStyle, flex: '1 1 180px', width: 'auto' }}
+                style={{ ...inputStyle, flex: '1 1 180px', width: 'auto', minWidth: 0, maxWidth: '100%' }}
               />
               <button type="button" disabled={busy} onClick={submitEmail} style={actionStyle}>
                 {busy ? t.sending : t.sendLink}

@@ -131,6 +131,8 @@ html[data-cookie-top] .ca-body { padding-top: 7.4rem; } /* the cookie notice sit
 .ca-h1 { font-family: var(--font-heading); font-weight: 500; font-size: clamp(1.9rem, 8vw, 2.4rem); line-height: 1.08; color: #2a1a12; margin: 0 0 .7rem; }
 .ca-h1-sm { font-size: 1.6rem; }
 .ca-hint { font-size: 1rem; line-height: 1.45; color: #594a42; }
+.ca-away { margin: 0 0 .8rem; padding: .75rem .9rem; background: #2a1a12; color: #fff; border-left: 5px solid #c9a257; border-radius: 12px; font-size: 1.06rem; font-weight: 700; line-height: 1.4; }
+.ca-away span { display: block; font-size: 1rem; font-weight: 400; margin-top: .15rem; }
 .ca-facts { margin: 0 0 1rem; padding: 0; background: #fff; border: 1px solid #e6d6b4; border-radius: 12px; }
 .ca-facts > div { display: grid; grid-template-columns: 4.6rem minmax(0, 1fr); gap: .5rem; padding: .6rem .85rem; align-items: baseline; }
 .ca-facts > div + div { border-top: 1px solid #efe4cf; }
@@ -155,7 +157,7 @@ html[data-cookie-top] .ca-body { padding-top: 7.4rem; } /* the cookie notice sit
 .ca-top { background: #2a1a12; overflow: hidden; }
 .ca-page .ca-faq details { border: 0; background: #f3e9d6; border-radius: 18px; }
 .ca-top > div:last-child { padding: .3rem 1.25rem .9rem; }
-.ca-top .ca-h1 { color: #fbf4e8; font-size: clamp(2rem, 9.6vw, 2.7rem); line-height: 1.05; letter-spacing: -.025em; margin: 0; }
+.ca-top .ca-h1 { overflow-wrap: anywhere; color: #fbf4e8; font-size: clamp(2rem, 9.6vw, 2.7rem); line-height: 1.05; letter-spacing: -.025em; margin: 0; }
 .ca-top .gd-kicker { margin-bottom: .2rem; }
 .ca-page .ca-facts { background: #f3e9d6; border: 0; border-radius: 34px 22px 38px 24px; padding: .5rem .6rem; }
 .ca-page .ca-facts > div + div { border-top-color: #e2d3b2; }
@@ -163,6 +165,7 @@ html[data-cookie-top] .ca-body { padding-top: 7.4rem; } /* the cookie notice sit
 .ca-page .ca-card img { width: 108px; height: 108px; margin: 5px; border-radius: 58% 42% 46% 54% / 44% 52% 48% 56%; box-shadow: 0 0 0 3px #faf5ec, 0 0 0 5px #c9a257; }
 .ca-page .ca-card:nth-child(3n+2) img { border-radius: 40% 60% 56% 44% / 58% 42% 58% 42%; }
 .ca-page .ca-card:nth-child(3n) img { border-radius: 52% 48% 38% 62% / 40% 58% 42% 60%; }
-.ca-page .ca-card strong { font-size: 1.35rem; font-weight: 500; line-height: 1.12; }
+.ca-page .ca-card strong { font-size: 1.35rem; font-weight: 500; line-height: 1.12; overflow-wrap: anywhere; hyphens: auto; }
+.ca-page .ca-card > span, .ca-page .ca-facts dd { min-width: 0; overflow-wrap: anywhere; }
 .ca-page .ca-card-text { font-size: 1.02rem; }
 .ca-page .ca-badge { background: #ee8c9c; color: #2a1a12; border-radius: 999px; padding: .15rem .7rem; }
